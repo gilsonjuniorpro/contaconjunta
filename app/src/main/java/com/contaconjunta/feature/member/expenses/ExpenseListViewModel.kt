@@ -34,6 +34,7 @@ class ExpenseListViewModel @Inject constructor(
     private var draftTitle: String = ""
     private var draftAmountReais: String = ""
     private var draftNote: String = ""
+    private var titleQuery: String = ""
 
     init {
         refresh()
@@ -76,6 +77,11 @@ class ExpenseListViewModel @Inject constructor(
     fun onDraftNoteChanged(value: String) {
         draftNote = value
         patchSuccess { it.copy(draftNote = value) }
+    }
+
+    fun onTitleQueryChanged(value: String) {
+        titleQuery = value
+        patchSuccess { it.copy(titleQuery = value) }
     }
 
     fun onAddExpense() {
@@ -195,6 +201,7 @@ class ExpenseListViewModel @Inject constructor(
             draftTitle = draftTitle,
             draftAmountReais = draftAmountReais,
             draftNote = draftNote,
+            titleQuery = titleQuery,
         )
 
     private fun patchSuccess(transform: (ExpenseListContent) -> ExpenseListContent) {

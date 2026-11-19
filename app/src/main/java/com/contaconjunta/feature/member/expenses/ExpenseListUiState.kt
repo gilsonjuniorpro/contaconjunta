@@ -24,6 +24,7 @@ data class ExpenseListContent(
     val draftAmountReais: String = "",
     val draftNote: String = "",
     val formError: Boolean = false,
+    val titleQuery: String = "",
 ) {
     val availableMonths: List<String>
         get() = expenses.map { it.monthKey }.distinct().sortedDescending()
@@ -50,15 +51,23 @@ data class ExpenseListContent(
                 ExpenseStatusFilter.PENDING -> monthExpenses.filter { !it.isPaid }
                 ExpenseStatusFilter.PAID -> monthExpenses.filter { it.isPaid }
             }
-            return if (categoryFilter == null) {
+            val byCategory = if (categoryFilter == null) {
                 byStatus
             } else {
                 byStatus.filter { it.categoryLabel == categoryFilter }
             }
+            val query = titleQuery.trim()
+            return if (query.isEmpty()) {
+                byCategory
+            } else {
+                byCategory.filter { it.title.contains(query, ignoreCase = true) }
+            }
         }
 
     val hasActiveListFilters: Boolean
-        get() = statusFilter != ExpenseStatusFilter.ALL || categoryFilter != null
+        get() = statusFilter != ExpenseStatusFilter.ALL ||
+            categoryFilter != null ||
+            titleQuery.isNotBlank()
 
     val isFilteredEmpty: Boolean
         get() = visibleExpenses.isEmpty() && monthExpenses.isNotEmpty() && hasActiveListFilters
