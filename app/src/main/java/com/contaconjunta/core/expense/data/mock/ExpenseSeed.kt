@@ -1,6 +1,7 @@
 package com.contaconjunta.core.expense.data.mock
 
 import com.contaconjunta.core.expense.data.dto.ExpenseDto
+import com.contaconjunta.core.split.data.mock.HouseholdSeed
 
 /**
  * Reproducible household seed for the Conta Conjunta offline demo.
@@ -12,6 +13,7 @@ object ExpenseSeed {
             title = "Aluguel",
             categoryLabel = "Moradia",
             amountMinor = 250_000L,
+            paidByMemberId = HouseholdSeed.MEMBER_ANA,
             paidByLabel = "Ana",
             isPaid = true,
             recordedOnLabel = "01 nov",
@@ -21,6 +23,7 @@ object ExpenseSeed {
             title = "Conta de luz",
             categoryLabel = "Utilidades",
             amountMinor = 18_990L,
+            paidByMemberId = HouseholdSeed.MEMBER_BRUNO,
             paidByLabel = "Bruno",
             isPaid = false,
             recordedOnLabel = "05 nov",
@@ -30,6 +33,7 @@ object ExpenseSeed {
             title = "Mercado semanal",
             categoryLabel = "Mercado",
             amountMinor = 35_670L,
+            paidByMemberId = HouseholdSeed.MEMBER_ANA,
             paidByLabel = "Ana",
             isPaid = false,
             recordedOnLabel = "08 nov",
@@ -39,6 +43,7 @@ object ExpenseSeed {
             title = "Internet fibra",
             categoryLabel = "Utilidades",
             amountMinor = 12_990L,
+            paidByMemberId = HouseholdSeed.MEMBER_BRUNO,
             paidByLabel = "Bruno",
             isPaid = true,
             recordedOnLabel = "10 nov",
@@ -48,6 +53,7 @@ object ExpenseSeed {
             title = "Streaming família",
             categoryLabel = "Lazer",
             amountMinor = 5_590L,
+            paidByMemberId = HouseholdSeed.MEMBER_ANA,
             paidByLabel = "Ana",
             isPaid = false,
             recordedOnLabel = "12 nov",
