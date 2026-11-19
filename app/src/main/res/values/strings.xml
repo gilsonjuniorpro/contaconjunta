@@ -44,4 +44,9 @@
     <string name="action_enable_forced_failure">Forçar falha de rede</string>
     <string name="action_disable_forced_failure">Desligar falha forçada</string>
     <string name="action_toggle_latency">Latência demo: %1$d ms</string>
+    <string name="member_add_expense_title">Nova despesa compartilhada</string>
+    <string name="member_add_expense_name_label">Descrição</string>
+    <string name="member_add_expense_amount_label">Valor em reais (inteiro)</string>
+    <string name="member_add_expense_error">Informe uma descrição e um valor maior que zero.</string>
+    <string name="action_add_expense">Adicionar despesa</string>
 </resources>

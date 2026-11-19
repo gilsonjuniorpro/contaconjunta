@@ -2,9 +2,11 @@ package com.contaconjunta.feature.member.expenses
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.contaconjunta.core.expense.domain.AddExpenseInput
 import com.contaconjunta.core.expense.domain.ExpenseError
 import com.contaconjunta.core.expense.domain.ExpenseRepository
 import com.contaconjunta.core.expense.domain.ExpenseSummary
+import com.contaconjunta.core.split.data.mock.HouseholdSeed
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,6 +24,8 @@ class ExpenseListViewModel @Inject constructor(
 
     private var statusFilter: ExpenseStatusFilter = ExpenseStatusFilter.ALL
     private var cached: List<ExpenseSummary> = emptyList()
+    private var draftTitle: String = ""
+    private var draftAmountReais: String = ""
 
     init {
         refresh()
@@ -37,7 +41,7 @@ class ExpenseListViewModel @Inject constructor(
                     if (expenses.isEmpty()) {
                         ExpenseListUiState.Empty
                     } else {
-                        ExpenseListUiState.Success(ExpenseListContent(expenses, statusFilter))
+                        ExpenseListUiState.Success(currentContent(expenses))
                     }
                 },
                 onFailure = { error ->
@@ -47,6 +51,45 @@ class ExpenseListViewModel @Inject constructor(
                     )
                 },
             )
+        }
+    }
+
+    fun onDraftTitleChanged(value: String) {
+        draftTitle = value
+        patchSuccess { it.copy(draftTitle = value, formError = false) }
+    }
+
+    fun onDraftAmountChanged(value: String) {
+        draftAmountReais = value.filter { it.isDigit() }
+        patchSuccess { it.copy(draftAmountReais = draftAmountReais, formError = false) }
+    }
+
+    fun onAddExpense() {
+        val amountMinor = draftAmountReais.toLongOrNull()?.times(100) ?: 0L
+        if (draftTitle.isBlank() || amountMinor <= 0L) {
+            patchSuccess { it.copy(formError = true) }
+            return
+        }
+        viewModelScope.launch {
+            val result = expenseRepository.addExpense(
+                AddExpenseInput(
+                    title = draftTitle.trim(),
+                    categoryLabel = DEFAULT_CATEGORY,
+                    amountMinor = amountMinor,
+                    paidByMemberId = HouseholdSeed.MEMBER_BRUNO,
+                    paidByLabel = "Bruno",
+                ),
+            )
+            result.onSuccess {
+                draftTitle = ""
+                draftAmountReais = ""
+                refresh()
+            }.onFailure { error ->
+                _uiState.value = ExpenseListUiState.Error(
+                    reason = error.toReason(),
+                    canRetry = true,
+                )
+            }
         }
     }
 
@@ -62,9 +105,7 @@ class ExpenseListViewModel @Inject constructor(
                 current.content.copy(statusFilter = statusFilter),
             )
         } else if (cached.isNotEmpty()) {
-            _uiState.value = ExpenseListUiState.Success(
-                ExpenseListContent(cached, statusFilter),
-            )
+            _uiState.value = ExpenseListUiState.Success(currentContent(cached))
         }
     }
 
@@ -80,11 +121,31 @@ class ExpenseListViewModel @Inject constructor(
                 }
         }
     }
+
+    private fun currentContent(expenses: List<ExpenseSummary>) =
+        ExpenseListContent(
+            expenses = expenses,
+            statusFilter = statusFilter,
+            draftTitle = draftTitle,
+            draftAmountReais = draftAmountReais,
+        )
+
+    private fun patchSuccess(transform: (ExpenseListContent) -> ExpenseListContent) {
+        val current = _uiState.value
+        if (current is ExpenseListUiState.Success) {
+            _uiState.value = ExpenseListUiState.Success(transform(current.content))
+        }
+    }
+
+    companion object {
+        const val DEFAULT_CATEGORY = "Outros"
+    }
 }
 
 private fun Throwable.toReason(): ExpenseListErrorReason =
     when (this) {
         is ExpenseError.Unavailable -> ExpenseListErrorReason.UNAVAILABLE
         is ExpenseError.NotFound -> ExpenseListErrorReason.NOT_FOUND
+        is ExpenseError.Invalid -> ExpenseListErrorReason.INVALID
         else -> ExpenseListErrorReason.UNKNOWN
     }
