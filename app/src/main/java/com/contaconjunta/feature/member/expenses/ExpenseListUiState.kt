@@ -25,6 +25,7 @@ data class ExpenseListContent(
     val draftNote: String = "",
     val formError: Boolean = false,
     val titleQuery: String = "",
+    val viewerMemberId: String = HouseholdSeed.MEMBER_BRUNO,
 ) {
     val availableMonths: List<String>
         get() = expenses.map { it.monthKey }.distinct().sortedDescending()

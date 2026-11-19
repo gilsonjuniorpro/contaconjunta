@@ -234,6 +234,7 @@ fun ExpenseListScreen(
                                 ExpenseRow(
                                     expense = expense,
                                     splitRule = uiState.content.splitRule,
+                                    viewerMemberId = uiState.content.viewerMemberId,
                                     onMarkPaid = onMarkPaid,
                                     onReopenExpense = onReopenExpense,
                                 )
@@ -336,6 +337,7 @@ private fun BalanceRow(
 private fun ExpenseRow(
     expense: ExpenseSummary,
     splitRule: com.contaconjunta.core.split.domain.SplitRule,
+    viewerMemberId: String,
     onMarkPaid: (String) -> Unit,
     onReopenExpense: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -346,6 +348,8 @@ private fun ExpenseRow(
     } else {
         stringResource(R.string.expense_status_pending)
     }
+    val parts = SplitCalculator.splitAmount(expense.amountMinor, splitRule)
+    val personalShare = Money.brl(parts.getValue(viewerMemberId)).formatBrl()
     val description = stringResource(
         R.string.member_expense_row_a11y,
         expense.title,
@@ -373,6 +377,11 @@ private fun ExpenseRow(
                 color = MaterialTheme.colorScheme.primary,
             )
         }
+        Text(
+            text = stringResource(R.string.member_expense_your_share, personalShare),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.secondary,
+        )
         Text(
             text = stringResource(
                 R.string.member_expense_meta,
@@ -406,7 +415,6 @@ private fun ExpenseRow(
                 MaterialTheme.colorScheme.error
             },
         )
-        val parts = SplitCalculator.splitAmount(expense.amountMinor, splitRule)
         val anaShare = Money.brl(parts.getValue(HouseholdSeed.MEMBER_ANA)).formatBrl()
         val brunoShare = Money.brl(parts.getValue(HouseholdSeed.MEMBER_BRUNO)).formatBrl()
         Text(
