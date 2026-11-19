@@ -15,6 +15,7 @@ enum class ExpenseStatusFilter {
 data class ExpenseListContent(
     val expenses: List<ExpenseSummary>,
     val statusFilter: ExpenseStatusFilter = ExpenseStatusFilter.ALL,
+    val categoryFilter: String? = null,
     val draftTitle: String = "",
     val draftAmountReais: String = "",
     val formError: Boolean = false,
@@ -26,11 +27,20 @@ data class ExpenseListContent(
             expenses = expenses,
             rule = HouseholdSeed.equalSplit,
         )
+    val availableCategories: List<String>
+        get() = expenses.map { it.categoryLabel }.distinct().sorted()
     val visibleExpenses: List<ExpenseSummary>
-        get() = when (statusFilter) {
-            ExpenseStatusFilter.ALL -> expenses
-            ExpenseStatusFilter.PENDING -> expenses.filter { !it.isPaid }
-            ExpenseStatusFilter.PAID -> expenses.filter { it.isPaid }
+        get() {
+            val byStatus = when (statusFilter) {
+                ExpenseStatusFilter.ALL -> expenses
+                ExpenseStatusFilter.PENDING -> expenses.filter { !it.isPaid }
+                ExpenseStatusFilter.PAID -> expenses.filter { it.isPaid }
+            }
+            return if (categoryFilter == null) {
+                byStatus
+            } else {
+                byStatus.filter { it.categoryLabel == categoryFilter }
+            }
         }
 }
 
