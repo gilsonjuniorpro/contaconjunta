@@ -46,6 +46,7 @@ fun ExpenseListRoute(
         onRetry = viewModel::refresh,
         onMarkPaid = viewModel::onMarkPaid,
         onCycleStatusFilter = viewModel::onCycleStatusFilter,
+        onCycleCategoryFilter = viewModel::onCycleCategoryFilter,
         onDraftTitleChanged = viewModel::onDraftTitleChanged,
         onDraftAmountChanged = viewModel::onDraftAmountChanged,
         onAddExpense = viewModel::onAddExpense,
@@ -60,6 +61,7 @@ fun ExpenseListScreen(
     onRetry: () -> Unit,
     onMarkPaid: (String) -> Unit,
     onCycleStatusFilter: () -> Unit,
+    onCycleCategoryFilter: () -> Unit,
     onDraftTitleChanged: (String) -> Unit,
     onDraftAmountChanged: (String) -> Unit,
     onAddExpense: () -> Unit,
@@ -159,6 +161,16 @@ fun ExpenseListScreen(
                             ExpenseStatusFilter.PAID ->
                                 stringResource(R.string.action_filter_show_all)
                         },
+                    )
+                }
+                OutlinedButton(
+                    onClick = onCycleCategoryFilter,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = uiState.content.categoryFilter?.let { category ->
+                            stringResource(R.string.action_filter_category_selected, category)
+                        } ?: stringResource(R.string.action_filter_category_all),
                     )
                 }
                 LazyColumn(

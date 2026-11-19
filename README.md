@@ -122,7 +122,8 @@ quality sections match what landed on `main`.
 
 ### Phase 1.5 — deeper demo loop
 
-- [ ] Category filter, notes, custom split, settlement, month history
+- [x] Category filter on the Membro expense list
+- [ ] Notes, custom split, settlement, month history
 - [ ] Search, remove/reopen expense, member list, close-month mutation
 - [ ] GitHub Actions CI
 

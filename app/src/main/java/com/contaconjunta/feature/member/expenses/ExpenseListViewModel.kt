@@ -23,6 +23,7 @@ class ExpenseListViewModel @Inject constructor(
     val uiState: StateFlow<ExpenseListUiState> = _uiState.asStateFlow()
 
     private var statusFilter: ExpenseStatusFilter = ExpenseStatusFilter.ALL
+    private var categoryFilter: String? = null
     private var cached: List<ExpenseSummary> = emptyList()
     private var draftTitle: String = ""
     private var draftAmountReais: String = ""
@@ -109,6 +110,26 @@ class ExpenseListViewModel @Inject constructor(
         }
     }
 
+    fun onCycleCategoryFilter() {
+        val categories = cached.map { it.categoryLabel }.distinct().sorted()
+        categoryFilter = when {
+            categories.isEmpty() -> null
+            categoryFilter == null -> categories.first()
+            else -> {
+                val index = categories.indexOf(categoryFilter)
+                if (index < 0 || index >= categories.lastIndex) null else categories[index + 1]
+            }
+        }
+        val current = _uiState.value
+        if (current is ExpenseListUiState.Success) {
+            _uiState.value = ExpenseListUiState.Success(
+                current.content.copy(categoryFilter = categoryFilter),
+            )
+        } else if (cached.isNotEmpty()) {
+            _uiState.value = ExpenseListUiState.Success(currentContent(cached))
+        }
+    }
+
     fun onMarkPaid(expenseId: String) {
         viewModelScope.launch {
             val result = expenseRepository.markExpensePaid(expenseId)
@@ -126,6 +147,7 @@ class ExpenseListViewModel @Inject constructor(
         ExpenseListContent(
             expenses = expenses,
             statusFilter = statusFilter,
+            categoryFilter = categoryFilter,
             draftTitle = draftTitle,
             draftAmountReais = draftAmountReais,
         )
