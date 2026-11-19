@@ -41,6 +41,7 @@ fun ExpenseListRoute(
     ExpenseListScreen(
         uiState = uiState,
         onRetry = viewModel::refresh,
+        onMarkPaid = viewModel::onMarkPaid,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -50,6 +51,7 @@ fun ExpenseListRoute(
 fun ExpenseListScreen(
     uiState: ExpenseListUiState,
     onRetry: () -> Unit,
+    onMarkPaid: (String) -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -133,7 +135,7 @@ fun ExpenseListScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     items(uiState.content.expenses, key = { it.id }) { expense ->
-                        ExpenseRow(expense = expense)
+                        ExpenseRow(expense = expense, onMarkPaid = onMarkPaid)
                     }
                 }
             }
@@ -173,6 +175,7 @@ private fun BalanceRow(
 @Composable
 private fun ExpenseRow(
     expense: ExpenseSummary,
+    onMarkPaid: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val amountLabel = Money.brl(expense.amountMinor).formatBrl()
@@ -240,5 +243,13 @@ private fun ExpenseRow(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        if (!expense.isPaid) {
+            Button(
+                onClick = { onMarkPaid(expense.id) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(text = stringResource(R.string.action_mark_expense_paid))
+            }
+        }
     }
 }

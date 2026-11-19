@@ -30,5 +30,6 @@ sealed interface ExpenseListUiState {
 
 enum class ExpenseListErrorReason {
     UNAVAILABLE,
+    NOT_FOUND,
     UNKNOWN,
 }

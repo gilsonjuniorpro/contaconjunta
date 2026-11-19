@@ -6,4 +6,6 @@ package com.contaconjunta.core.expense.domain
  */
 interface ExpenseRepository {
     suspend fun listExpenses(): Result<List<ExpenseSummary>>
+
+    suspend fun markExpensePaid(expenseId: String): Result<ExpenseSummary>
 }

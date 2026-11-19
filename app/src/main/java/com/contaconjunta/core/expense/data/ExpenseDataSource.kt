@@ -1,7 +1,9 @@
 package com.contaconjunta.core.expense.data
 
+import com.contaconjunta.core.expense.data.dto.ExpenseDto
 import com.contaconjunta.core.expense.data.dto.ListExpensesResponseDto
 
 interface ExpenseDataSource {
     suspend fun listExpenses(): ListExpensesResponseDto
+    suspend fun markExpensePaid(expenseId: String): ExpenseDto
 }
