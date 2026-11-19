@@ -51,6 +51,7 @@ fun ExpenseListRoute(
         onDraftTitleChanged = viewModel::onDraftTitleChanged,
         onDraftAmountChanged = viewModel::onDraftAmountChanged,
         onDraftNoteChanged = viewModel::onDraftNoteChanged,
+        onTitleQueryChanged = viewModel::onTitleQueryChanged,
         onAddExpense = viewModel::onAddExpense,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
@@ -68,6 +69,7 @@ fun ExpenseListScreen(
     onDraftTitleChanged: (String) -> Unit,
     onDraftAmountChanged: (String) -> Unit,
     onDraftNoteChanged: (String) -> Unit,
+    onTitleQueryChanged: (String) -> Unit,
     onAddExpense: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
@@ -167,6 +169,13 @@ fun ExpenseListScreen(
                 uiState.content.balances.forEach { balance ->
                     BalanceRow(balance = balance)
                 }
+                OutlinedTextField(
+                    value = uiState.content.titleQuery,
+                    onValueChange = onTitleQueryChanged,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(R.string.member_search_title_label)) },
+                    singleLine = true,
+                )
                 val statusA11y = stringResource(R.string.a11y_filter_status)
                 OutlinedButton(
                     onClick = onCycleStatusFilter,
