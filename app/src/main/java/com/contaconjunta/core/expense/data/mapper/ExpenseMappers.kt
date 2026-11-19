@@ -15,4 +15,5 @@ fun ExpenseDto.toDomain(): ExpenseSummary =
         recordedOnLabel = recordedOnLabel,
         note = note,
         monthKey = monthKey,
+        receiptFileName = receiptFileName,
     )

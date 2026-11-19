@@ -15,4 +15,5 @@ data class ExpenseDto(
     val recordedOnLabel: String,
     val note: String = "",
     val monthKey: String = "2025-11",
+    val receiptFileName: String? = null,
 )

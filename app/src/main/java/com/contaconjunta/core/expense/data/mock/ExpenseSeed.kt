@@ -31,6 +31,7 @@ object ExpenseSeed {
             recordedOnLabel = "01 nov",
             note = "Contrato do apto 42",
             monthKey = "2025-11",
+            receiptFileName = "aluguel-novembro.pdf",
         ),
         ExpenseDto(
             id = "exp_power",
@@ -43,6 +44,7 @@ object ExpenseSeed {
             recordedOnLabel = "05 nov",
             note = "Leitura do medidor em 04 nov",
             monthKey = "2025-11",
+            receiptFileName = "luz-novembro.jpg",
         ),
         ExpenseDto(
             id = "exp_groceries",
