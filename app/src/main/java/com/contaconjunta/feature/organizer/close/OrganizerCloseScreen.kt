@@ -126,6 +126,21 @@ fun OrganizerCloseScreen(
                     Text(text = stringResource(R.string.action_cycle_split_rule))
                 }
                 Text(
+                    text = stringResource(R.string.organizer_members_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                content.members.forEach { member ->
+                    Text(
+                        text = stringResource(
+                            R.string.organizer_member_row,
+                            member.displayName,
+                            member.id,
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Text(
                     text = stringResource(
                         R.string.organizer_month_counts,
                         content.paidCount,

@@ -71,4 +71,6 @@
     <string name="action_remove_expense">Remover %1$s</string>
     <string name="action_reopen_expense">Reabrir como pendente</string>
     <string name="member_expense_your_share">Sua parte: %1$s</string>
+    <string name="organizer_members_title">Membros da casa</string>
+    <string name="organizer_member_row">%1$s · %2$s</string>
 </resources>
