@@ -69,4 +69,5 @@
     <string name="organizer_manage_expenses_title">Despesas do ledger</string>
     <string name="organizer_expense_row">%1$s · %2$s</string>
     <string name="action_remove_expense">Remover %1$s</string>
+    <string name="action_reopen_expense">Reabrir como pendente</string>
 </resources>
