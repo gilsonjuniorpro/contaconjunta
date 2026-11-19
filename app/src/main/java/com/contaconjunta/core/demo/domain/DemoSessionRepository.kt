@@ -12,4 +12,6 @@ interface DemoSessionRepository {
     suspend fun selectProfile(profile: DemoProfile)
 
     suspend fun clearProfile()
+
+    suspend fun resetDemo()
 }

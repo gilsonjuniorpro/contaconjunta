@@ -3,7 +3,9 @@ package com.contaconjunta.core.demo.data
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
+import com.contaconjunta.core.demo.DemoNetworkSimulator
 import com.contaconjunta.core.demo.domain.DemoProfile
+import com.contaconjunta.core.expense.data.mock.MockExpenseApi
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
@@ -56,8 +58,10 @@ class DemoSessionRepositoryImplTest {
                 temporaryFolder.newFile("demo_session_${System.nanoTime()}.preferences_pb")
             },
         )
+        val simulator = DemoNetworkSimulator().apply { latencyMillis = 0 }
         return DemoSessionRepositoryImpl(
             dataSource = DemoSessionPreferencesDataSource(dataStore),
+            expenseApi = MockExpenseApi(simulator),
         )
     }
 }
