@@ -7,4 +7,5 @@ interface ExpenseDataSource {
     suspend fun listExpenses(): ListExpensesResponseDto
     suspend fun markExpensePaid(expenseId: String): ExpenseDto
     suspend fun addExpense(expense: ExpenseDto): ExpenseDto
+    suspend fun removeExpense(expenseId: String): ExpenseDto
 }

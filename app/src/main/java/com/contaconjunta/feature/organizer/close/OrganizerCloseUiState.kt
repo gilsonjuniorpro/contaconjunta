@@ -1,6 +1,7 @@
 package com.contaconjunta.feature.organizer.close
 
 import com.contaconjunta.core.balance.domain.MemberBalance
+import com.contaconjunta.core.expense.domain.ExpenseSummary
 import com.contaconjunta.core.expense.domain.ExpenseTotals
 import com.contaconjunta.core.settlement.domain.SettlementTransfer
 import com.contaconjunta.core.split.domain.SplitRule
@@ -18,6 +19,7 @@ data class OrganizerCloseContent(
     val totals: ExpenseTotals,
     val balances: List<MemberBalance>,
     val settlements: List<SettlementTransfer>,
+    val expenses: List<ExpenseSummary> = emptyList(),
     val pendingCount: Int,
     val paidCount: Int,
 ) {

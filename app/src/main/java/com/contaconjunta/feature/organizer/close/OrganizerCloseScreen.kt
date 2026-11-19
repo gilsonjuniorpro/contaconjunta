@@ -39,6 +39,7 @@ fun OrganizerCloseRoute(
         onRetry = viewModel::refresh,
         onCycleSplitRule = viewModel::onCycleSplitRule,
         onRecordSuggestedSettlement = viewModel::onRecordSuggestedSettlement,
+        onRemoveExpense = viewModel::onRemoveExpense,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -50,6 +51,7 @@ fun OrganizerCloseScreen(
     onRetry: () -> Unit,
     onCycleSplitRule: () -> Unit,
     onRecordSuggestedSettlement: () -> Unit,
+    onRemoveExpense: (String) -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -132,6 +134,33 @@ fun OrganizerCloseScreen(
                     ),
                     style = MaterialTheme.typography.bodyLarge,
                 )
+                if (content.expenses.isNotEmpty()) {
+                    Text(
+                        text = stringResource(R.string.organizer_manage_expenses_title),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    content.expenses.forEach { expense ->
+                        Text(
+                            text = stringResource(
+                                R.string.organizer_expense_row,
+                                expense.title,
+                                Money.brl(expense.amountMinor).formatBrl(),
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        OutlinedButton(
+                            onClick = { onRemoveExpense(expense.id) },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(
+                                text = stringResource(
+                                    R.string.action_remove_expense,
+                                    expense.title,
+                                ),
+                            )
+                        }
+                    }
+                }
                 Text(
                     text = stringResource(R.string.member_balances_title),
                     style = MaterialTheme.typography.titleSmall,

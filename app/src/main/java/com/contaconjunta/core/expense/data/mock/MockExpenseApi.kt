@@ -48,6 +48,11 @@ class MockExpenseApi @Inject constructor(
             stored
         }
 
+    override suspend fun removeExpense(expenseId: String): ExpenseDto =
+        networkSimulator.run {
+            expenses.remove(expenseId) ?: throw ExpenseError.NotFound()
+        }
+
     fun resetPaidState() {
         seedFromExpenseSeed()
         nextCustomId.set(1)
