@@ -1,0 +1,15 @@
+package com.contaconjunta.core.expense.domain
+
+/**
+ * Member-facing shared expense summary for the offline household ledger.
+ * Amounts are stored in BRL minor units (cents).
+ */
+data class ExpenseSummary(
+    val id: String,
+    val title: String,
+    val categoryLabel: String,
+    val amountMinor: Long,
+    val paidByLabel: String,
+    val isPaid: Boolean,
+    val recordedOnLabel: String,
+)

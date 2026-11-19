@@ -4,8 +4,8 @@
 
 Application ID: `com.contaconjunta`
 
-> **Phase 1 (today):** demo shell with profile selection and session restore.  
-> **Phase 1 (next):** shared expenses, split rules, month settlement, mark as paid.  
+> **Phase 1 (today):** demo shell + shared expenses mock ledger for Membro.  
+> **Phase 1 (next):** Money/totals, split rules, month settlement, mark as paid, Organizador hub.  
 > **Phase 2 (later):** swap mock repositories for a real API without rewriting the UI loop.
 
 ---
@@ -15,9 +15,9 @@ Application ID: `com.contaconjunta`
 | Role | Available now | Coming next |
 |------|---------------|-------------|
 | **Organizador** | Demo hub placeholder after profile selection | Split rules, month close, who owes what |
-| **Membro** | Demo hub placeholder after profile selection | Shared expenses, attachments, mark as paid |
+| **Membro** | Shared expenses list from the offline mock ledger | Totals, mark as paid, pending/paid filters |
 
-Money will be stored in **minor units (BRL cents)** end-to-end. The last selected demo profile is persisted with **DataStore** on device.
+Amounts are stored in **minor units (BRL cents)** end-to-end. The last selected demo profile is persisted with **DataStore** on device. The household seed (Ana / Bruno) is reproducible in `ExpenseSeed`.
 
 ---
 
@@ -27,7 +27,8 @@ Money will be stored in **minor units (BRL cents)** end-to-end. The last selecte
 app/
   feature/          # UI + ViewModels by role (organizer, member, profile selection)
   core/
-    demo/           # Demo profile session (DataStore)
+    demo/           # Demo profile session (DataStore) + network simulator
+    expense/        # Shared household ledger (domain / data / mock seed)
     di/             # Hilt modules
     navigation/     # Typed Compose Navigation routes
     ui/             # Shared demo hub scaffold
@@ -91,13 +92,15 @@ quality sections match what landed on `main`.
 
 ## Roadmap
 
-### Phase 1 — demo shell (in review)
+### Phase 1 — demo shell
 
 - [x] Hilt application + typed navigation
 - [x] Organizador / Membro profile selection with DataStore restore
-- [ ] Shared expenses mock ledger
+- [x] Shared expenses mock ledger (Membro list)
+- [ ] Money type + month totals
 - [ ] Split rules + month balances
 - [ ] Mark as paid / settlement
+- [ ] Organizador rules / close
 - [ ] Demo household reset
 
 ### Phase 2 — real API

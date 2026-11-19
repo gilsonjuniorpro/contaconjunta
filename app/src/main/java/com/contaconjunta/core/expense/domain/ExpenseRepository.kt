@@ -1,0 +1,9 @@
+package com.contaconjunta.core.expense.domain
+
+/**
+ * Shared household expense ledger used by the Membro experience.
+ * Independent of Android, Retrofit and JSON serialization.
+ */
+interface ExpenseRepository {
+    suspend fun listExpenses(): Result<List<ExpenseSummary>>
+}

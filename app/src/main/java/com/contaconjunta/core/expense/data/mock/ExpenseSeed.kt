@@ -1,0 +1,56 @@
+package com.contaconjunta.core.expense.data.mock
+
+import com.contaconjunta.core.expense.data.dto.ExpenseDto
+
+/**
+ * Reproducible household seed for the Conta Conjunta offline demo.
+ */
+object ExpenseSeed {
+    val expenses: List<ExpenseDto> = listOf(
+        ExpenseDto(
+            id = "exp_rent",
+            title = "Aluguel",
+            categoryLabel = "Moradia",
+            amountMinor = 250_000L,
+            paidByLabel = "Ana",
+            isPaid = true,
+            recordedOnLabel = "01 nov",
+        ),
+        ExpenseDto(
+            id = "exp_power",
+            title = "Conta de luz",
+            categoryLabel = "Utilidades",
+            amountMinor = 18_990L,
+            paidByLabel = "Bruno",
+            isPaid = false,
+            recordedOnLabel = "05 nov",
+        ),
+        ExpenseDto(
+            id = "exp_groceries",
+            title = "Mercado semanal",
+            categoryLabel = "Mercado",
+            amountMinor = 35_670L,
+            paidByLabel = "Ana",
+            isPaid = false,
+            recordedOnLabel = "08 nov",
+        ),
+        ExpenseDto(
+            id = "exp_internet",
+            title = "Internet fibra",
+            categoryLabel = "Utilidades",
+            amountMinor = 12_990L,
+            paidByLabel = "Bruno",
+            isPaid = true,
+            recordedOnLabel = "10 nov",
+        ),
+        ExpenseDto(
+            id = "exp_streaming",
+            title = "Streaming família",
+            categoryLabel = "Lazer",
+            amountMinor = 5_590L,
+            paidByLabel = "Ana",
+            isPaid = false,
+            recordedOnLabel = "12 nov",
+        ),
+    )
+}
