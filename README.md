@@ -92,7 +92,7 @@ app/
 ./gradlew testDebugUnitTest
 ```
 
-Coverage includes demo session restore, expense ledger, `Money` / `ExpenseTotals`, equal-split, month balances, mark-as-paid, Organizador close readiness, pending/paid filters, demo reset and network controls.
+Coverage includes demo session restore, expense ledger, add-expense, `Money` / `ExpenseTotals`, equal-split, month balances, mark-as-paid, Organizador close readiness, pending/paid filters, demo reset and network controls.
 
 ---
 
