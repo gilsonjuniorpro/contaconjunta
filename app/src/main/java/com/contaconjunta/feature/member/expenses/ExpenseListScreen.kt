@@ -1,0 +1,181 @@
+package com.contaconjunta.feature.member.expenses
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.contaconjunta.R
+import com.contaconjunta.core.expense.domain.ExpenseSummary
+import kotlin.math.abs
+
+@Composable
+fun ExpenseListRoute(
+    onSwitchProfile: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: ExpenseListViewModel = hiltViewModel(),
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    ExpenseListScreen(
+        uiState = uiState,
+        onRetry = viewModel::refresh,
+        onSwitchProfile = onSwitchProfile,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun ExpenseListScreen(
+    uiState: ExpenseListUiState,
+    onRetry: () -> Unit,
+    onSwitchProfile: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(horizontal = 24.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.member_expenses_title),
+            style = MaterialTheme.typography.headlineMedium,
+        )
+        Text(
+            text = stringResource(R.string.member_expenses_supporting),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        OutlinedButton(
+            onClick = onSwitchProfile,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = stringResource(R.string.action_switch_demo_profile))
+        }
+
+        when (uiState) {
+            ExpenseListUiState.Loading -> {
+                val loading = stringResource(R.string.member_expenses_loading)
+                CircularProgressIndicator(
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .semantics { contentDescription = loading },
+                )
+            }
+            ExpenseListUiState.Empty -> {
+                Text(
+                    text = stringResource(R.string.member_expenses_empty),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
+            is ExpenseListUiState.Error -> {
+                Text(
+                    text = stringResource(R.string.member_expenses_error),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.error,
+                )
+                if (uiState.canRetry) {
+                    Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) {
+                        Text(text = stringResource(R.string.action_retry))
+                    }
+                }
+            }
+            is ExpenseListUiState.Success -> {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    items(uiState.expenses, key = { it.id }) { expense ->
+                        ExpenseRow(expense = expense)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExpenseRow(
+    expense: ExpenseSummary,
+    modifier: Modifier = Modifier,
+) {
+    val amountLabel = formatAmountMinor(expense.amountMinor)
+    val statusLabel = if (expense.isPaid) {
+        stringResource(R.string.expense_status_paid)
+    } else {
+        stringResource(R.string.expense_status_pending)
+    }
+    val description = stringResource(
+        R.string.member_expense_row_a11y,
+        expense.title,
+        amountLabel,
+        expense.paidByLabel,
+        statusLabel,
+    )
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics { contentDescription = description },
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                text = expense.title,
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = amountLabel,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Text(
+            text = stringResource(
+                R.string.member_expense_meta,
+                expense.categoryLabel,
+                expense.paidByLabel,
+                expense.recordedOnLabel,
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = statusLabel,
+            style = MaterialTheme.typography.bodySmall,
+            color = if (expense.isPaid) {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            } else {
+                MaterialTheme.colorScheme.error
+            },
+        )
+    }
+}
+
+private fun formatAmountMinor(amountMinor: Long): String {
+    val reais = amountMinor / 100
+    val cents = abs(amountMinor % 100)
+    return "R$ %d,%02d".format(reais, cents)
+}
