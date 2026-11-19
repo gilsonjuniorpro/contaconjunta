@@ -47,6 +47,7 @@ fun ExpenseListRoute(
         onMarkPaid = viewModel::onMarkPaid,
         onCycleStatusFilter = viewModel::onCycleStatusFilter,
         onCycleCategoryFilter = viewModel::onCycleCategoryFilter,
+        onCycleMonth = viewModel::onCycleMonth,
         onDraftTitleChanged = viewModel::onDraftTitleChanged,
         onDraftAmountChanged = viewModel::onDraftAmountChanged,
         onDraftNoteChanged = viewModel::onDraftNoteChanged,
@@ -63,6 +64,7 @@ fun ExpenseListScreen(
     onMarkPaid: (String) -> Unit,
     onCycleStatusFilter: () -> Unit,
     onCycleCategoryFilter: () -> Unit,
+    onCycleMonth: () -> Unit,
     onDraftTitleChanged: (String) -> Unit,
     onDraftAmountChanged: (String) -> Unit,
     onDraftNoteChanged: (String) -> Unit,
@@ -127,6 +129,17 @@ fun ExpenseListScreen(
                     onDraftNoteChanged = onDraftNoteChanged,
                     onAddExpense = onAddExpense,
                 )
+                OutlinedButton(
+                    onClick = onCycleMonth,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = stringResource(
+                            R.string.action_cycle_month,
+                            uiState.content.selectedMonthLabel,
+                        ),
+                    )
+                }
                 Text(
                     text = stringResource(
                         R.string.member_expenses_total,

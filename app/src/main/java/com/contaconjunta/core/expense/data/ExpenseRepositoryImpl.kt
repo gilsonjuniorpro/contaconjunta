@@ -39,6 +39,7 @@ class ExpenseRepositoryImpl @Inject constructor(
                     isPaid = false,
                     recordedOnLabel = "hoje",
                     note = input.note.trim(),
+                    monthKey = "2025-11",
                 ),
             ).toDomain()
         }.mapFailure()
