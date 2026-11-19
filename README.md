@@ -83,7 +83,7 @@ app/
 ./gradlew testDebugUnitTest
 ```
 
-Coverage today includes demo session restore, the shared expense ledger, `Money` / `ExpenseTotals`, equal-split, balances, mark-as-paid, Organizador close readiness, and pending/paid filters.
+Coverage today includes demo session restore, the shared expense ledger, `Money` / `ExpenseTotals`, equal-split, balances, mark-as-paid, Organizador close readiness, pending/paid filters, demo reset and network controls.
 
 ---
 
