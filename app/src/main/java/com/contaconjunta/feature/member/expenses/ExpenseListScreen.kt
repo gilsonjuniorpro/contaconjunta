@@ -42,6 +42,7 @@ fun ExpenseListRoute(
         uiState = uiState,
         onRetry = viewModel::refresh,
         onMarkPaid = viewModel::onMarkPaid,
+        onCycleStatusFilter = viewModel::onCycleStatusFilter,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -52,6 +53,7 @@ fun ExpenseListScreen(
     uiState: ExpenseListUiState,
     onRetry: () -> Unit,
     onMarkPaid: (String) -> Unit,
+    onCycleStatusFilter: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -129,12 +131,27 @@ fun ExpenseListScreen(
                 uiState.content.balances.forEach { balance ->
                     BalanceRow(balance = balance)
                 }
+                OutlinedButton(
+                    onClick = onCycleStatusFilter,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = when (uiState.content.statusFilter) {
+                            ExpenseStatusFilter.ALL ->
+                                stringResource(R.string.action_filter_show_pending)
+                            ExpenseStatusFilter.PENDING ->
+                                stringResource(R.string.action_filter_show_paid)
+                            ExpenseStatusFilter.PAID ->
+                                stringResource(R.string.action_filter_show_all)
+                        },
+                    )
+                }
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    items(uiState.content.expenses, key = { it.id }) { expense ->
+                    items(uiState.content.visibleExpenses, key = { it.id }) { expense ->
                         ExpenseRow(expense = expense, onMarkPaid = onMarkPaid)
                     }
                 }

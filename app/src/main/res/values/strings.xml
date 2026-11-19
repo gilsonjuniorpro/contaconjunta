@@ -37,4 +37,7 @@
     <string name="member_balance_owed">%1$s tem a receber %2$s</string>
     <string name="member_balance_owes">%1$s deve %2$s</string>
     <string name="action_mark_expense_paid">Marcar como paga</string>
+    <string name="action_filter_show_pending">Mostrar só pendentes</string>
+    <string name="action_filter_show_paid">Mostrar só pagas</string>
+    <string name="action_filter_show_all">Mostrar todas</string>
 </resources>
