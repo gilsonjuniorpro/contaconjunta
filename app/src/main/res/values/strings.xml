@@ -66,4 +66,7 @@
     <string name="a11y_cycle_month">Seletor do mês do ledger</string>
     <string name="member_expense_receipt">Recibo: %1$s</string>
     <string name="member_search_title_label">Buscar por descrição</string>
+    <string name="organizer_manage_expenses_title">Despesas do ledger</string>
+    <string name="organizer_expense_row">%1$s · %2$s</string>
+    <string name="action_remove_expense">Remover %1$s</string>
 </resources>

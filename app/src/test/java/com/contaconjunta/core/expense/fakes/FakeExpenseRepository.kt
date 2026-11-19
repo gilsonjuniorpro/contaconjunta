@@ -8,6 +8,7 @@ class FakeExpenseRepository(
     private var result: Result<List<ExpenseSummary>> = Result.success(emptyList()),
     private var markResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
     private var addResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
+    private var removeResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
 ) : ExpenseRepository {
     var listCalls: Int = 0
         private set
@@ -15,9 +16,13 @@ class FakeExpenseRepository(
         private set
     var addCalls: Int = 0
         private set
+    var removeCalls: Int = 0
+        private set
     var lastMarkedId: String? = null
         private set
     var lastAddInput: AddExpenseInput? = null
+        private set
+    var lastRemovedId: String? = null
         private set
 
     fun setResult(value: Result<List<ExpenseSummary>>) {
@@ -30,6 +35,10 @@ class FakeExpenseRepository(
 
     fun setAddResult(value: Result<ExpenseSummary>) {
         addResult = value
+    }
+
+    fun setRemoveResult(value: Result<ExpenseSummary>) {
+        removeResult = value
     }
 
     override suspend fun listExpenses(): Result<List<ExpenseSummary>> {
@@ -47,5 +56,11 @@ class FakeExpenseRepository(
         addCalls += 1
         lastAddInput = input
         return addResult
+    }
+
+    override suspend fun removeExpense(expenseId: String): Result<ExpenseSummary> {
+        removeCalls += 1
+        lastRemovedId = expenseId
+        return removeResult
     }
 }

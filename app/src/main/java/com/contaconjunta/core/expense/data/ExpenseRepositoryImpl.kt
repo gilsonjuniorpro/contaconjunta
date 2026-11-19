@@ -44,6 +44,11 @@ class ExpenseRepositoryImpl @Inject constructor(
             ).toDomain()
         }.mapFailure()
 
+    override suspend fun removeExpense(expenseId: String): Result<ExpenseSummary> =
+        runCatching {
+            dataSource.removeExpense(expenseId).toDomain()
+        }.mapFailure()
+
     private fun <T> Result<T>.mapFailure(): Result<T> =
         recoverCatching { error ->
             throw when (error) {

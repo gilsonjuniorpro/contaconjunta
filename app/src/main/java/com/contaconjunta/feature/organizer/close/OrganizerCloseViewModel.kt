@@ -54,6 +54,7 @@ class OrganizerCloseViewModel @Inject constructor(
                             rule = rule,
                         ),
                         settlements = settlementsResult.getOrThrow(),
+                        expenses = expenses,
                         pendingCount = expenses.count { !it.isPaid },
                         paidCount = expenses.count { it.isPaid },
                     ),
@@ -83,6 +84,16 @@ class OrganizerCloseViewModel @Inject constructor(
                 toLabel = suggested.toLabel,
                 amountMinor = suggested.amountMinor,
             ).onSuccess { refresh() }
+                .onFailure {
+                    _uiState.value = OrganizerCloseUiState.Error(canRetry = true)
+                }
+        }
+    }
+
+    fun onRemoveExpense(expenseId: String) {
+        viewModelScope.launch {
+            expenseRepository.removeExpense(expenseId)
+                .onSuccess { refresh() }
                 .onFailure {
                     _uiState.value = OrganizerCloseUiState.Error(canRetry = true)
                 }
