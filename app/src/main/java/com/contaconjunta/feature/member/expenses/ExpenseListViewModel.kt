@@ -44,10 +44,24 @@ class ExpenseListViewModel @Inject constructor(
             )
         }
     }
+
+    fun onMarkPaid(expenseId: String) {
+        viewModelScope.launch {
+            val result = expenseRepository.markExpensePaid(expenseId)
+            result.onSuccess { refresh() }
+                .onFailure { error ->
+                    _uiState.value = ExpenseListUiState.Error(
+                        reason = error.toReason(),
+                        canRetry = true,
+                    )
+                }
+        }
+    }
 }
 
 private fun Throwable.toReason(): ExpenseListErrorReason =
     when (this) {
         is ExpenseError.Unavailable -> ExpenseListErrorReason.UNAVAILABLE
+        is ExpenseError.NotFound -> ExpenseListErrorReason.NOT_FOUND
         else -> ExpenseListErrorReason.UNKNOWN
     }

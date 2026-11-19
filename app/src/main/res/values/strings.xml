@@ -27,4 +27,5 @@
     <string name="member_balance_settled">%1$s está quite</string>
     <string name="member_balance_owed">%1$s tem a receber %2$s</string>
     <string name="member_balance_owes">%1$s deve %2$s</string>
+    <string name="action_mark_expense_paid">Marcar como paga</string>
 </resources>
