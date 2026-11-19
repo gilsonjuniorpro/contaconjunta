@@ -64,4 +64,5 @@
     <string name="a11y_filter_status">Filtro de status das despesas</string>
     <string name="a11y_filter_category">Filtro de categoria das despesas</string>
     <string name="a11y_cycle_month">Seletor do mês do ledger</string>
+    <string name="member_expense_receipt">Recibo: %1$s</string>
 </resources>

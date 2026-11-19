@@ -377,6 +377,13 @@ private fun ExpenseRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        expense.receiptFileName?.takeIf { it.isNotBlank() }?.let { fileName ->
+            Text(
+                text = stringResource(R.string.member_expense_receipt, fileName),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.tertiary,
+            )
+        }
         Text(
             text = statusLabel,
             style = MaterialTheme.typography.bodySmall,
