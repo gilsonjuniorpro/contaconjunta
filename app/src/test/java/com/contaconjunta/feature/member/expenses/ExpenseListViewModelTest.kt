@@ -52,7 +52,7 @@ class ExpenseListViewModelTest {
 
         val state = viewModel.uiState.value
         assertThat(state).isInstanceOf(ExpenseListUiState.Success::class.java)
-        assertThat((state as ExpenseListUiState.Success).expenses).hasSize(1)
+        assertThat((state as ExpenseListUiState.Success).content.expenses).hasSize(1)
     }
 
     @Test

@@ -15,9 +15,9 @@ Application ID: `com.contaconjunta`
 | Role | Available now | Coming next |
 |------|---------------|-------------|
 | **Organizador** | Demo hub placeholder after profile selection | Split rules, month close, who owes what |
-| **Membro** | Shared expenses list from the offline mock ledger | Totals, mark as paid, pending/paid filters |
+| **Membro** | Shared expenses list with month totals (pending / paid) | Mark as paid, pending/paid filters |
 
-Amounts are stored in **minor units (BRL cents)** end-to-end. The last selected demo profile is persisted with **DataStore** on device. The household seed (Ana / Bruno) is reproducible in `ExpenseSeed`.
+Amounts use `Money(amountMinor)` in **BRL cents** end-to-end. The last selected demo profile is persisted with **DataStore** on device. The household seed (Ana / Bruno) is reproducible in `ExpenseSeed`.
 
 ---
 
@@ -29,6 +29,7 @@ app/
   core/
     demo/           # Demo profile session (DataStore) + network simulator
     expense/        # Shared household ledger (domain / data / mock seed)
+    money/          # Money + BRL formatting
     di/             # Hilt modules
     navigation/     # Typed Compose Navigation routes
     ui/             # Shared demo hub scaffold
@@ -99,7 +100,7 @@ quality sections match what landed on `main`.
 - [x] Hilt application + typed navigation
 - [x] Organizador / Membro profile selection with DataStore restore
 - [x] Shared expenses mock ledger (Membro list)
-- [ ] Money type + month totals
+- [x] Money type + month totals (pending / paid)
 - [ ] Split rules + month balances
 - [ ] Mark as paid / settlement
 - [ ] Organizador rules / close
