@@ -32,7 +32,7 @@ class ExpenseListViewModel @Inject constructor(
                     if (expenses.isEmpty()) {
                         ExpenseListUiState.Empty
                     } else {
-                        ExpenseListUiState.Success(expenses)
+                        ExpenseListUiState.Success(ExpenseListContent(expenses))
                     }
                 },
                 onFailure = { error ->

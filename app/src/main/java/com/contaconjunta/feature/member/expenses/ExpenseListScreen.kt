@@ -26,7 +26,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.contaconjunta.R
 import com.contaconjunta.core.expense.domain.ExpenseSummary
-import kotlin.math.abs
+import com.contaconjunta.core.money.Money
 
 @Composable
 fun ExpenseListRoute(
@@ -100,12 +100,29 @@ fun ExpenseListScreen(
                 }
             }
             is ExpenseListUiState.Success -> {
+                Text(
+                    text = stringResource(
+                        R.string.member_expenses_total,
+                        uiState.content.totals.total.formatBrl(),
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(
+                    text = stringResource(
+                        R.string.member_expenses_totals_breakdown,
+                        uiState.content.totals.pending.formatBrl(),
+                        uiState.content.totals.paid.formatBrl(),
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    items(uiState.expenses, key = { it.id }) { expense ->
+                    items(uiState.content.expenses, key = { it.id }) { expense ->
                         ExpenseRow(expense = expense)
                     }
                 }
@@ -119,7 +136,7 @@ private fun ExpenseRow(
     expense: ExpenseSummary,
     modifier: Modifier = Modifier,
 ) {
-    val amountLabel = formatAmountMinor(expense.amountMinor)
+    val amountLabel = Money.brl(expense.amountMinor).formatBrl()
     val statusLabel = if (expense.isPaid) {
         stringResource(R.string.expense_status_paid)
     } else {
@@ -172,10 +189,4 @@ private fun ExpenseRow(
             },
         )
     }
-}
-
-private fun formatAmountMinor(amountMinor: Long): String {
-    val reais = amountMinor / 100
-    val cents = abs(amountMinor % 100)
-    return "R$ %d,%02d".format(reais, cents)
 }
