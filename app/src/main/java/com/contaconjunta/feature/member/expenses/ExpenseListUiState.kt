@@ -15,6 +15,9 @@ enum class ExpenseStatusFilter {
 data class ExpenseListContent(
     val expenses: List<ExpenseSummary>,
     val statusFilter: ExpenseStatusFilter = ExpenseStatusFilter.ALL,
+    val draftTitle: String = "",
+    val draftAmountReais: String = "",
+    val formError: Boolean = false,
 ) {
     val totals: ExpenseTotals get() = ExpenseTotals.from(expenses)
     val balances: List<MemberBalance>
@@ -44,5 +47,6 @@ sealed interface ExpenseListUiState {
 enum class ExpenseListErrorReason {
     UNAVAILABLE,
     NOT_FOUND,
+    INVALID,
     UNKNOWN,
 }

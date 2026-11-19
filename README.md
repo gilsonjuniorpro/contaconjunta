@@ -14,14 +14,15 @@ Application ID: `com.contaconjunta`
 | Role | Available now | Coming next |
 |------|---------------|-------------|
 | **Organizador** | Equal-split rule, month balances, close readiness (pending vs paid) | Real-time sync / push |
-| **Membro** | Expense list, totals, mark as paid, pending/paid filter | Attachments / receipts |
+| **Membro** | Expense list, add expense, totals, mark as paid, pending/paid filter | Attachments / receipts |
 
 Amounts use `Money(amountMinor)` in **BRL cents** end-to-end. The last selected demo profile is persisted with **DataStore** on device. The household seed (Ana / Bruno) is reproducible in `ExpenseSeed` and `HouseholdSeed`.
 
 ### Demo loop
 
 1. Choose **Membro** → see seeded expenses, totals and who owes what.
-2. Mark pending expenses as paid → balances update.
+2. Add a shared expense (integer reais → BRL cents) as Bruno.
+3. Mark pending expenses as paid → balances update.
 3. Filter pending / paid / all.
 4. Switch to **Organizador** → review split rule and close readiness.
 5. On profile selection, reset the demo or toggle latency / forced failure.
@@ -117,6 +118,13 @@ quality sections match what landed on `main`.
 - [x] Organizador rules / month close readiness
 - [x] Pending/paid expense filters
 - [x] Demo household reset + network latency/failure controls
+- [x] Add shared expense from the Membro hub
+
+### Phase 1.5 — deeper demo loop
+
+- [ ] Category filter, notes, custom split, settlement, month history
+- [ ] Search, remove/reopen expense, member list, close-month mutation
+- [ ] GitHub Actions CI
 
 ### Phase 2 — real API
 

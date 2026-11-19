@@ -9,10 +9,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -43,6 +46,9 @@ fun ExpenseListRoute(
         onRetry = viewModel::refresh,
         onMarkPaid = viewModel::onMarkPaid,
         onCycleStatusFilter = viewModel::onCycleStatusFilter,
+        onDraftTitleChanged = viewModel::onDraftTitleChanged,
+        onDraftAmountChanged = viewModel::onDraftAmountChanged,
+        onAddExpense = viewModel::onAddExpense,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -54,6 +60,9 @@ fun ExpenseListScreen(
     onRetry: () -> Unit,
     onMarkPaid: (String) -> Unit,
     onCycleStatusFilter: () -> Unit,
+    onDraftTitleChanged: (String) -> Unit,
+    onDraftAmountChanged: (String) -> Unit,
+    onAddExpense: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -107,6 +116,12 @@ fun ExpenseListScreen(
                 }
             }
             is ExpenseListUiState.Success -> {
+                AddExpenseForm(
+                    content = uiState.content,
+                    onDraftTitleChanged = onDraftTitleChanged,
+                    onDraftAmountChanged = onDraftAmountChanged,
+                    onAddExpense = onAddExpense,
+                )
                 Text(
                     text = stringResource(
                         R.string.member_expenses_total,
@@ -156,6 +171,55 @@ fun ExpenseListScreen(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun AddExpenseForm(
+    content: ExpenseListContent,
+    onDraftTitleChanged: (String) -> Unit,
+    onDraftAmountChanged: (String) -> Unit,
+    onAddExpense: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.member_add_expense_title),
+            style = MaterialTheme.typography.titleSmall,
+        )
+        OutlinedTextField(
+            value = content.draftTitle,
+            onValueChange = onDraftTitleChanged,
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.member_add_expense_name_label)) },
+            singleLine = true,
+            isError = content.formError && content.draftTitle.isBlank(),
+        )
+        OutlinedTextField(
+            value = content.draftAmountReais,
+            onValueChange = onDraftAmountChanged,
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.member_add_expense_amount_label)) },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            isError = content.formError && content.draftAmountReais.toLongOrNull().orZero() <= 0L,
+        )
+        if (content.formError) {
+            Text(
+                text = stringResource(R.string.member_add_expense_error),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+        Button(
+            onClick = onAddExpense,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = stringResource(R.string.action_add_expense))
         }
     }
 }
@@ -270,3 +334,5 @@ private fun ExpenseRow(
         }
     }
 }
+
+private fun Long?.orZero(): Long = this ?: 0L

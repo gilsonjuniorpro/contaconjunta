@@ -1,6 +1,8 @@
 package com.contaconjunta.core.expense.data
 
+import com.contaconjunta.core.expense.data.dto.ExpenseDto
 import com.contaconjunta.core.expense.data.mapper.toDomain
+import com.contaconjunta.core.expense.domain.AddExpenseInput
 import com.contaconjunta.core.expense.domain.ExpenseError
 import com.contaconjunta.core.expense.domain.ExpenseRepository
 import com.contaconjunta.core.expense.domain.ExpenseSummary
@@ -19,6 +21,25 @@ class ExpenseRepositoryImpl @Inject constructor(
     override suspend fun markExpensePaid(expenseId: String): Result<ExpenseSummary> =
         runCatching {
             dataSource.markExpensePaid(expenseId).toDomain()
+        }.mapFailure()
+
+    override suspend fun addExpense(input: AddExpenseInput): Result<ExpenseSummary> =
+        runCatching {
+            if (input.title.isBlank() || input.amountMinor <= 0L) {
+                throw ExpenseError.Invalid()
+            }
+            dataSource.addExpense(
+                ExpenseDto(
+                    id = "",
+                    title = input.title.trim(),
+                    categoryLabel = input.categoryLabel,
+                    amountMinor = input.amountMinor,
+                    paidByMemberId = input.paidByMemberId,
+                    paidByLabel = input.paidByLabel,
+                    isPaid = false,
+                    recordedOnLabel = "hoje",
+                ),
+            ).toDomain()
         }.mapFailure()
 
     private fun <T> Result<T>.mapFailure(): Result<T> =
