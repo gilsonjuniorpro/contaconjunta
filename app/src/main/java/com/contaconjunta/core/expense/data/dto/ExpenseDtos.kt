@@ -13,4 +13,5 @@ data class ExpenseDto(
     val paidByLabel: String,
     val isPaid: Boolean,
     val recordedOnLabel: String,
+    val note: String = "",
 )

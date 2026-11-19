@@ -13,4 +13,5 @@ fun ExpenseDto.toDomain(): ExpenseSummary =
         paidByLabel = paidByLabel,
         isPaid = isPaid,
         recordedOnLabel = recordedOnLabel,
+        note = note,
     )

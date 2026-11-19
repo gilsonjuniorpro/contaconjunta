@@ -49,6 +49,7 @@ fun ExpenseListRoute(
         onCycleCategoryFilter = viewModel::onCycleCategoryFilter,
         onDraftTitleChanged = viewModel::onDraftTitleChanged,
         onDraftAmountChanged = viewModel::onDraftAmountChanged,
+        onDraftNoteChanged = viewModel::onDraftNoteChanged,
         onAddExpense = viewModel::onAddExpense,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
@@ -64,6 +65,7 @@ fun ExpenseListScreen(
     onCycleCategoryFilter: () -> Unit,
     onDraftTitleChanged: (String) -> Unit,
     onDraftAmountChanged: (String) -> Unit,
+    onDraftNoteChanged: (String) -> Unit,
     onAddExpense: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
@@ -122,6 +124,7 @@ fun ExpenseListScreen(
                     content = uiState.content,
                     onDraftTitleChanged = onDraftTitleChanged,
                     onDraftAmountChanged = onDraftAmountChanged,
+                    onDraftNoteChanged = onDraftNoteChanged,
                     onAddExpense = onAddExpense,
                 )
                 Text(
@@ -192,6 +195,7 @@ private fun AddExpenseForm(
     content: ExpenseListContent,
     onDraftTitleChanged: (String) -> Unit,
     onDraftAmountChanged: (String) -> Unit,
+    onDraftNoteChanged: (String) -> Unit,
     onAddExpense: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -219,6 +223,13 @@ private fun AddExpenseForm(
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             isError = content.formError && content.draftAmountReais.toLongOrNull().orZero() <= 0L,
+        )
+        OutlinedTextField(
+            value = content.draftNote,
+            onValueChange = onDraftNoteChanged,
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.member_add_expense_note_label)) },
+            singleLine = true,
         )
         if (content.formError) {
             Text(
@@ -314,6 +325,13 @@ private fun ExpenseRow(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        if (expense.note.isNotBlank()) {
+            Text(
+                text = stringResource(R.string.member_expense_note, expense.note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         Text(
             text = statusLabel,
             style = MaterialTheme.typography.bodySmall,

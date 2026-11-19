@@ -17,6 +17,7 @@ object ExpenseSeed {
             paidByLabel = "Ana",
             isPaid = true,
             recordedOnLabel = "01 nov",
+            note = "Contrato do apto 42",
         ),
         ExpenseDto(
             id = "exp_power",
@@ -27,6 +28,7 @@ object ExpenseSeed {
             paidByLabel = "Bruno",
             isPaid = false,
             recordedOnLabel = "05 nov",
+            note = "Leitura do medidor em 04 nov",
         ),
         ExpenseDto(
             id = "exp_groceries",
@@ -57,6 +59,7 @@ object ExpenseSeed {
             paidByLabel = "Ana",
             isPaid = false,
             recordedOnLabel = "12 nov",
+            note = "Plano compartilhado",
         ),
     )
 }

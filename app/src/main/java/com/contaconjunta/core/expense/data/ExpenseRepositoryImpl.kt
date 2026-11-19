@@ -38,6 +38,7 @@ class ExpenseRepositoryImpl @Inject constructor(
                     paidByLabel = input.paidByLabel,
                     isPaid = false,
                     recordedOnLabel = "hoje",
+                    note = input.note.trim(),
                 ),
             ).toDomain()
         }.mapFailure()

@@ -9,4 +9,5 @@ data class AddExpenseInput(
     val amountMinor: Long,
     val paidByMemberId: String,
     val paidByLabel: String,
+    val note: String = "",
 )

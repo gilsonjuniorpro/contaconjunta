@@ -27,6 +27,7 @@ class ExpenseListViewModel @Inject constructor(
     private var cached: List<ExpenseSummary> = emptyList()
     private var draftTitle: String = ""
     private var draftAmountReais: String = ""
+    private var draftNote: String = ""
 
     init {
         refresh()
@@ -65,6 +66,11 @@ class ExpenseListViewModel @Inject constructor(
         patchSuccess { it.copy(draftAmountReais = draftAmountReais, formError = false) }
     }
 
+    fun onDraftNoteChanged(value: String) {
+        draftNote = value
+        patchSuccess { it.copy(draftNote = value) }
+    }
+
     fun onAddExpense() {
         val amountMinor = draftAmountReais.toLongOrNull()?.times(100) ?: 0L
         if (draftTitle.isBlank() || amountMinor <= 0L) {
@@ -79,11 +85,13 @@ class ExpenseListViewModel @Inject constructor(
                     amountMinor = amountMinor,
                     paidByMemberId = HouseholdSeed.MEMBER_BRUNO,
                     paidByLabel = "Bruno",
+                    note = draftNote,
                 ),
             )
             result.onSuccess {
                 draftTitle = ""
                 draftAmountReais = ""
+                draftNote = ""
                 refresh()
             }.onFailure { error ->
                 _uiState.value = ExpenseListUiState.Error(
@@ -150,6 +158,7 @@ class ExpenseListViewModel @Inject constructor(
             categoryFilter = categoryFilter,
             draftTitle = draftTitle,
             draftAmountReais = draftAmountReais,
+            draftNote = draftNote,
         )
 
     private fun patchSuccess(transform: (ExpenseListContent) -> ExpenseListContent) {
