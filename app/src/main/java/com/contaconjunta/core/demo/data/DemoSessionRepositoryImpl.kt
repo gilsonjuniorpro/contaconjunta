@@ -2,6 +2,7 @@ package com.contaconjunta.core.demo.data
 
 import com.contaconjunta.core.demo.domain.DemoProfile
 import com.contaconjunta.core.demo.domain.DemoSessionRepository
+import com.contaconjunta.core.expense.data.mock.MockExpenseApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -10,6 +11,7 @@ import javax.inject.Singleton
 @Singleton
 class DemoSessionRepositoryImpl @Inject constructor(
     private val dataSource: DemoSessionPreferencesDataSource,
+    private val expenseApi: MockExpenseApi,
 ) : DemoSessionRepository {
     override val activeProfile: Flow<DemoProfile?> =
         dataSource.activeProfileKey.map(DemoProfile::fromStorageKey)
@@ -19,6 +21,11 @@ class DemoSessionRepositoryImpl @Inject constructor(
     }
 
     override suspend fun clearProfile() {
+        dataSource.clearActiveProfileKey()
+    }
+
+    override suspend fun resetDemo() {
+        expenseApi.resetPaidState()
         dataSource.clearActiveProfileKey()
     }
 }

@@ -1,5 +1,6 @@
 package com.contaconjunta.feature.profileselection
 
+import com.contaconjunta.core.demo.DemoNetworkSimulator
 import com.contaconjunta.core.demo.domain.DemoProfile
 import com.contaconjunta.core.demo.fakes.FakeDemoSessionRepository
 import com.google.common.truth.Truth.assertThat
@@ -32,7 +33,7 @@ class ProfileSelectionViewModelTest {
     @Test
     fun init_exposesPersistedProfileWhenPresent() = runTest(dispatcher) {
         val repository = FakeDemoSessionRepository(initialProfile = DemoProfile.ORGANIZER)
-        val viewModel = ProfileSelectionViewModel(repository)
+        val viewModel = ProfileSelectionViewModel(repository, DemoNetworkSimulator())
 
         advanceUntilIdle()
 
@@ -46,7 +47,7 @@ class ProfileSelectionViewModelTest {
     @Test
     fun onProfileSelected_updatesSessionAndUiState() = runTest(dispatcher) {
         val repository = FakeDemoSessionRepository()
-        val viewModel = ProfileSelectionViewModel(repository)
+        val viewModel = ProfileSelectionViewModel(repository, DemoNetworkSimulator())
         advanceUntilIdle()
 
         viewModel.onProfileSelected(DemoProfile.MEMBER)

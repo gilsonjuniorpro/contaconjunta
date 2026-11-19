@@ -9,6 +9,8 @@ class FakeDemoSessionRepository(
     initialProfile: DemoProfile? = null,
 ) : DemoSessionRepository {
     private val profile = MutableStateFlow(initialProfile)
+    var resetCalls: Int = 0
+        private set
 
     override val activeProfile = profile.asStateFlow()
 
@@ -17,6 +19,11 @@ class FakeDemoSessionRepository(
     }
 
     override suspend fun clearProfile() {
+        profile.value = null
+    }
+
+    override suspend fun resetDemo() {
+        resetCalls += 1
         profile.value = null
     }
 }

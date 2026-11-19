@@ -40,4 +40,8 @@
     <string name="action_filter_show_pending">Mostrar só pendentes</string>
     <string name="action_filter_show_paid">Mostrar só pagas</string>
     <string name="action_filter_show_all">Mostrar todas</string>
+    <string name="action_reset_demo">Resetar demonstração</string>
+    <string name="action_enable_forced_failure">Forçar falha de rede</string>
+    <string name="action_disable_forced_failure">Desligar falha forçada</string>
+    <string name="action_toggle_latency">Latência demo: %1$d ms</string>
 </resources>

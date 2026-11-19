@@ -40,6 +40,9 @@ fun ProfileSelectionRoute(
             viewModel.onProfileSelected(profile)
             onProfileChosen(profile)
         },
+        onResetDemo = viewModel::onResetDemo,
+        onToggleForceFailure = viewModel::onToggleForceFailure,
+        onToggleHighLatency = viewModel::onToggleHighLatency,
     )
 }
 
@@ -47,6 +50,9 @@ fun ProfileSelectionRoute(
 fun ProfileSelectionScreen(
     uiState: ProfileSelectionUiState,
     onProfileClick: (DemoProfile) -> Unit,
+    onResetDemo: () -> Unit,
+    onToggleForceFailure: () -> Unit,
+    onToggleHighLatency: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -71,6 +77,35 @@ fun ProfileSelectionScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(8.dp))
+        OutlinedButton(
+            onClick = onResetDemo,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = stringResource(R.string.action_reset_demo))
+        }
+        OutlinedButton(
+            onClick = onToggleForceFailure,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(
+                text = if (uiState.forceFailure) {
+                    stringResource(R.string.action_disable_forced_failure)
+                } else {
+                    stringResource(R.string.action_enable_forced_failure)
+                },
+            )
+        }
+        OutlinedButton(
+            onClick = onToggleHighLatency,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(
+                text = stringResource(
+                    R.string.action_toggle_latency,
+                    uiState.latencyMillis.toInt(),
+                ),
+            )
+        }
 
         if (uiState.isLoading) {
             val loadingDescription = stringResource(R.string.demo_profile_loading)
