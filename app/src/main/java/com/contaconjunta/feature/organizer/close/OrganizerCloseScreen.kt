@@ -36,6 +36,7 @@ fun OrganizerCloseRoute(
     OrganizerCloseScreen(
         uiState = uiState,
         onRetry = viewModel::refresh,
+        onCycleSplitRule = viewModel::onCycleSplitRule,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -45,6 +46,7 @@ fun OrganizerCloseRoute(
 fun OrganizerCloseScreen(
     uiState: OrganizerCloseUiState,
     onRetry: () -> Unit,
+    onCycleSplitRule: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -105,13 +107,19 @@ fun OrganizerCloseScreen(
                     text = stringResource(
                         R.string.organizer_split_shares,
                         HouseholdSeed.members[0].displayName,
-                        "50%",
+                        formatSharePercent(content.splitRule.shares[0].shareBps),
                         HouseholdSeed.members[1].displayName,
-                        "50%",
+                        formatSharePercent(content.splitRule.shares[1].shareBps),
                     ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                OutlinedButton(
+                    onClick = onCycleSplitRule,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(text = stringResource(R.string.action_cycle_split_rule))
+                }
                 Text(
                     text = stringResource(
                         R.string.organizer_month_counts,
@@ -148,6 +156,8 @@ fun OrganizerCloseScreen(
         }
     }
 }
+
+private fun formatSharePercent(shareBps: Int): String = "${shareBps / 100}%"
 
 @Composable
 private fun OrganizerBalanceRow(

@@ -7,6 +7,9 @@ import com.contaconjunta.core.expense.domain.ExpenseError
 import com.contaconjunta.core.expense.domain.ExpenseRepository
 import com.contaconjunta.core.expense.domain.ExpenseSummary
 import com.contaconjunta.core.split.data.mock.HouseholdSeed
+import com.contaconjunta.core.split.domain.SplitRule
+import com.contaconjunta.core.split.domain.SplitRuleCatalog
+import com.contaconjunta.core.split.domain.SplitRuleRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -17,6 +20,7 @@ import javax.inject.Inject
 @HiltViewModel
 class ExpenseListViewModel @Inject constructor(
     private val expenseRepository: ExpenseRepository,
+    private val splitRuleRepository: SplitRuleRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<ExpenseListUiState>(ExpenseListUiState.Loading)
@@ -25,6 +29,7 @@ class ExpenseListViewModel @Inject constructor(
     private var statusFilter: ExpenseStatusFilter = ExpenseStatusFilter.ALL
     private var categoryFilter: String? = null
     private var cached: List<ExpenseSummary> = emptyList()
+    private var activeSplitRule: SplitRule = SplitRuleCatalog.equal
     private var draftTitle: String = ""
     private var draftAmountReais: String = ""
     private var draftNote: String = ""
@@ -36,6 +41,7 @@ class ExpenseListViewModel @Inject constructor(
     fun refresh() {
         viewModelScope.launch {
             _uiState.value = ExpenseListUiState.Loading
+            activeSplitRule = splitRuleRepository.currentRule().getOrDefault(SplitRuleCatalog.equal)
             val result = expenseRepository.listExpenses()
             _uiState.value = result.fold(
                 onSuccess = { expenses ->
@@ -156,6 +162,7 @@ class ExpenseListViewModel @Inject constructor(
             expenses = expenses,
             statusFilter = statusFilter,
             categoryFilter = categoryFilter,
+            splitRule = activeSplitRule,
             draftTitle = draftTitle,
             draftAmountReais = draftAmountReais,
             draftNote = draftNote,

@@ -3,6 +3,7 @@ package com.contaconjunta.feature.member.expenses
 import com.contaconjunta.core.expense.domain.ExpenseError
 import com.contaconjunta.core.expense.domain.ExpenseSummary
 import com.contaconjunta.core.expense.fakes.FakeExpenseRepository
+import com.contaconjunta.core.split.fakes.FakeSplitRuleRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -48,7 +49,7 @@ class ExpenseListViewModelTest {
                 ),
             ),
         )
-        val viewModel = ExpenseListViewModel(repository)
+        val viewModel = ExpenseListViewModel(repository, FakeSplitRuleRepository())
         advanceUntilIdle()
 
         val state = viewModel.uiState.value
@@ -58,7 +59,7 @@ class ExpenseListViewModelTest {
 
     @Test
     fun init_exposesEmptyWhenLedgerIsEmpty() = runTest(dispatcher) {
-        val viewModel = ExpenseListViewModel(FakeExpenseRepository())
+        val viewModel = ExpenseListViewModel(FakeExpenseRepository(), FakeSplitRuleRepository())
         advanceUntilIdle()
         assertThat(viewModel.uiState.value).isEqualTo(ExpenseListUiState.Empty)
     }
@@ -68,7 +69,7 @@ class ExpenseListViewModelTest {
         val repository = FakeExpenseRepository(
             result = Result.failure(ExpenseError.Unavailable()),
         )
-        val viewModel = ExpenseListViewModel(repository)
+        val viewModel = ExpenseListViewModel(repository, FakeSplitRuleRepository())
         advanceUntilIdle()
 
         val state = viewModel.uiState.value as ExpenseListUiState.Error

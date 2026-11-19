@@ -13,7 +13,7 @@ Application ID: `com.contaconjunta`
 
 | Role | Available now | Coming next |
 |------|---------------|-------------|
-| **Organizador** | Equal-split rule, month balances, close readiness (pending vs paid) | Real-time sync / push |
+| **Organizador** | Cycleable split presets, month balances, close readiness | Real-time sync / push |
 | **Membro** | Expense list, add expense, totals, mark as paid, pending/paid filter | Attachments / receipts |
 
 Amounts use `Money(amountMinor)` in **BRL cents** end-to-end. The last selected demo profile is persisted with **DataStore** on device. The household seed (Ana / Bruno) is reproducible in `ExpenseSeed` and `HouseholdSeed`.
@@ -124,7 +124,8 @@ quality sections match what landed on `main`.
 
 - [x] Category filter on the Membro expense list
 - [x] Optional notes on expenses
-- [ ] Custom split, settlement, month history
+- [x] Custom split presets (equal / Ana 60%)
+- [ ] Settlement, month history
 - [ ] Search, remove/reopen expense, member list, close-month mutation
 - [ ] GitHub Actions CI
 

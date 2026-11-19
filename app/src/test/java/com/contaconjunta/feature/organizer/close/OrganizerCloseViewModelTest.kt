@@ -4,6 +4,7 @@ import com.contaconjunta.core.expense.domain.ExpenseError
 import com.contaconjunta.core.expense.domain.ExpenseSummary
 import com.contaconjunta.core.expense.fakes.FakeExpenseRepository
 import com.contaconjunta.core.split.data.mock.HouseholdSeed
+import com.contaconjunta.core.split.fakes.FakeSplitRuleRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -49,7 +50,7 @@ class OrganizerCloseViewModelTest {
                 ),
             ),
         )
-        val viewModel = OrganizerCloseViewModel(repository)
+        val viewModel = OrganizerCloseViewModel(repository, FakeSplitRuleRepository())
         advanceUntilIdle()
 
         val state = viewModel.uiState.value as OrganizerCloseUiState.Success
@@ -76,7 +77,7 @@ class OrganizerCloseViewModelTest {
                 ),
             ),
         )
-        val viewModel = OrganizerCloseViewModel(repository)
+        val viewModel = OrganizerCloseViewModel(repository, FakeSplitRuleRepository())
         advanceUntilIdle()
 
         val state = viewModel.uiState.value as OrganizerCloseUiState.Success
@@ -88,6 +89,7 @@ class OrganizerCloseViewModelTest {
     fun refresh_exposesRetryableError() = runTest(dispatcher) {
         val viewModel = OrganizerCloseViewModel(
             FakeExpenseRepository(result = Result.failure(ExpenseError.Unavailable())),
+            FakeSplitRuleRepository(),
         )
         advanceUntilIdle()
 

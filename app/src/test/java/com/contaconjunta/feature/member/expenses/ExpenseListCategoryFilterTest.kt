@@ -2,6 +2,7 @@ package com.contaconjunta.feature.member.expenses
 
 import com.contaconjunta.core.expense.domain.ExpenseSummary
 import com.contaconjunta.core.expense.fakes.FakeExpenseRepository
+import com.contaconjunta.core.split.fakes.FakeSplitRuleRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -38,6 +39,7 @@ class ExpenseListCategoryFilterTest {
         )
         val viewModel = ExpenseListViewModel(
             FakeExpenseRepository(result = Result.success(expenses)),
+            FakeSplitRuleRepository(),
         )
         advanceUntilIdle()
 

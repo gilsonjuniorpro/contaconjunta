@@ -51,6 +51,7 @@
     <string name="action_add_expense">Adicionar despesa</string>
     <string name="member_add_expense_note_label">Nota (opcional)</string>
     <string name="member_expense_note">Nota: %1$s</string>
+    <string name="action_cycle_split_rule">Trocar regra de divisão</string>
     <string name="action_filter_category_all">Filtrar por categoria: todas</string>
     <string name="action_filter_category_selected">Categoria: %1$s (tocar para trocar)</string>
 </resources>
