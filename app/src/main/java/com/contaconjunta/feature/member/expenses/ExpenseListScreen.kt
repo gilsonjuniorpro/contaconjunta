@@ -129,9 +129,12 @@ fun ExpenseListScreen(
                     onDraftNoteChanged = onDraftNoteChanged,
                     onAddExpense = onAddExpense,
                 )
+                val monthA11y = stringResource(R.string.a11y_cycle_month)
                 OutlinedButton(
                     onClick = onCycleMonth,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics { contentDescription = monthA11y },
                 ) {
                     Text(
                         text = stringResource(
@@ -164,9 +167,12 @@ fun ExpenseListScreen(
                 uiState.content.balances.forEach { balance ->
                     BalanceRow(balance = balance)
                 }
+                val statusA11y = stringResource(R.string.a11y_filter_status)
                 OutlinedButton(
                     onClick = onCycleStatusFilter,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics { contentDescription = statusA11y },
                 ) {
                     Text(
                         text = when (uiState.content.statusFilter) {
@@ -179,9 +185,12 @@ fun ExpenseListScreen(
                         },
                     )
                 }
+                val categoryA11y = stringResource(R.string.a11y_filter_category)
                 OutlinedButton(
                     onClick = onCycleCategoryFilter,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics { contentDescription = categoryA11y },
                 ) {
                     Text(
                         text = uiState.content.categoryFilter?.let { category ->
@@ -189,17 +198,35 @@ fun ExpenseListScreen(
                         } ?: stringResource(R.string.action_filter_category_all),
                     )
                 }
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = 24.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    items(uiState.content.visibleExpenses, key = { it.id }) { expense ->
-                        ExpenseRow(
-                            expense = expense,
-                            splitRule = uiState.content.splitRule,
-                            onMarkPaid = onMarkPaid,
+                when {
+                    uiState.content.isFilteredEmpty -> {
+                        Text(
+                            text = stringResource(R.string.member_expenses_filtered_empty),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                    }
+                    uiState.content.visibleExpenses.isEmpty() -> {
+                        Text(
+                            text = stringResource(R.string.member_expenses_month_empty),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    else -> {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(bottom = 24.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            items(uiState.content.visibleExpenses, key = { it.id }) { expense ->
+                                ExpenseRow(
+                                    expense = expense,
+                                    splitRule = uiState.content.splitRule,
+                                    onMarkPaid = onMarkPaid,
+                                )
+                            }
+                        }
                     }
                 }
             }
