@@ -5,6 +5,8 @@ import com.contaconjunta.core.balance.domain.MemberBalance
 import com.contaconjunta.core.expense.domain.ExpenseSummary
 import com.contaconjunta.core.expense.domain.ExpenseTotals
 import com.contaconjunta.core.split.data.mock.HouseholdSeed
+import com.contaconjunta.core.split.domain.SplitRule
+import com.contaconjunta.core.split.domain.SplitRuleCatalog
 
 enum class ExpenseStatusFilter {
     ALL,
@@ -16,6 +18,7 @@ data class ExpenseListContent(
     val expenses: List<ExpenseSummary>,
     val statusFilter: ExpenseStatusFilter = ExpenseStatusFilter.ALL,
     val categoryFilter: String? = null,
+    val splitRule: SplitRule = SplitRuleCatalog.equal,
     val draftTitle: String = "",
     val draftAmountReais: String = "",
     val draftNote: String = "",
@@ -26,7 +29,7 @@ data class ExpenseListContent(
         get() = BalanceCalculator.fromPaidExpenses(
             members = HouseholdSeed.members,
             expenses = expenses,
-            rule = HouseholdSeed.equalSplit,
+            rule = splitRule,
         )
     val availableCategories: List<String>
         get() = expenses.map { it.categoryLabel }.distinct().sorted()

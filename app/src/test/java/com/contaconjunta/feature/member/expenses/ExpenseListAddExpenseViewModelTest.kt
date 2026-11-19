@@ -2,6 +2,7 @@ package com.contaconjunta.feature.member.expenses
 
 import com.contaconjunta.core.expense.domain.ExpenseSummary
 import com.contaconjunta.core.expense.fakes.FakeExpenseRepository
+import com.contaconjunta.core.split.fakes.FakeSplitRuleRepository
 import com.contaconjunta.core.split.data.mock.HouseholdSeed
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
@@ -35,7 +36,7 @@ class ExpenseListAddExpenseViewModelTest {
         val repository = FakeExpenseRepository(
             result = Result.success(listOf(sampleExpense())),
         )
-        val viewModel = ExpenseListViewModel(repository)
+        val viewModel = ExpenseListViewModel(repository, FakeSplitRuleRepository())
         advanceUntilIdle()
 
         viewModel.onAddExpense()
@@ -53,7 +54,7 @@ class ExpenseListAddExpenseViewModelTest {
             result = Result.success(listOf(sampleExpense())),
             addResult = Result.success(created),
         )
-        val viewModel = ExpenseListViewModel(repository)
+        val viewModel = ExpenseListViewModel(repository, FakeSplitRuleRepository())
         advanceUntilIdle()
 
         viewModel.onDraftTitleChanged("Farmácia")

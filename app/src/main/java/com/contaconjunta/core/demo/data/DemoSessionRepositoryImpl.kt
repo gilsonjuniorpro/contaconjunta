@@ -3,6 +3,7 @@ package com.contaconjunta.core.demo.data
 import com.contaconjunta.core.demo.domain.DemoProfile
 import com.contaconjunta.core.demo.domain.DemoSessionRepository
 import com.contaconjunta.core.expense.data.mock.MockExpenseApi
+import com.contaconjunta.core.split.data.mock.MockSplitRuleApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -12,6 +13,7 @@ import javax.inject.Singleton
 class DemoSessionRepositoryImpl @Inject constructor(
     private val dataSource: DemoSessionPreferencesDataSource,
     private val expenseApi: MockExpenseApi,
+    private val splitRuleApi: MockSplitRuleApi,
 ) : DemoSessionRepository {
     override val activeProfile: Flow<DemoProfile?> =
         dataSource.activeProfileKey.map(DemoProfile::fromStorageKey)
@@ -26,6 +28,7 @@ class DemoSessionRepositoryImpl @Inject constructor(
 
     override suspend fun resetDemo() {
         expenseApi.resetPaidState()
+        splitRuleApi.reset()
         dataSource.clearActiveProfileKey()
     }
 }

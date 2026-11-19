@@ -182,7 +182,11 @@ fun ExpenseListScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     items(uiState.content.visibleExpenses, key = { it.id }) { expense ->
-                        ExpenseRow(expense = expense, onMarkPaid = onMarkPaid)
+                        ExpenseRow(
+                            expense = expense,
+                            splitRule = uiState.content.splitRule,
+                            onMarkPaid = onMarkPaid,
+                        )
                     }
                 }
             }
@@ -279,6 +283,7 @@ private fun BalanceRow(
 @Composable
 private fun ExpenseRow(
     expense: ExpenseSummary,
+    splitRule: com.contaconjunta.core.split.domain.SplitRule,
     onMarkPaid: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -341,13 +346,13 @@ private fun ExpenseRow(
                 MaterialTheme.colorScheme.error
             },
         )
-        val parts = SplitCalculator.splitAmount(expense.amountMinor, HouseholdSeed.equalSplit)
+        val parts = SplitCalculator.splitAmount(expense.amountMinor, splitRule)
         val anaShare = Money.brl(parts.getValue(HouseholdSeed.MEMBER_ANA)).formatBrl()
         val brunoShare = Money.brl(parts.getValue(HouseholdSeed.MEMBER_BRUNO)).formatBrl()
         Text(
             text = stringResource(
                 R.string.member_expense_split,
-                HouseholdSeed.equalSplit.label,
+                splitRule.label,
                 anaShare,
                 brunoShare,
             ),

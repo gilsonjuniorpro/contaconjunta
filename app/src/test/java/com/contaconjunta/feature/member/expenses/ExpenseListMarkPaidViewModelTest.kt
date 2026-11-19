@@ -2,6 +2,7 @@ package com.contaconjunta.feature.member.expenses
 
 import com.contaconjunta.core.expense.domain.ExpenseSummary
 import com.contaconjunta.core.expense.fakes.FakeExpenseRepository
+import com.contaconjunta.core.split.fakes.FakeSplitRuleRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -46,7 +47,7 @@ class ExpenseListMarkPaidViewModelTest {
             result = Result.success(listOf(pending)),
             markResult = Result.success(paid),
         )
-        val viewModel = ExpenseListViewModel(repository)
+        val viewModel = ExpenseListViewModel(repository, FakeSplitRuleRepository())
         advanceUntilIdle()
 
         repository.setResult(Result.success(listOf(paid)))
