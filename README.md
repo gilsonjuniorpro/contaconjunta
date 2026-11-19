@@ -1,11 +1,10 @@
 # Conta Conjunta
 
-**Conta Conjunta** is a Jetpack Compose Android demo for shared household expenses. One install lets you switch between **Organizador** and **Membro**, with an offline mock ledger planned so demos need no cloud account.
+**Conta Conjunta** is a Jetpack Compose Android demo for shared household expenses. One install lets you switch between **Organizador** and **Membro**, with an offline mock ledger so demos need no cloud account.
 
 Application ID: `com.contaconjunta`
 
-> **Phase 1 (today):** demo shell + shared expenses mock ledger for Membro.  
-> **Phase 1 (next):** Money/totals, split rules, month settlement, mark as paid, Organizador hub.  
+> **Phase 1 (today):** shared expenses with equal split, month balances, mark as paid, Organizador close readiness, pending/paid filters, demo reset and network controls.  
 > **Phase 2 (later):** swap mock repositories for a real API without rewriting the UI loop.
 
 ---
@@ -14,10 +13,18 @@ Application ID: `com.contaconjunta`
 
 | Role | Available now | Coming next |
 |------|---------------|-------------|
-| **Organizador** | Split rule, month balances and close readiness | — |
-| **Membro** | Expenses, split, balances, mark as paid, pending/paid filter | — |
+| **Organizador** | Equal-split rule, month balances, close readiness (pending vs paid) | Real-time sync / push |
+| **Membro** | Expense list, totals, mark as paid, pending/paid filter | Attachments / receipts |
 
-Amounts use `Money(amountMinor)` in **BRL cents** end-to-end. The last selected demo profile is persisted with **DataStore** on device. The household seed (Ana / Bruno) is reproducible in `ExpenseSeed`.
+Amounts use `Money(amountMinor)` in **BRL cents** end-to-end. The last selected demo profile is persisted with **DataStore** on device. The household seed (Ana / Bruno) is reproducible in `ExpenseSeed` and `HouseholdSeed`.
+
+### Demo loop
+
+1. Choose **Membro** → see seeded expenses, totals and who owes what.
+2. Mark pending expenses as paid → balances update.
+3. Filter pending / paid / all.
+4. Switch to **Organizador** → review split rule and close readiness.
+5. On profile selection, reset the demo or toggle latency / forced failure.
 
 ---
 
@@ -27,7 +34,7 @@ Amounts use `Money(amountMinor)` in **BRL cents** end-to-end. The last selected 
 app/
   feature/          # UI + ViewModels by role (organizer, member, profile selection)
   core/
-    demo/           # Demo profile session (DataStore) + network simulator
+    demo/           # Demo session, reset, network simulator
     expense/        # Shared household ledger (domain / data / mock seed)
     money/          # Money + BRL formatting
     split/          # Household members + equal split calculator
@@ -40,9 +47,10 @@ app/
 ### Design choices
 
 - **UDF ViewModels** – UI state via `StateFlow`; screens collect with lifecycle awareness.
-- **Domain / data split** – repositories hide persistence; future mock APIs sit behind the same contracts.
+- **Domain / data split** – repositories hide persistence; future HTTP APIs sit behind the same contracts.
 - **Hilt + KSP** – constructor injection for ViewModels and singletons.
 - **Typed navigation** – `@Serializable` routes with Compose Navigation.
+- **Integer money** – never floating-point reais in domain logic.
 
 ---
 
@@ -83,7 +91,7 @@ app/
 ./gradlew testDebugUnitTest
 ```
 
-Coverage today includes demo session restore, the shared expense ledger, `Money` / `ExpenseTotals`, equal-split, balances, mark-as-paid, Organizador close readiness, pending/paid filters, demo reset and network controls.
+Coverage includes demo session restore, expense ledger, `Money` / `ExpenseTotals`, equal-split, month balances, mark-as-paid, Organizador close readiness, pending/paid filters, demo reset and network controls.
 
 ---
 
@@ -97,7 +105,7 @@ quality sections match what landed on `main`.
 
 ## Roadmap
 
-### Phase 1 — demo shell
+### Phase 1 — offline demo loop
 
 - [x] Hilt application + typed navigation
 - [x] Organizador / Membro profile selection with DataStore restore
