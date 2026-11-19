@@ -18,6 +18,7 @@ data class ExpenseListContent(
     val categoryFilter: String? = null,
     val draftTitle: String = "",
     val draftAmountReais: String = "",
+    val draftNote: String = "",
     val formError: Boolean = false,
 ) {
     val totals: ExpenseTotals get() = ExpenseTotals.from(expenses)

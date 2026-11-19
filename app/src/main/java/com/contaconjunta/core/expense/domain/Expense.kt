@@ -13,4 +13,5 @@ data class ExpenseSummary(
     val paidByLabel: String,
     val isPaid: Boolean,
     val recordedOnLabel: String,
+    val note: String = "",
 )
