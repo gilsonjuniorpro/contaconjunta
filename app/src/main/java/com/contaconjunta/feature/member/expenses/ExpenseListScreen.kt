@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.contaconjunta.R
+import com.contaconjunta.core.balance.domain.MemberBalance
 import com.contaconjunta.core.expense.domain.ExpenseSummary
 import com.contaconjunta.core.money.Money
 import com.contaconjunta.core.split.data.mock.HouseholdSeed
@@ -119,6 +120,13 @@ fun ExpenseListScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                Text(
+                    text = stringResource(R.string.member_balances_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                uiState.content.balances.forEach { balance ->
+                    BalanceRow(balance = balance)
+                }
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(bottom = 24.dp),
@@ -131,6 +139,35 @@ fun ExpenseListScreen(
             }
         }
     }
+}
+
+@Composable
+private fun BalanceRow(
+    balance: MemberBalance,
+    modifier: Modifier = Modifier,
+) {
+    val label = when {
+        balance.netMinor == 0L -> stringResource(
+            R.string.member_balance_settled,
+            balance.displayName,
+        )
+        balance.isOwed -> stringResource(
+            R.string.member_balance_owed,
+            balance.displayName,
+            balance.net.formatBrl(),
+        )
+        else -> stringResource(
+            R.string.member_balance_owes,
+            balance.displayName,
+            balance.net.formatBrl(),
+        )
+    }
+    Text(
+        text = label,
+        modifier = modifier.fillMaxWidth(),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 @Composable
