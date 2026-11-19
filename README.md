@@ -14,7 +14,7 @@ Application ID: `com.contaconjunta`
 
 | Role | Available now | Coming next |
 |------|---------------|-------------|
-| **Organizador** | Demo hub placeholder after profile selection | Month close controls |
+| **Organizador** | Split rule, month balances and close readiness | Demo reset / network controls |
 | **Membro** | Expenses, split, balances and mark as paid | Pending/paid filters |
 
 Amounts use `Money(amountMinor)` in **BRL cents** end-to-end. The last selected demo profile is persisted with **DataStore** on device. The household seed (Ana / Bruno) is reproducible in `ExpenseSeed`.
@@ -106,7 +106,8 @@ quality sections match what landed on `main`.
 - [x] Equal split rules (basis points, remainder-safe)
 - [x] Month balances / who owes what (from paid expenses)
 - [x] Mark expense as paid (mock mutation)
-- [ ] Organizador rules / close
+- [x] Organizador rules / month close readiness
+- [ ] Pending/paid filters
 - [ ] Demo household reset
 
 ### Phase 2 — real API

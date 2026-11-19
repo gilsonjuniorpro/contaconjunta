@@ -8,6 +8,15 @@
     <string name="demo_profile_loading">Carregando perfil de demonstração</string>
     <string name="organizer_hub_title">Experiência do organizador</string>
     <string name="organizer_hub_supporting">Em breve: regras de divisão, fechamento do mês e quem deve o quê.</string>
+    <string name="organizer_close_title">Fechamento do mês</string>
+    <string name="organizer_close_supporting">Revise a regra de divisão, os saldos e se ainda há despesas pendentes.</string>
+    <string name="organizer_close_loading">Carregando fechamento do mês</string>
+    <string name="organizer_close_error">Não foi possível carregar o fechamento. Tente de novo.</string>
+    <string name="organizer_split_rule">Regra atual: %1$s</string>
+    <string name="organizer_split_shares">%1$s %2$s · %3$s %4$s</string>
+    <string name="organizer_month_counts">%1$d pagas · %2$d pendentes · total %3$s</string>
+    <string name="organizer_close_ready">Mês pronto para fechar: todas as despesas estão pagas.</string>
+    <string name="organizer_close_blocked">Ainda há %1$d despesa(s) pendente(s) antes do fechamento.</string>
     <string name="member_hub_title">Experiência do membro</string>
     <string name="member_hub_supporting">Em breve: lançar despesas compartilhadas, anexos e marcar como pago.</string>
     <string name="member_expenses_title">Despesas da casa</string>
