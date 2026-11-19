@@ -24,6 +24,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.contaconjunta.R
 import com.contaconjunta.core.balance.domain.MemberBalance
+import com.contaconjunta.core.money.Money
 import com.contaconjunta.core.split.data.mock.HouseholdSeed
 
 @Composable
@@ -37,6 +38,7 @@ fun OrganizerCloseRoute(
         uiState = uiState,
         onRetry = viewModel::refresh,
         onCycleSplitRule = viewModel::onCycleSplitRule,
+        onRecordSuggestedSettlement = viewModel::onRecordSuggestedSettlement,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -47,6 +49,7 @@ fun OrganizerCloseScreen(
     uiState: OrganizerCloseUiState,
     onRetry: () -> Unit,
     onCycleSplitRule: () -> Unit,
+    onRecordSuggestedSettlement: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -135,6 +138,42 @@ fun OrganizerCloseScreen(
                 )
                 content.balances.forEach { balance ->
                     OrganizerBalanceRow(balance = balance)
+                }
+                content.suggestedSettlement?.let { suggested ->
+                    Text(
+                        text = stringResource(
+                            R.string.organizer_suggested_settlement,
+                            suggested.fromLabel,
+                            Money.brl(suggested.amountMinor).formatBrl(),
+                            suggested.toLabel,
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Button(
+                        onClick = onRecordSuggestedSettlement,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(text = stringResource(R.string.action_record_settlement))
+                    }
+                }
+                if (content.settlements.isNotEmpty()) {
+                    Text(
+                        text = stringResource(R.string.organizer_settlements_title),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    content.settlements.forEach { transfer ->
+                        Text(
+                            text = stringResource(
+                                R.string.organizer_settlement_row,
+                                transfer.fromLabel,
+                                Money.brl(transfer.amountMinor).formatBrl(),
+                                transfer.toLabel,
+                                transfer.recordedOnLabel,
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
                 Text(
                     text = if (content.canCloseMonth) {

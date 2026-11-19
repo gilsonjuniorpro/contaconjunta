@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import com.contaconjunta.core.demo.DemoNetworkSimulator
 import com.contaconjunta.core.demo.domain.DemoProfile
 import com.contaconjunta.core.expense.data.mock.MockExpenseApi
+import com.contaconjunta.core.settlement.data.mock.MockSettlementApi
 import com.contaconjunta.core.split.data.mock.MockSplitRuleApi
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -64,6 +65,7 @@ class DemoSessionRepositoryImplTest {
             dataSource = DemoSessionPreferencesDataSource(dataStore),
             expenseApi = MockExpenseApi(simulator),
             splitRuleApi = MockSplitRuleApi(simulator),
+            settlementApi = MockSettlementApi(simulator),
         )
     }
 }

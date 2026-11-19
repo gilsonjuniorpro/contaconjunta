@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.contaconjunta.core.balance.domain.BalanceCalculator
 import com.contaconjunta.core.expense.domain.ExpenseRepository
 import com.contaconjunta.core.expense.domain.ExpenseTotals
+import com.contaconjunta.core.settlement.domain.SettlementRepository
 import com.contaconjunta.core.split.data.mock.HouseholdSeed
 import com.contaconjunta.core.split.domain.SplitRuleRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -18,6 +19,7 @@ import javax.inject.Inject
 class OrganizerCloseViewModel @Inject constructor(
     private val expenseRepository: ExpenseRepository,
     private val splitRuleRepository: SplitRuleRepository,
+    private val settlementRepository: SettlementRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<OrganizerCloseUiState>(OrganizerCloseUiState.Loading)
@@ -32,7 +34,12 @@ class OrganizerCloseViewModel @Inject constructor(
             _uiState.value = OrganizerCloseUiState.Loading
             val ruleResult = splitRuleRepository.currentRule()
             val expensesResult = expenseRepository.listExpenses()
-            _uiState.value = if (ruleResult.isFailure || expensesResult.isFailure) {
+            val settlementsResult = settlementRepository.listSettlements()
+            _uiState.value = if (
+                ruleResult.isFailure ||
+                expensesResult.isFailure ||
+                settlementsResult.isFailure
+            ) {
                 OrganizerCloseUiState.Error(canRetry = true)
             } else {
                 val rule = ruleResult.getOrThrow()
@@ -46,6 +53,7 @@ class OrganizerCloseViewModel @Inject constructor(
                             expenses = expenses,
                             rule = rule,
                         ),
+                        settlements = settlementsResult.getOrThrow(),
                         pendingCount = expenses.count { !it.isPaid },
                         paidCount = expenses.count { it.isPaid },
                     ),
@@ -58,6 +66,23 @@ class OrganizerCloseViewModel @Inject constructor(
         viewModelScope.launch {
             splitRuleRepository.cycleRule()
                 .onSuccess { refresh() }
+                .onFailure {
+                    _uiState.value = OrganizerCloseUiState.Error(canRetry = true)
+                }
+        }
+    }
+
+    fun onRecordSuggestedSettlement() {
+        val current = _uiState.value as? OrganizerCloseUiState.Success ?: return
+        val suggested = current.content.suggestedSettlement ?: return
+        viewModelScope.launch {
+            settlementRepository.recordSettlement(
+                fromMemberId = suggested.fromMemberId,
+                fromLabel = suggested.fromLabel,
+                toMemberId = suggested.toMemberId,
+                toLabel = suggested.toLabel,
+                amountMinor = suggested.amountMinor,
+            ).onSuccess { refresh() }
                 .onFailure {
                     _uiState.value = OrganizerCloseUiState.Error(canRetry = true)
                 }

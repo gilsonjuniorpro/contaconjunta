@@ -125,7 +125,8 @@ quality sections match what landed on `main`.
 - [x] Category filter on the Membro expense list
 - [x] Optional notes on expenses
 - [x] Custom split presets (equal / Ana 60%)
-- [ ] Settlement, month history
+- [x] Record suggested settlement transfer
+- [ ] Month history
 - [ ] Search, remove/reopen expense, member list, close-month mutation
 - [ ] GitHub Actions CI
 
