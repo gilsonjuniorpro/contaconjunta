@@ -56,6 +56,12 @@ data class ExpenseListContent(
                 byStatus.filter { it.categoryLabel == categoryFilter }
             }
         }
+
+    val hasActiveListFilters: Boolean
+        get() = statusFilter != ExpenseStatusFilter.ALL || categoryFilter != null
+
+    val isFilteredEmpty: Boolean
+        get() = visibleExpenses.isEmpty() && monthExpenses.isNotEmpty() && hasActiveListFilters
 }
 
 fun monthLabel(monthKey: String): String = when (monthKey) {
