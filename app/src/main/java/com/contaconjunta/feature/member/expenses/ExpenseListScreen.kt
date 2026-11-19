@@ -45,6 +45,7 @@ fun ExpenseListRoute(
         uiState = uiState,
         onRetry = viewModel::refresh,
         onMarkPaid = viewModel::onMarkPaid,
+        onReopenExpense = viewModel::onReopenExpense,
         onCycleStatusFilter = viewModel::onCycleStatusFilter,
         onCycleCategoryFilter = viewModel::onCycleCategoryFilter,
         onCycleMonth = viewModel::onCycleMonth,
@@ -63,6 +64,7 @@ fun ExpenseListScreen(
     uiState: ExpenseListUiState,
     onRetry: () -> Unit,
     onMarkPaid: (String) -> Unit,
+    onReopenExpense: (String) -> Unit,
     onCycleStatusFilter: () -> Unit,
     onCycleCategoryFilter: () -> Unit,
     onCycleMonth: () -> Unit,
@@ -233,6 +235,7 @@ fun ExpenseListScreen(
                                     expense = expense,
                                     splitRule = uiState.content.splitRule,
                                     onMarkPaid = onMarkPaid,
+                                    onReopenExpense = onReopenExpense,
                                 )
                             }
                         }
@@ -334,6 +337,7 @@ private fun ExpenseRow(
     expense: ExpenseSummary,
     splitRule: com.contaconjunta.core.split.domain.SplitRule,
     onMarkPaid: (String) -> Unit,
+    onReopenExpense: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val amountLabel = Money.brl(expense.amountMinor).formatBrl()
@@ -421,6 +425,13 @@ private fun ExpenseRow(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(text = stringResource(R.string.action_mark_expense_paid))
+            }
+        } else {
+            OutlinedButton(
+                onClick = { onReopenExpense(expense.id) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(text = stringResource(R.string.action_reopen_expense))
             }
         }
     }

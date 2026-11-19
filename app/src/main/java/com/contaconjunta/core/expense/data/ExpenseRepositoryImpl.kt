@@ -23,6 +23,11 @@ class ExpenseRepositoryImpl @Inject constructor(
             dataSource.markExpensePaid(expenseId).toDomain()
         }.mapFailure()
 
+    override suspend fun reopenExpense(expenseId: String): Result<ExpenseSummary> =
+        runCatching {
+            dataSource.reopenExpense(expenseId).toDomain()
+        }.mapFailure()
+
     override suspend fun addExpense(input: AddExpenseInput): Result<ExpenseSummary> =
         runCatching {
             if (input.title.isBlank() || input.amountMinor <= 0L) {

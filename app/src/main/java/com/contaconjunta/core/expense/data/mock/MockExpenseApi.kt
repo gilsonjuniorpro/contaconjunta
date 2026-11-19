@@ -37,6 +37,14 @@ class MockExpenseApi @Inject constructor(
             updated
         }
 
+    override suspend fun reopenExpense(expenseId: String): ExpenseDto =
+        networkSimulator.run {
+            val current = expenses[expenseId] ?: throw ExpenseError.NotFound()
+            val updated = current.copy(isPaid = false)
+            expenses[expenseId] = updated
+            updated
+        }
+
     override suspend fun addExpense(expense: ExpenseDto): ExpenseDto =
         networkSimulator.run {
             if (expense.title.isBlank() || expense.amountMinor <= 0L) {

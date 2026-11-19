@@ -191,6 +191,19 @@ class ExpenseListViewModel @Inject constructor(
         }
     }
 
+    fun onReopenExpense(expenseId: String) {
+        viewModelScope.launch {
+            val result = expenseRepository.reopenExpense(expenseId)
+            result.onSuccess { refresh() }
+                .onFailure { error ->
+                    _uiState.value = ExpenseListUiState.Error(
+                        reason = error.toReason(),
+                        canRetry = true,
+                    )
+                }
+        }
+    }
+
     private fun currentContent(expenses: List<ExpenseSummary>) =
         ExpenseListContent(
             expenses = expenses,

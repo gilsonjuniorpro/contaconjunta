@@ -9,6 +9,8 @@ interface ExpenseRepository {
 
     suspend fun markExpensePaid(expenseId: String): Result<ExpenseSummary>
 
+    suspend fun reopenExpense(expenseId: String): Result<ExpenseSummary>
+
     suspend fun addExpense(input: AddExpenseInput): Result<ExpenseSummary>
 
     suspend fun removeExpense(expenseId: String): Result<ExpenseSummary>
