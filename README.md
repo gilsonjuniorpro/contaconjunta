@@ -80,6 +80,8 @@ app/
 ./gradlew testDebugUnitTest
 ```
 
+Coverage today includes demo session restore and the shared expense ledger (`ExpenseRepositoryImpl`, `ExpenseListViewModel`).
+
 ---
 
 ## Status board
