@@ -16,6 +16,7 @@ enum class ExpenseStatusFilter {
 
 data class ExpenseListContent(
     val expenses: List<ExpenseSummary>,
+    val selectedMonthKey: String = "2025-11",
     val statusFilter: ExpenseStatusFilter = ExpenseStatusFilter.ALL,
     val categoryFilter: String? = null,
     val splitRule: SplitRule = SplitRuleCatalog.equal,
@@ -24,21 +25,30 @@ data class ExpenseListContent(
     val draftNote: String = "",
     val formError: Boolean = false,
 ) {
-    val totals: ExpenseTotals get() = ExpenseTotals.from(expenses)
+    val availableMonths: List<String>
+        get() = expenses.map { it.monthKey }.distinct().sortedDescending()
+
+    val monthExpenses: List<ExpenseSummary>
+        get() = expenses.filter { it.monthKey == selectedMonthKey }
+
+    val selectedMonthLabel: String
+        get() = monthLabel(selectedMonthKey)
+
+    val totals: ExpenseTotals get() = ExpenseTotals.from(monthExpenses)
     val balances: List<MemberBalance>
         get() = BalanceCalculator.fromPaidExpenses(
             members = HouseholdSeed.members,
-            expenses = expenses,
+            expenses = monthExpenses,
             rule = splitRule,
         )
     val availableCategories: List<String>
-        get() = expenses.map { it.categoryLabel }.distinct().sorted()
+        get() = monthExpenses.map { it.categoryLabel }.distinct().sorted()
     val visibleExpenses: List<ExpenseSummary>
         get() {
             val byStatus = when (statusFilter) {
-                ExpenseStatusFilter.ALL -> expenses
-                ExpenseStatusFilter.PENDING -> expenses.filter { !it.isPaid }
-                ExpenseStatusFilter.PAID -> expenses.filter { it.isPaid }
+                ExpenseStatusFilter.ALL -> monthExpenses
+                ExpenseStatusFilter.PENDING -> monthExpenses.filter { !it.isPaid }
+                ExpenseStatusFilter.PAID -> monthExpenses.filter { it.isPaid }
             }
             return if (categoryFilter == null) {
                 byStatus
@@ -46,6 +56,13 @@ data class ExpenseListContent(
                 byStatus.filter { it.categoryLabel == categoryFilter }
             }
         }
+}
+
+fun monthLabel(monthKey: String): String = when (monthKey) {
+    "2025-10" -> "Outubro 2025"
+    "2025-11" -> "Novembro 2025"
+    "2025-12" -> "Dezembro 2025"
+    else -> monthKey
 }
 
 sealed interface ExpenseListUiState {

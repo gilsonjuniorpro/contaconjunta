@@ -14,4 +14,5 @@ data class ExpenseSummary(
     val isPaid: Boolean,
     val recordedOnLabel: String,
     val note: String = "",
+    val monthKey: String = "2025-11",
 )

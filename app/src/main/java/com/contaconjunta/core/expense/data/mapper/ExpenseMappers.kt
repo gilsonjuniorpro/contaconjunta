@@ -14,4 +14,5 @@ fun ExpenseDto.toDomain(): ExpenseSummary =
         isPaid = isPaid,
         recordedOnLabel = recordedOnLabel,
         note = note,
+        monthKey = monthKey,
     )

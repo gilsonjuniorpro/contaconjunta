@@ -28,6 +28,7 @@ class ExpenseListViewModel @Inject constructor(
 
     private var statusFilter: ExpenseStatusFilter = ExpenseStatusFilter.ALL
     private var categoryFilter: String? = null
+    private var selectedMonthKey: String = "2025-11"
     private var cached: List<ExpenseSummary> = emptyList()
     private var activeSplitRule: SplitRule = SplitRuleCatalog.equal
     private var draftTitle: String = ""
@@ -125,7 +126,11 @@ class ExpenseListViewModel @Inject constructor(
     }
 
     fun onCycleCategoryFilter() {
-        val categories = cached.map { it.categoryLabel }.distinct().sorted()
+        val categories = cached
+            .filter { it.monthKey == selectedMonthKey }
+            .map { it.categoryLabel }
+            .distinct()
+            .sorted()
         categoryFilter = when {
             categories.isEmpty() -> null
             categoryFilter == null -> categories.first()
@@ -138,6 +143,29 @@ class ExpenseListViewModel @Inject constructor(
         if (current is ExpenseListUiState.Success) {
             _uiState.value = ExpenseListUiState.Success(
                 current.content.copy(categoryFilter = categoryFilter),
+            )
+        } else if (cached.isNotEmpty()) {
+            _uiState.value = ExpenseListUiState.Success(currentContent(cached))
+        }
+    }
+
+    fun onCycleMonth() {
+        val months = cached.map { it.monthKey }.distinct().sortedDescending()
+        if (months.isEmpty()) return
+        val index = months.indexOf(selectedMonthKey)
+        selectedMonthKey = if (index < 0 || index >= months.lastIndex) {
+            months.first()
+        } else {
+            months[index + 1]
+        }
+        categoryFilter = null
+        val current = _uiState.value
+        if (current is ExpenseListUiState.Success) {
+            _uiState.value = ExpenseListUiState.Success(
+                current.content.copy(
+                    selectedMonthKey = selectedMonthKey,
+                    categoryFilter = null,
+                ),
             )
         } else if (cached.isNotEmpty()) {
             _uiState.value = ExpenseListUiState.Success(currentContent(cached))
@@ -160,6 +188,7 @@ class ExpenseListViewModel @Inject constructor(
     private fun currentContent(expenses: List<ExpenseSummary>) =
         ExpenseListContent(
             expenses = expenses,
+            selectedMonthKey = selectedMonthKey,
             statusFilter = statusFilter,
             categoryFilter = categoryFilter,
             splitRule = activeSplitRule,

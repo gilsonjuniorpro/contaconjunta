@@ -9,6 +9,18 @@ import com.contaconjunta.core.split.data.mock.HouseholdSeed
 object ExpenseSeed {
     val expenses: List<ExpenseDto> = listOf(
         ExpenseDto(
+            id = "exp_gas_oct",
+            title = "Gás",
+            categoryLabel = "Utilidades",
+            amountMinor = 9_900L,
+            paidByMemberId = HouseholdSeed.MEMBER_ANA,
+            paidByLabel = "Ana",
+            isPaid = true,
+            recordedOnLabel = "20 out",
+            note = "Botijão do mês passado",
+            monthKey = "2025-10",
+        ),
+        ExpenseDto(
             id = "exp_rent",
             title = "Aluguel",
             categoryLabel = "Moradia",
@@ -18,6 +30,7 @@ object ExpenseSeed {
             isPaid = true,
             recordedOnLabel = "01 nov",
             note = "Contrato do apto 42",
+            monthKey = "2025-11",
         ),
         ExpenseDto(
             id = "exp_power",
@@ -29,6 +42,7 @@ object ExpenseSeed {
             isPaid = false,
             recordedOnLabel = "05 nov",
             note = "Leitura do medidor em 04 nov",
+            monthKey = "2025-11",
         ),
         ExpenseDto(
             id = "exp_groceries",
@@ -39,6 +53,7 @@ object ExpenseSeed {
             paidByLabel = "Ana",
             isPaid = false,
             recordedOnLabel = "08 nov",
+            monthKey = "2025-11",
         ),
         ExpenseDto(
             id = "exp_internet",
@@ -49,6 +64,7 @@ object ExpenseSeed {
             paidByLabel = "Bruno",
             isPaid = true,
             recordedOnLabel = "10 nov",
+            monthKey = "2025-11",
         ),
         ExpenseDto(
             id = "exp_streaming",
@@ -60,6 +76,7 @@ object ExpenseSeed {
             isPaid = false,
             recordedOnLabel = "12 nov",
             note = "Plano compartilhado",
+            monthKey = "2025-11",
         ),
     )
 }

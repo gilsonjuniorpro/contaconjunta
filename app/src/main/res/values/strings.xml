@@ -58,4 +58,5 @@
     <string name="organizer_settlement_row">%1$s → %2$s → %3$s · %4$s</string>
     <string name="action_filter_category_all">Filtrar por categoria: todas</string>
     <string name="action_filter_category_selected">Categoria: %1$s (tocar para trocar)</string>
+    <string name="action_cycle_month">Mês: %1$s (tocar para trocar)</string>
 </resources>
