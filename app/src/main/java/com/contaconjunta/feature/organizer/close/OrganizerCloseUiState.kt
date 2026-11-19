@@ -4,6 +4,8 @@ import com.contaconjunta.core.balance.domain.MemberBalance
 import com.contaconjunta.core.expense.domain.ExpenseSummary
 import com.contaconjunta.core.expense.domain.ExpenseTotals
 import com.contaconjunta.core.settlement.domain.SettlementTransfer
+import com.contaconjunta.core.split.data.mock.HouseholdSeed
+import com.contaconjunta.core.split.domain.HouseholdMember
 import com.contaconjunta.core.split.domain.SplitRule
 
 data class SuggestedSettlement(
@@ -20,6 +22,7 @@ data class OrganizerCloseContent(
     val balances: List<MemberBalance>,
     val settlements: List<SettlementTransfer>,
     val expenses: List<ExpenseSummary> = emptyList(),
+    val members: List<HouseholdMember> = HouseholdSeed.members,
     val pendingCount: Int,
     val paidCount: Int,
 ) {

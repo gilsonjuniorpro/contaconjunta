@@ -55,6 +55,7 @@ class OrganizerCloseViewModel @Inject constructor(
                         ),
                         settlements = settlementsResult.getOrThrow(),
                         expenses = expenses,
+                        members = HouseholdSeed.members,
                         pendingCount = expenses.count { !it.isPaid },
                         paidCount = expenses.count { it.isPaid },
                     ),
