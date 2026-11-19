@@ -1,0 +1,179 @@
+package com.contaconjunta.feature.organizer.close
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.contaconjunta.R
+import com.contaconjunta.core.balance.domain.MemberBalance
+import com.contaconjunta.core.split.data.mock.HouseholdSeed
+
+@Composable
+fun OrganizerCloseRoute(
+    onSwitchProfile: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: OrganizerCloseViewModel = hiltViewModel(),
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    OrganizerCloseScreen(
+        uiState = uiState,
+        onRetry = viewModel::refresh,
+        onSwitchProfile = onSwitchProfile,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun OrganizerCloseScreen(
+    uiState: OrganizerCloseUiState,
+    onRetry: () -> Unit,
+    onSwitchProfile: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 24.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.organizer_close_title),
+            style = MaterialTheme.typography.headlineMedium,
+        )
+        Text(
+            text = stringResource(R.string.organizer_close_supporting),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        OutlinedButton(
+            onClick = onSwitchProfile,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = stringResource(R.string.action_switch_demo_profile))
+        }
+
+        when (uiState) {
+            OrganizerCloseUiState.Loading -> {
+                val loading = stringResource(R.string.organizer_close_loading)
+                CircularProgressIndicator(
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .semantics { contentDescription = loading },
+                )
+            }
+            is OrganizerCloseUiState.Error -> {
+                Text(
+                    text = stringResource(R.string.organizer_close_error),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.error,
+                )
+                if (uiState.canRetry) {
+                    Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) {
+                        Text(text = stringResource(R.string.action_retry))
+                    }
+                }
+            }
+            is OrganizerCloseUiState.Success -> {
+                val content = uiState.content
+                Text(
+                    text = stringResource(
+                        R.string.organizer_split_rule,
+                        content.splitRule.label,
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    text = stringResource(
+                        R.string.organizer_split_shares,
+                        HouseholdSeed.members[0].displayName,
+                        "50%",
+                        HouseholdSeed.members[1].displayName,
+                        "50%",
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = stringResource(
+                        R.string.organizer_month_counts,
+                        content.paidCount,
+                        content.pendingCount,
+                        content.totals.total.formatBrl(),
+                    ),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+                Text(
+                    text = stringResource(R.string.member_balances_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                content.balances.forEach { balance ->
+                    OrganizerBalanceRow(balance = balance)
+                }
+                Text(
+                    text = if (content.canCloseMonth) {
+                        stringResource(R.string.organizer_close_ready)
+                    } else {
+                        stringResource(
+                            R.string.organizer_close_blocked,
+                            content.pendingCount,
+                        )
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = if (content.canCloseMonth) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.error
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun OrganizerBalanceRow(
+    balance: MemberBalance,
+    modifier: Modifier = Modifier,
+) {
+    val label = when {
+        balance.netMinor == 0L -> stringResource(
+            R.string.member_balance_settled,
+            balance.displayName,
+        )
+        balance.isOwed -> stringResource(
+            R.string.member_balance_owed,
+            balance.displayName,
+            balance.net.formatBrl(),
+        )
+        else -> stringResource(
+            R.string.member_balance_owes,
+            balance.displayName,
+            balance.net.formatBrl(),
+        )
+    }
+    Text(
+        text = label,
+        modifier = modifier.fillMaxWidth(),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
