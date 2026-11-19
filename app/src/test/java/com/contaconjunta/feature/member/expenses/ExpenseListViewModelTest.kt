@@ -40,6 +40,7 @@ class ExpenseListViewModelTest {
                         title = "Aluguel",
                         categoryLabel = "Moradia",
                         amountMinor = 250_000L,
+                        paidByMemberId = "member_ana",
                         paidByLabel = "Ana",
                         isPaid = true,
                         recordedOnLabel = "01 nov",

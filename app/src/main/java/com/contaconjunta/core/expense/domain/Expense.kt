@@ -9,6 +9,7 @@ data class ExpenseSummary(
     val title: String,
     val categoryLabel: String,
     val amountMinor: Long,
+    val paidByMemberId: String,
     val paidByLabel: String,
     val isPaid: Boolean,
     val recordedOnLabel: String,

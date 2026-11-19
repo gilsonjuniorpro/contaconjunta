@@ -9,6 +9,7 @@ fun ExpenseDto.toDomain(): ExpenseSummary =
         title = title,
         categoryLabel = categoryLabel,
         amountMinor = amountMinor,
+        paidByMemberId = paidByMemberId,
         paidByLabel = paidByLabel,
         isPaid = isPaid,
         recordedOnLabel = recordedOnLabel,

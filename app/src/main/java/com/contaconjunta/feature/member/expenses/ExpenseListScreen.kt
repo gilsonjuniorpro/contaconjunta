@@ -27,6 +27,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.contaconjunta.R
 import com.contaconjunta.core.expense.domain.ExpenseSummary
 import com.contaconjunta.core.money.Money
+import com.contaconjunta.core.split.data.mock.HouseholdSeed
+import com.contaconjunta.core.split.domain.SplitCalculator
 
 @Composable
 fun ExpenseListRoute(
@@ -187,6 +189,19 @@ private fun ExpenseRow(
             } else {
                 MaterialTheme.colorScheme.error
             },
+        )
+        val parts = SplitCalculator.splitAmount(expense.amountMinor, HouseholdSeed.equalSplit)
+        val anaShare = Money.brl(parts.getValue(HouseholdSeed.MEMBER_ANA)).formatBrl()
+        val brunoShare = Money.brl(parts.getValue(HouseholdSeed.MEMBER_BRUNO)).formatBrl()
+        Text(
+            text = stringResource(
+                R.string.member_expense_split,
+                HouseholdSeed.equalSplit.label,
+                anaShare,
+                brunoShare,
+            ),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

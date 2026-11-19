@@ -22,4 +22,5 @@
     <string name="expense_status_pending">Pendente</string>
     <string name="member_expense_meta">%1$s · pago por %2$s · %3$s</string>
     <string name="member_expense_row_a11y">%1$s, %2$s, pago por %3$s, %4$s</string>
+    <string name="member_expense_split">%1$s · Ana %2$s · Bruno %3$s</string>
 </resources>

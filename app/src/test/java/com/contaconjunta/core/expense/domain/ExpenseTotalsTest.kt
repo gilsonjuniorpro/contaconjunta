@@ -34,6 +34,7 @@ class ExpenseTotalsTest {
             title = id,
             categoryLabel = "Teste",
             amountMinor = amountMinor,
+            paidByMemberId = "member_ana",
             paidByLabel = "Ana",
             isPaid = isPaid,
             recordedOnLabel = "01 nov",
