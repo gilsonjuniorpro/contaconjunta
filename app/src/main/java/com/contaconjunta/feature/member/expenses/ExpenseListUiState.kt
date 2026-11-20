@@ -2,6 +2,8 @@ package com.contaconjunta.feature.member.expenses
 
 import com.contaconjunta.core.balance.domain.BalanceCalculator
 import com.contaconjunta.core.balance.domain.MemberBalance
+import com.contaconjunta.core.expense.domain.CategoryTotal
+import com.contaconjunta.core.expense.domain.CategoryTotals
 import com.contaconjunta.core.expense.domain.ExpenseSummary
 import com.contaconjunta.core.expense.domain.ExpenseTotals
 import com.contaconjunta.core.split.data.mock.HouseholdSeed
@@ -52,6 +54,7 @@ data class ExpenseListContent(
         get() = monthLabel(selectedMonthKey)
 
     val totals: ExpenseTotals get() = ExpenseTotals.from(monthExpenses)
+    val categoryTotals: List<CategoryTotal> get() = CategoryTotals.from(monthExpenses)
     val balances: List<MemberBalance>
         get() = BalanceCalculator.fromPaidExpenses(
             members = HouseholdSeed.members,

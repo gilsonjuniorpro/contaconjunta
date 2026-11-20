@@ -184,6 +184,23 @@ fun ExpenseListScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (uiState.content.categoryTotals.isNotEmpty()) {
+                    Text(
+                        text = stringResource(R.string.member_category_totals_title),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    uiState.content.categoryTotals.forEach { categoryTotal ->
+                        Text(
+                            text = stringResource(
+                                R.string.member_category_total_row,
+                                categoryTotal.categoryLabel,
+                                categoryTotal.amount.formatBrl(),
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
                 Text(
                     text = stringResource(R.string.member_balances_title),
                     style = MaterialTheme.typography.titleSmall,
