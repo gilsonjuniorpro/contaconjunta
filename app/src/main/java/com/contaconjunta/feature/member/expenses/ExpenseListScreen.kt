@@ -308,9 +308,12 @@ fun ExpenseListScreen(
                         color = MaterialTheme.colorScheme.secondary,
                     )
                 }
+                val compactA11y = stringResource(R.string.a11y_compact_list)
                 OutlinedButton(
                     onClick = onToggleCompactList,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics { contentDescription = compactA11y },
                 ) {
                     Text(
                         text = if (uiState.content.compactList) {
@@ -360,9 +363,12 @@ fun ExpenseListScreen(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.secondary,
                     )
+                    val clearFiltersA11y = stringResource(R.string.a11y_clear_list_filters)
                     OutlinedButton(
                         onClick = onClearListFilters,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .semantics { contentDescription = clearFiltersA11y },
                     ) {
                         Text(text = stringResource(R.string.action_clear_list_filters))
                     }
@@ -462,9 +468,12 @@ private fun AddExpenseForm(
                 Text(text = stringResource(R.string.action_apply_template))
             }
         }
+        val preferredCategoryA11y = stringResource(R.string.a11y_preferred_category)
         OutlinedButton(
             onClick = onCyclePreferredCategory,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = preferredCategoryA11y },
         ) {
             Text(
                 text = stringResource(
