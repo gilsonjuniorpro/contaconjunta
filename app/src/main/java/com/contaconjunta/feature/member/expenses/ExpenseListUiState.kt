@@ -55,6 +55,9 @@ data class ExpenseListContent(
     val monthExpenses: List<ExpenseSummary>
         get() = expenses.filter { it.monthKey == selectedMonthKey }
 
+    val monthExpenseCount: Int
+        get() = monthExpenses.size
+
     val selectedMonthLabel: String
         get() = monthLabel(selectedMonthKey)
 

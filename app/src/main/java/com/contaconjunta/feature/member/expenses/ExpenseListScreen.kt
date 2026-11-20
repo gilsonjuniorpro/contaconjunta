@@ -194,6 +194,14 @@ fun ExpenseListScreen(
                 )
                 Text(
                     text = stringResource(
+                        R.string.member_expenses_count,
+                        uiState.content.monthExpenseCount,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = stringResource(
                         R.string.member_expenses_totals_breakdown,
                         uiState.content.totals.pending.formatBrl(),
                         uiState.content.totals.paid.formatBrl(),
