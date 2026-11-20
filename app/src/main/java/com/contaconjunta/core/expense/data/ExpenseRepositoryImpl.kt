@@ -68,6 +68,11 @@ class ExpenseRepositoryImpl @Inject constructor(
             dataSource.updateExpenseDetails(expenseId, title.trim(), note.trim()).toDomain()
         }.mapFailure()
 
+    override suspend fun duplicateExpense(expenseId: String): Result<ExpenseSummary> =
+        runCatching {
+            dataSource.duplicateExpense(expenseId).toDomain()
+        }.mapFailure()
+
     override suspend fun removeExpense(expenseId: String): Result<ExpenseSummary> =
         runCatching {
             dataSource.removeExpense(expenseId).toDomain()

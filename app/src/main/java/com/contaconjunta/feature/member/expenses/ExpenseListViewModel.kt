@@ -321,6 +321,19 @@ class ExpenseListViewModel @Inject constructor(
         patchSuccess { it.copy(draftEditNote = value) }
     }
 
+    fun onDuplicateExpense(expenseId: String) {
+        viewModelScope.launch {
+            expenseRepository.duplicateExpense(expenseId)
+                .onSuccess { refresh() }
+                .onFailure { error ->
+                    _uiState.value = ExpenseListUiState.Error(
+                        reason = error.toReason(),
+                        canRetry = true,
+                    )
+                }
+        }
+    }
+
     fun onSaveEditDetails() {
         val expenseId = editingDetailsExpenseId ?: return
         if (draftEditTitle.isBlank()) return

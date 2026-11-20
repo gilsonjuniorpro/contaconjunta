@@ -11,6 +11,7 @@ class FakeExpenseRepository(
     private var addResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
     private var updateAmountResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
     private var updateDetailsResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
+    private var duplicateResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
     private var removeResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
 ) : ExpenseRepository {
     var listCalls: Int = 0
@@ -24,6 +25,8 @@ class FakeExpenseRepository(
     var updateAmountCalls: Int = 0
         private set
     var updateDetailsCalls: Int = 0
+        private set
+    var duplicateCalls: Int = 0
         private set
     var removeCalls: Int = 0
         private set
@@ -42,6 +45,8 @@ class FakeExpenseRepository(
     var lastUpdatedTitle: String? = null
         private set
     var lastUpdatedNote: String? = null
+        private set
+    var lastDuplicatedId: String? = null
         private set
     var lastRemovedId: String? = null
         private set
@@ -68,6 +73,10 @@ class FakeExpenseRepository(
 
     fun setUpdateDetailsResult(value: Result<ExpenseSummary>) {
         updateDetailsResult = value
+    }
+
+    fun setDuplicateResult(value: Result<ExpenseSummary>) {
+        duplicateResult = value
     }
 
     fun setRemoveResult(value: Result<ExpenseSummary>) {
@@ -117,6 +126,12 @@ class FakeExpenseRepository(
         lastUpdatedTitle = title
         lastUpdatedNote = note
         return updateDetailsResult
+    }
+
+    override suspend fun duplicateExpense(expenseId: String): Result<ExpenseSummary> {
+        duplicateCalls += 1
+        lastDuplicatedId = expenseId
+        return duplicateResult
     }
 
     override suspend fun removeExpense(expenseId: String): Result<ExpenseSummary> {

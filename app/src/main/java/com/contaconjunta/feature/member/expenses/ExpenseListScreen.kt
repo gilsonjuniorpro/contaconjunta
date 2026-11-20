@@ -64,6 +64,7 @@ fun ExpenseListRoute(
         onDraftEditTitleChanged = viewModel::onDraftEditTitleChanged,
         onDraftEditNoteChanged = viewModel::onDraftEditNoteChanged,
         onSaveEditDetails = viewModel::onSaveEditDetails,
+        onDuplicateExpense = viewModel::onDuplicateExpense,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -93,6 +94,7 @@ fun ExpenseListScreen(
     onDraftEditTitleChanged: (String) -> Unit,
     onDraftEditNoteChanged: (String) -> Unit,
     onSaveEditDetails: () -> Unit,
+    onDuplicateExpense: (String) -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -351,6 +353,7 @@ fun ExpenseListScreen(
                                     onDraftEditTitleChanged = onDraftEditTitleChanged,
                                     onDraftEditNoteChanged = onDraftEditNoteChanged,
                                     onSaveEditDetails = onSaveEditDetails,
+                                    onDuplicateExpense = onDuplicateExpense,
                                 )
                             }
                         }
@@ -466,6 +469,7 @@ private fun ExpenseRow(
     onDraftEditTitleChanged: (String) -> Unit,
     onDraftEditNoteChanged: (String) -> Unit,
     onSaveEditDetails: () -> Unit,
+    onDuplicateExpense: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val amountLabel = Money.brl(expense.amountMinor).formatBrl()
@@ -606,6 +610,12 @@ private fun ExpenseRow(
                     Text(text = stringResource(R.string.action_edit_amount))
                 }
             }
+            OutlinedButton(
+                onClick = { onDuplicateExpense(expense.id) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(text = stringResource(R.string.action_duplicate_expense))
+            }
             Button(
                 onClick = { onMarkPaid(expense.id) },
                 modifier = Modifier.fillMaxWidth(),
@@ -613,6 +623,12 @@ private fun ExpenseRow(
                 Text(text = stringResource(R.string.action_mark_expense_paid))
             }
         } else {
+            OutlinedButton(
+                onClick = { onDuplicateExpense(expense.id) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(text = stringResource(R.string.action_duplicate_expense))
+            }
             OutlinedButton(
                 onClick = { onReopenExpense(expense.id) },
                 modifier = Modifier.fillMaxWidth(),
