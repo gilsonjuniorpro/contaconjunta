@@ -61,6 +61,7 @@
     <string name="organizer_suggested_settlement">Sugestão de acerto: %1$s paga %2$s para %3$s</string>
     <string name="action_record_settlement">Registrar acerto</string>
     <string name="organizer_settlements_title">Acertos registrados</string>
+    <string name="organizer_settlements_empty">Nenhum acerto registrado neste mês.</string>
     <string name="organizer_settlement_row">%1$s → %2$s → %3$s · %4$s</string>
     <string name="action_filter_category_all">Filtrar por categoria: todas</string>
     <string name="action_filter_category_selected">Categoria: %1$s (tocar para trocar)</string>
