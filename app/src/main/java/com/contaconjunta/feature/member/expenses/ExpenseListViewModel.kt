@@ -48,6 +48,7 @@ class ExpenseListViewModel @Inject constructor(
     private var selectedTemplate: RecurringExpenseTemplate? = null
     private var pinnedExpenseId: String? = null
     private var compactList: Boolean = false
+    private var preferredCategory: String = DEFAULT_CATEGORY
 
     init {
         refresh()
@@ -107,7 +108,7 @@ class ExpenseListViewModel @Inject constructor(
             val result = expenseRepository.addExpense(
                 AddExpenseInput(
                     title = draftTitle.trim(),
-                    categoryLabel = DEFAULT_CATEGORY,
+                    categoryLabel = preferredCategory,
                     amountMinor = amountMinor,
                     paidByMemberId = HouseholdSeed.MEMBER_BRUNO,
                     paidByLabel = "Bruno",
@@ -336,6 +337,19 @@ class ExpenseListViewModel @Inject constructor(
         patchSuccess { it.copy(compactList = compactList) }
     }
 
+    fun onCyclePreferredCategory() {
+        val options = (listOf(DEFAULT_CATEGORY) + currentContent(cached).availableCategories)
+            .distinct()
+        if (options.isEmpty()) return
+        val index = options.indexOf(preferredCategory)
+        preferredCategory = if (index < 0 || index >= options.lastIndex) {
+            options.first()
+        } else {
+            options[index + 1]
+        }
+        patchSuccess { it.copy(preferredCategory = preferredCategory) }
+    }
+
     fun onCycleTemplate() {
         selectedTemplate = RecurringExpenseTemplates.cycle(selectedTemplate?.id)
         patchSuccess { it.copy(selectedTemplate = selectedTemplate) }
@@ -411,6 +425,7 @@ class ExpenseListViewModel @Inject constructor(
             selectedTemplate = selectedTemplate,
             pinnedExpenseId = pinnedExpenseId,
             compactList = compactList,
+            preferredCategory = preferredCategory,
         )
 
     private fun patchSuccess(transform: (ExpenseListContent) -> ExpenseListContent) {

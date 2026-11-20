@@ -69,6 +69,7 @@ fun ExpenseListRoute(
         onApplyTemplate = viewModel::onApplyTemplate,
         onTogglePinExpense = viewModel::onTogglePinExpense,
         onToggleCompactList = viewModel::onToggleCompactList,
+        onCyclePreferredCategory = viewModel::onCyclePreferredCategory,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -103,6 +104,7 @@ fun ExpenseListScreen(
     onApplyTemplate: () -> Unit,
     onTogglePinExpense: (String) -> Unit,
     onToggleCompactList: () -> Unit,
+    onCyclePreferredCategory: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -164,6 +166,7 @@ fun ExpenseListScreen(
                     onAddExpense = onAddExpense,
                     onCycleTemplate = onCycleTemplate,
                     onApplyTemplate = onApplyTemplate,
+                    onCyclePreferredCategory = onCyclePreferredCategory,
                 )
                 val monthA11y = stringResource(R.string.a11y_cycle_month)
                 OutlinedButton(
@@ -408,6 +411,7 @@ private fun AddExpenseForm(
     onAddExpense: () -> Unit,
     onCycleTemplate: () -> Unit,
     onApplyTemplate: () -> Unit,
+    onCyclePreferredCategory: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -439,6 +443,17 @@ private fun AddExpenseForm(
             ) {
                 Text(text = stringResource(R.string.action_apply_template))
             }
+        }
+        OutlinedButton(
+            onClick = onCyclePreferredCategory,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(
+                text = stringResource(
+                    R.string.action_preferred_category,
+                    content.preferredCategory,
+                ),
+            )
         }
         OutlinedTextField(
             value = content.draftTitle,
