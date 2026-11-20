@@ -47,6 +47,7 @@ data class ExpenseListContent(
     val selectedTemplate: RecurringExpenseTemplate? = null,
     val pinnedExpenseId: String? = null,
     val compactList: Boolean = false,
+    val preferredCategory: String = "Outros",
 ) {
     val availableMonths: List<String>
         get() = expenses.map { it.monthKey }.distinct().sortedDescending()
