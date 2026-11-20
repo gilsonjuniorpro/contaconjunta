@@ -3,6 +3,7 @@ package com.contaconjunta.feature.organizer.close
 import com.contaconjunta.core.balance.domain.MemberBalance
 import com.contaconjunta.core.expense.domain.ExpenseSummary
 import com.contaconjunta.core.expense.domain.ExpenseTotals
+import com.contaconjunta.core.expense.domain.MonthSummaryExporter
 import com.contaconjunta.core.settlement.domain.SettlementTransfer
 import com.contaconjunta.core.split.data.mock.HouseholdSeed
 import com.contaconjunta.core.split.domain.HouseholdMember
@@ -29,6 +30,13 @@ data class OrganizerCloseContent(
     val monthLabel: String = "Novembro 2025",
 ) {
     val canCloseMonth: Boolean get() = pendingCount == 0 && !isMonthClosed
+    val monthSummaryText: String
+        get() = MonthSummaryExporter.export(
+            monthLabel = monthLabel,
+            expenses = expenses,
+            totals = totals,
+            balances = balances,
+        )
     val suggestedSettlement: SuggestedSettlement?
         get() {
             val debtor = balances.firstOrNull { it.owes } ?: return null
