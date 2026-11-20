@@ -56,6 +56,9 @@ fun ExpenseListRoute(
         onDraftNoteChanged = viewModel::onDraftNoteChanged,
         onTitleQueryChanged = viewModel::onTitleQueryChanged,
         onAddExpense = viewModel::onAddExpense,
+        onStartEditAmount = viewModel::onStartEditAmount,
+        onDraftEditAmountChanged = viewModel::onDraftEditAmountChanged,
+        onSaveEditAmount = viewModel::onSaveEditAmount,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -77,6 +80,9 @@ fun ExpenseListScreen(
     onDraftNoteChanged: (String) -> Unit,
     onTitleQueryChanged: (String) -> Unit,
     onAddExpense: () -> Unit,
+    onStartEditAmount: (String, Long) -> Unit,
+    onDraftEditAmountChanged: (String) -> Unit,
+    onSaveEditAmount: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -280,8 +286,13 @@ fun ExpenseListScreen(
                                     expense = expense,
                                     splitRule = uiState.content.splitRule,
                                     viewerMemberId = uiState.content.viewerMemberId,
+                                    isEditingAmount = uiState.content.editingAmountExpenseId == expense.id,
+                                    draftEditAmountReais = uiState.content.draftEditAmountReais,
                                     onMarkPaid = onMarkPaid,
                                     onReopenExpense = onReopenExpense,
+                                    onStartEditAmount = onStartEditAmount,
+                                    onDraftEditAmountChanged = onDraftEditAmountChanged,
+                                    onSaveEditAmount = onSaveEditAmount,
                                 )
                             }
                         }
@@ -383,8 +394,13 @@ private fun ExpenseRow(
     expense: ExpenseSummary,
     splitRule: com.contaconjunta.core.split.domain.SplitRule,
     viewerMemberId: String,
+    isEditingAmount: Boolean,
+    draftEditAmountReais: String,
     onMarkPaid: (String) -> Unit,
     onReopenExpense: (String) -> Unit,
+    onStartEditAmount: (String, Long) -> Unit,
+    onDraftEditAmountChanged: (String) -> Unit,
+    onSaveEditAmount: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val amountLabel = Money.brl(expense.amountMinor).formatBrl()
@@ -473,6 +489,29 @@ private fun ExpenseRow(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (!expense.isPaid) {
+            if (isEditingAmount) {
+                OutlinedTextField(
+                    value = draftEditAmountReais,
+                    onValueChange = onDraftEditAmountChanged,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(R.string.member_edit_amount_label)) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                )
+                Button(
+                    onClick = onSaveEditAmount,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(text = stringResource(R.string.action_save_amount))
+                }
+            } else {
+                OutlinedButton(
+                    onClick = { onStartEditAmount(expense.id, expense.amountMinor) },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(text = stringResource(R.string.action_edit_amount))
+                }
+            }
             Button(
                 onClick = { onMarkPaid(expense.id) },
                 modifier = Modifier.fillMaxWidth(),
