@@ -29,6 +29,44 @@ Amounts use `Money(amountMinor)` in **BRL cents** end-to-end. The last selected 
 
 ---
 
+## Screenshots
+
+Captured on a Pixel 9 Pro XL emulator (`docs/screenshots/`). All images render at the same width in three columns.
+
+| Profile selection | Membro · add expense | Membro · totals & balances |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/01-profile-selection.png" width="280" alt="Profile selection"/> | <img src="docs/screenshots/02-member-add-expense.png" width="280" alt="Member add expense"/> | <img src="docs/screenshots/03-member-totals-balances.png" width="280" alt="Member totals and balances"/> |
+
+| Membro · filters | Membro · expense list | Organizador · home |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/04-member-filters.png" width="280" alt="Member filters"/> | <img src="docs/screenshots/05-member-expense-list.png" width="280" alt="Member expense list"/> | <img src="docs/screenshots/06-organizer-home.png" width="280" alt="Organizer home"/> |
+
+| Organizador · ledger | Organizador · settlement | Demo controls |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/07-organizer-members-ledger.png" width="280" alt="Organizer ledger"/> | <img src="docs/screenshots/08-organizer-settlement-close.png" width="280" alt="Organizer settlement"/> | <img src="docs/screenshots/09-demo-controls.png" width="280" alt="Demo controls"/> |
+
+With a device or emulator connected (API 34+):
+
+```bash
+./scripts/capture-demo-screenshots.sh
+```
+
+Optional: set `ANDROID_SERIAL` when more than one adb device is attached.
+
+| File | Screen |
+|------|--------|
+| `docs/screenshots/01-profile-selection.png` | Demo profile selection |
+| `docs/screenshots/02-member-add-expense.png` | Membro · add expense form |
+| `docs/screenshots/03-member-totals-balances.png` | Membro · totals, alert, balances |
+| `docs/screenshots/04-member-filters.png` | Membro · search and filters |
+| `docs/screenshots/05-member-expense-list.png` | Membro · expense rows and actions |
+| `docs/screenshots/06-organizer-home.png` | Organizador · home summary |
+| `docs/screenshots/07-organizer-members-ledger.png` | Organizador · members and ledger |
+| `docs/screenshots/08-organizer-settlement-close.png` | Organizador · settlement and export |
+| `docs/screenshots/09-demo-controls.png` | Demo controls / profile switch |
+
+---
+
 ## Architecture
 
 ```text
