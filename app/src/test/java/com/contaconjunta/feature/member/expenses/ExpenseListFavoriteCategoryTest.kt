@@ -48,11 +48,18 @@ class ExpenseListFavoriteCategoryTest {
         viewModel.onToggleFavoriteCategory()
         var state = viewModel.uiState.value as ExpenseListUiState.Success
         assertThat(state.content.favoriteCategory).isEqualTo("Mercado")
-        assertThat(state.content.availableCategories.first()).isEqualTo("Mercado")
+        assertThat(state.content.availableCategories)
+            .containsExactly("Mercado", "Lazer", "Utilidades")
+            .inOrder()
 
-        viewModel.onCycleCategoryFilter() // Utilidades then null then Mercado first
-        viewModel.onCycleCategoryFilter() // null
-        viewModel.onCycleCategoryFilter() // Mercado (favorite first)
+        // Mercado (0) -> Lazer -> Utilidades -> null -> Mercado
+        viewModel.onCycleCategoryFilter()
+        viewModel.onCycleCategoryFilter()
+        viewModel.onCycleCategoryFilter()
+        state = viewModel.uiState.value as ExpenseListUiState.Success
+        assertThat(state.content.categoryFilter).isNull()
+
+        viewModel.onCycleCategoryFilter()
         state = viewModel.uiState.value as ExpenseListUiState.Success
         assertThat(state.content.categoryFilter).isEqualTo("Mercado")
     }
