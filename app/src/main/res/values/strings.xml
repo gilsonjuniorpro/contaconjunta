@@ -92,4 +92,6 @@
     <string name="action_save_details">Salvar descrição</string>
     <string name="action_filter_payer_all">Filtrar por quem pagou: todos</string>
     <string name="action_filter_payer_selected">Pago por: %1$s (tocar para trocar)</string>
+    <string name="member_category_totals_title">Totais por categoria</string>
+    <string name="member_category_total_row">%1$s · %2$s</string>
 </resources>
