@@ -122,6 +122,16 @@ data class ExpenseListContent(
             payerFilterId != null ||
             titleQuery.isNotBlank()
 
+    val activeFilterCount: Int
+        get() {
+            var count = 0
+            if (statusFilter != ExpenseStatusFilter.ALL) count++
+            if (categoryFilter != null) count++
+            if (payerFilterId != null) count++
+            if (titleQuery.isNotBlank()) count++
+            return count
+        }
+
     val isFilteredEmpty: Boolean
         get() = visibleExpenses.isEmpty() && monthExpenses.isNotEmpty() && hasActiveListFilters
 

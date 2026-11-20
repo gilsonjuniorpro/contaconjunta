@@ -351,6 +351,15 @@ fun ExpenseListScreen(
                     )
                 }
                 if (uiState.content.hasActiveListFilters) {
+                    Text(
+                        text = stringResource(
+                            R.string.member_active_filters_summary,
+                            uiState.content.activeFilterCount,
+                            uiState.content.visibleExpenses.size,
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.secondary,
+                    )
                     OutlinedButton(
                         onClick = onClearListFilters,
                         modifier = Modifier.fillMaxWidth(),
