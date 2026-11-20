@@ -70,6 +70,7 @@ fun ExpenseListRoute(
         onTogglePinExpense = viewModel::onTogglePinExpense,
         onToggleCompactList = viewModel::onToggleCompactList,
         onCyclePreferredCategory = viewModel::onCyclePreferredCategory,
+        onClearListFilters = viewModel::onClearListFilters,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -105,6 +106,7 @@ fun ExpenseListScreen(
     onTogglePinExpense: (String) -> Unit,
     onToggleCompactList: () -> Unit,
     onCyclePreferredCategory: () -> Unit,
+    onClearListFilters: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -347,6 +349,14 @@ fun ExpenseListScreen(
                                 stringResource(R.string.action_sort_by_title)
                         },
                     )
+                }
+                if (uiState.content.hasActiveListFilters) {
+                    OutlinedButton(
+                        onClick = onClearListFilters,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(text = stringResource(R.string.action_clear_list_filters))
+                    }
                 }
                 when {
                     uiState.content.isFilteredEmpty -> {

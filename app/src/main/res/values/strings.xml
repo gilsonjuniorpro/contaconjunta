@@ -109,4 +109,5 @@
     <string name="member_new_expenses_badge">%1$d despesa(s) nova(s) hoje</string>
     <string name="member_expense_new_badge">Nova</string>
     <string name="action_preferred_category">Categoria padrão: %1$s</string>
+    <string name="action_clear_list_filters">Limpar filtros</string>
 </resources>

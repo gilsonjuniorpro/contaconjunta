@@ -350,6 +350,21 @@ class ExpenseListViewModel @Inject constructor(
         patchSuccess { it.copy(preferredCategory = preferredCategory) }
     }
 
+    fun onClearListFilters() {
+        statusFilter = ExpenseStatusFilter.ALL
+        categoryFilter = null
+        payerFilterId = null
+        titleQuery = ""
+        patchSuccess {
+            it.copy(
+                statusFilter = statusFilter,
+                categoryFilter = null,
+                payerFilterId = null,
+                titleQuery = "",
+            )
+        }
+    }
+
     fun onCycleTemplate() {
         selectedTemplate = RecurringExpenseTemplates.cycle(selectedTemplate?.id)
         patchSuccess { it.copy(selectedTemplate = selectedTemplate) }
