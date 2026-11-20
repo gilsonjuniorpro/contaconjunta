@@ -73,4 +73,6 @@
     <string name="member_expense_your_share">Sua parte: %1$s</string>
     <string name="organizer_members_title">Membros da casa</string>
     <string name="organizer_member_row">%1$s · %2$s</string>
+    <string name="action_close_month">Fechar mês</string>
+    <string name="organizer_month_closed">%1$s já está fechado.</string>
 </resources>

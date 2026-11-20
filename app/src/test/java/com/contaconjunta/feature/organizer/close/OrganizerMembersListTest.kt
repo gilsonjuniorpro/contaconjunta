@@ -2,6 +2,7 @@ package com.contaconjunta.feature.organizer.close
 
 import com.contaconjunta.core.expense.domain.ExpenseSummary
 import com.contaconjunta.core.expense.fakes.FakeExpenseRepository
+import com.contaconjunta.core.month.fakes.FakeMonthCycleRepository
 import com.contaconjunta.core.settlement.fakes.FakeSettlementRepository
 import com.contaconjunta.core.split.data.mock.HouseholdSeed
 import com.contaconjunta.core.split.fakes.FakeSplitRuleRepository
@@ -53,6 +54,7 @@ class OrganizerMembersListTest {
             ),
             FakeSplitRuleRepository(),
             FakeSettlementRepository(),
+            FakeMonthCycleRepository(),
         )
         advanceUntilIdle()
 
