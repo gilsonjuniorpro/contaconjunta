@@ -23,4 +23,7 @@ class SettlementRepositoryImpl @Inject constructor(
         runCatching {
             api.recordSettlement(fromMemberId, fromLabel, toMemberId, toLabel, amountMinor)
         }
+
+    override suspend fun undoLastSettlement(): Result<SettlementTransfer?> =
+        runCatching { api.undoLastSettlement() }
 }

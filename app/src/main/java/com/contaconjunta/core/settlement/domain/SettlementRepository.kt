@@ -10,4 +10,6 @@ interface SettlementRepository {
         toLabel: String,
         amountMinor: Long,
     ): Result<SettlementTransfer>
+
+    suspend fun undoLastSettlement(): Result<SettlementTransfer?>
 }

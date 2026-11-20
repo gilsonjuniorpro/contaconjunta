@@ -98,6 +98,16 @@ class OrganizerCloseViewModel @Inject constructor(
         }
     }
 
+    fun onUndoLastSettlement() {
+        viewModelScope.launch {
+            settlementRepository.undoLastSettlement()
+                .onSuccess { refresh() }
+                .onFailure {
+                    _uiState.value = OrganizerCloseUiState.Error(canRetry = true)
+                }
+        }
+    }
+
     fun onRemoveExpense(expenseId: String) {
         viewModelScope.launch {
             expenseRepository.removeExpense(expenseId)

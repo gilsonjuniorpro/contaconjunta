@@ -39,6 +39,7 @@ fun OrganizerCloseRoute(
         onRetry = viewModel::refresh,
         onCycleSplitRule = viewModel::onCycleSplitRule,
         onRecordSuggestedSettlement = viewModel::onRecordSuggestedSettlement,
+        onUndoLastSettlement = viewModel::onUndoLastSettlement,
         onRemoveExpense = viewModel::onRemoveExpense,
         onCloseMonth = viewModel::onCloseMonth,
         onSwitchProfile = onSwitchProfile,
@@ -52,6 +53,7 @@ fun OrganizerCloseScreen(
     onRetry: () -> Unit,
     onCycleSplitRule: () -> Unit,
     onRecordSuggestedSettlement: () -> Unit,
+    onUndoLastSettlement: () -> Unit,
     onRemoveExpense: (String) -> Unit,
     onCloseMonth: () -> Unit,
     onSwitchProfile: () -> Unit,
@@ -219,6 +221,12 @@ fun OrganizerCloseScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                    }
+                    OutlinedButton(
+                        onClick = onUndoLastSettlement,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(text = stringResource(R.string.action_undo_last_settlement))
                     }
                 }
                 Text(
