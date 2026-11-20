@@ -35,6 +35,19 @@ class MockMonthCycleApi @Inject constructor(
             )
         }
 
+    suspend fun reopenCurrentMonth(): MonthCycle =
+        networkSimulator.run {
+            if (!closed.get()) {
+                throw ExpenseError.Invalid()
+            }
+            closed.set(false)
+            MonthCycle(
+                monthKey = CURRENT_MONTH_KEY,
+                label = CURRENT_MONTH_LABEL,
+                isClosed = false,
+            )
+        }
+
     fun reset() {
         closed.set(false)
     }

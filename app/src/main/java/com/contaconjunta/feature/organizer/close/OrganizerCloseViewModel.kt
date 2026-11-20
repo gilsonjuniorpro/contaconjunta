@@ -129,4 +129,16 @@ class OrganizerCloseViewModel @Inject constructor(
                 }
         }
     }
+
+    fun onReopenMonth() {
+        val current = _uiState.value as? OrganizerCloseUiState.Success ?: return
+        if (!current.content.isMonthClosed) return
+        viewModelScope.launch {
+            monthCycleRepository.reopenCurrentMonth()
+                .onSuccess { refresh() }
+                .onFailure {
+                    _uiState.value = OrganizerCloseUiState.Error(canRetry = true)
+                }
+        }
+    }
 }

@@ -42,6 +42,7 @@ fun OrganizerCloseRoute(
         onUndoLastSettlement = viewModel::onUndoLastSettlement,
         onRemoveExpense = viewModel::onRemoveExpense,
         onCloseMonth = viewModel::onCloseMonth,
+        onReopenMonth = viewModel::onReopenMonth,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -56,6 +57,7 @@ fun OrganizerCloseScreen(
     onUndoLastSettlement: () -> Unit,
     onRemoveExpense: (String) -> Unit,
     onCloseMonth: () -> Unit,
+    onReopenMonth: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -248,6 +250,12 @@ fun OrganizerCloseScreen(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary,
                         )
+                        OutlinedButton(
+                            onClick = onReopenMonth,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(text = stringResource(R.string.action_reopen_month))
+                        }
                     }
                     content.canCloseMonth -> {
                         Text(

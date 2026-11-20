@@ -17,6 +17,9 @@ class MonthCycleRepositoryImpl @Inject constructor(
     override suspend fun closeCurrentMonth(): Result<MonthCycle> =
         runCatching { api.closeCurrentMonth() }.mapFailure()
 
+    override suspend fun reopenCurrentMonth(): Result<MonthCycle> =
+        runCatching { api.reopenCurrentMonth() }.mapFailure()
+
     private fun <T> Result<T>.mapFailure(): Result<T> =
         recoverCatching { error ->
             throw when (error) {
