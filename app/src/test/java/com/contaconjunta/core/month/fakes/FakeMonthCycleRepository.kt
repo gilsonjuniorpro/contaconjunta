@@ -13,6 +13,8 @@ class FakeMonthCycleRepository(
 ) : MonthCycleRepository {
     var closeCalls: Int = 0
         private set
+    var reopenCalls: Int = 0
+        private set
 
     fun setCycle(value: MonthCycle) {
         cycle = value
@@ -26,5 +28,11 @@ class FakeMonthCycleRepository(
             cycle = it.getOrThrow()
         }
         return result
+    }
+
+    override suspend fun reopenCurrentMonth(): Result<MonthCycle> {
+        reopenCalls += 1
+        cycle = cycle.copy(isClosed = false)
+        return Result.success(cycle)
     }
 }

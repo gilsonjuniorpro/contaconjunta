@@ -100,4 +100,5 @@
     <string name="action_cycle_template_selected">Template: %1$s · %2$s</string>
     <string name="action_apply_template">Preencher formulário com template</string>
     <string name="action_undo_last_settlement">Desfazer último acerto</string>
+    <string name="action_reopen_month">Reabrir mês</string>
 </resources>
