@@ -48,6 +48,7 @@ fun ExpenseListRoute(
         onReopenExpense = viewModel::onReopenExpense,
         onCycleStatusFilter = viewModel::onCycleStatusFilter,
         onCycleCategoryFilter = viewModel::onCycleCategoryFilter,
+        onToggleFavoriteCategory = viewModel::onToggleFavoriteCategory,
         onCycleSortOrder = viewModel::onCycleSortOrder,
         onCycleMonth = viewModel::onCycleMonth,
         onDraftTitleChanged = viewModel::onDraftTitleChanged,
@@ -68,6 +69,7 @@ fun ExpenseListScreen(
     onReopenExpense: (String) -> Unit,
     onCycleStatusFilter: () -> Unit,
     onCycleCategoryFilter: () -> Unit,
+    onToggleFavoriteCategory: () -> Unit,
     onCycleSortOrder: () -> Unit,
     onCycleMonth: () -> Unit,
     onDraftTitleChanged: (String) -> Unit,
@@ -209,6 +211,30 @@ fun ExpenseListScreen(
                         text = uiState.content.categoryFilter?.let { category ->
                             stringResource(R.string.action_filter_category_selected, category)
                         } ?: stringResource(R.string.action_filter_category_all),
+                    )
+                }
+                if (uiState.content.categoryFilter != null) {
+                    OutlinedButton(
+                        onClick = onToggleFavoriteCategory,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(
+                            text = if (uiState.content.favoriteCategory == uiState.content.categoryFilter) {
+                                stringResource(R.string.action_unfavorite_category)
+                            } else {
+                                stringResource(
+                                    R.string.action_favorite_category,
+                                    uiState.content.categoryFilter.orEmpty(),
+                                )
+                            },
+                        )
+                    }
+                }
+                uiState.content.favoriteCategory?.let { favorite ->
+                    Text(
+                        text = stringResource(R.string.member_favorite_category, favorite),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.secondary,
                     )
                 }
                 OutlinedButton(

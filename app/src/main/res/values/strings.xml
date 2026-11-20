@@ -80,4 +80,7 @@
     <string name="action_sort_by_amount_desc">Ordenar: maior valor</string>
     <string name="action_sort_by_amount_asc">Ordenar: menor valor</string>
     <string name="action_sort_by_title">Ordenar: descrição</string>
+    <string name="action_favorite_category">Favoritar categoria %1$s</string>
+    <string name="action_unfavorite_category">Remover categoria favorita</string>
+    <string name="member_favorite_category">Categoria favorita: %1$s</string>
 </resources>

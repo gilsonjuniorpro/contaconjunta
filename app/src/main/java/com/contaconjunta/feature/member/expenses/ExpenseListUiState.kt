@@ -26,6 +26,7 @@ data class ExpenseListContent(
     val selectedMonthKey: String = "2025-11",
     val statusFilter: ExpenseStatusFilter = ExpenseStatusFilter.ALL,
     val categoryFilter: String? = null,
+    val favoriteCategory: String? = null,
     val sortOrder: ExpenseSortOrder = ExpenseSortOrder.DATE_LABEL,
     val splitRule: SplitRule = SplitRuleCatalog.equal,
     val draftTitle: String = "",
@@ -52,7 +53,15 @@ data class ExpenseListContent(
             rule = splitRule,
         )
     val availableCategories: List<String>
-        get() = monthExpenses.map { it.categoryLabel }.distinct().sorted()
+        get() {
+            val sorted = monthExpenses.map { it.categoryLabel }.distinct().sorted()
+            val favorite = favoriteCategory ?: return sorted
+            return if (favorite in sorted) {
+                listOf(favorite) + sorted.filterNot { it == favorite }
+            } else {
+                sorted
+            }
+        }
     val visibleExpenses: List<ExpenseSummary>
         get() {
             val byStatus = when (statusFilter) {
