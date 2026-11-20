@@ -28,6 +28,7 @@ class ExpenseListViewModel @Inject constructor(
 
     private var statusFilter: ExpenseStatusFilter = ExpenseStatusFilter.ALL
     private var categoryFilter: String? = null
+    private var favoriteCategory: String? = null
     private var sortOrder: ExpenseSortOrder = ExpenseSortOrder.DATE_LABEL
     private var selectedMonthKey: String = "2025-11"
     private var cached: List<ExpenseSummary> = emptyList()
@@ -133,11 +134,7 @@ class ExpenseListViewModel @Inject constructor(
     }
 
     fun onCycleCategoryFilter() {
-        val categories = cached
-            .filter { it.monthKey == selectedMonthKey }
-            .map { it.categoryLabel }
-            .distinct()
-            .sorted()
+        val categories = currentContent(cached).availableCategories
         categoryFilter = when {
             categories.isEmpty() -> null
             categoryFilter == null -> categories.first()
@@ -173,6 +170,23 @@ class ExpenseListViewModel @Inject constructor(
                     selectedMonthKey = selectedMonthKey,
                     categoryFilter = null,
                 ),
+            )
+        } else if (cached.isNotEmpty()) {
+            _uiState.value = ExpenseListUiState.Success(currentContent(cached))
+        }
+    }
+
+    fun onToggleFavoriteCategory() {
+        val currentFilter = categoryFilter
+        favoriteCategory = when {
+            currentFilter == null -> favoriteCategory
+            favoriteCategory == currentFilter -> null
+            else -> currentFilter
+        }
+        val current = _uiState.value
+        if (current is ExpenseListUiState.Success) {
+            _uiState.value = ExpenseListUiState.Success(
+                current.content.copy(favoriteCategory = favoriteCategory),
             )
         } else if (cached.isNotEmpty()) {
             _uiState.value = ExpenseListUiState.Success(currentContent(cached))
@@ -228,6 +242,7 @@ class ExpenseListViewModel @Inject constructor(
             selectedMonthKey = selectedMonthKey,
             statusFilter = statusFilter,
             categoryFilter = categoryFilter,
+            favoriteCategory = favoriteCategory,
             sortOrder = sortOrder,
             splitRule = activeSplitRule,
             draftTitle = draftTitle,
