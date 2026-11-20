@@ -39,6 +39,12 @@ class MockSettlementApi @Inject constructor(
             transfer
         }
 
+    suspend fun undoLastSettlement(): SettlementTransfer? =
+        networkSimulator.run {
+            if (transfers.isEmpty()) return@run null
+            transfers.removeAt(transfers.lastIndex)
+        }
+
     fun reset() {
         transfers.clear()
         nextId.set(1)

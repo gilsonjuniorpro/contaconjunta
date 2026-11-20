@@ -8,6 +8,8 @@ class FakeSettlementRepository(
 ) : SettlementRepository {
     var recordCalls: Int = 0
         private set
+    var undoCalls: Int = 0
+        private set
 
     override suspend fun listSettlements(): Result<List<SettlementTransfer>> =
         Result.success(settlements)
@@ -31,5 +33,13 @@ class FakeSettlementRepository(
         )
         settlements = settlements + transfer
         return Result.success(transfer)
+    }
+
+    override suspend fun undoLastSettlement(): Result<SettlementTransfer?> {
+        undoCalls += 1
+        if (settlements.isEmpty()) return Result.success(null)
+        val removed = settlements.last()
+        settlements = settlements.dropLast(1)
+        return Result.success(removed)
     }
 }
