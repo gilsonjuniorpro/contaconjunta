@@ -4,8 +4,8 @@
 
 Application ID: `com.contaconjunta`
 
-> **Phase 1 + 1.5 (today):** full offline demo loop — expenses, filters, history, notes, receipts, custom split, settlements, close month, and CI.  
-> **Phase 2 (later):** swap mock repositories for a real API without rewriting the UI loop.
+> **Phase 1 + 1.5 + 2 polish (today):** full offline demo loop plus export, sort/favorite, edit, filters, templates, undo/reopen, pin, compact list, badges, and CI cache.  
+> **Phase 3 (later):** swap mock repositories for a real API without rewriting the UI loop.
 
 ---
 
@@ -13,18 +13,18 @@ Application ID: `com.contaconjunta`
 
 | Role | Available now | Coming next |
 |------|---------------|-------------|
-| **Organizador** | Split presets, member list, remove expense, settlements, close month | Real-time sync / push |
-| **Membro** | Ledger with month history, search, notes, receipts, personal share, mark/reopen paid | Cloud attachments |
+| **Organizador** | Home summary, split presets, members, remove expense, settlements, undo acerto, close/reopen month, export text | Real-time sync / push |
+| **Membro** | Ledger with sort/filters/clear, favorite category, edit amount/details, duplicate, templates, pin, compact list, new badge, personal share | Cloud attachments |
 
 Amounts use `Money(amountMinor)` in **BRL cents** end-to-end. The last selected demo profile is persisted with **DataStore** on device. The household seed (Ana / Bruno) is reproducible in `ExpenseSeed` and `HouseholdSeed`.
 
 ### Demo loop
 
-1. Choose **Membro** → browse November/October history, totals and who owes what.
-2. Add a shared expense (integer reais → BRL cents) as Bruno; optional note.
-3. Search by title, filter by status/category; see "Sua parte" and receipt labels.
-4. Mark pending expenses as paid or reopen paid ones.
-5. Switch to **Organizador** → cycle split, list members, remove expenses, record settlement, close the month when ready.
+1. Choose **Membro** → browse November/October history, category totals, high-balance alert, and who owes what.
+2. Add a shared expense (integer reais → BRL cents) with preferred category or a recurring template; optional note.
+3. Search by title; filter by status/category/payer; sort; clear filters in one tap; pin or compact the list.
+4. Edit amount or details, duplicate a row, mark paid / reopen; new items show a "Nova" badge.
+5. Switch to **Organizador** → read home summary, cycle split, export month text, record/undo settlement, close or reopen the month.
 6. On profile selection, reset the demo or toggle latency / forced failure.
 
 ---
@@ -95,7 +95,7 @@ app/
 ./gradlew testDebugUnitTest
 ```
 
-Coverage includes demo session restore, expense ledger, month history, search, notes, receipts, add/remove/reopen expense, category/status filters, personal share, `Money` / `ExpenseTotals`, split presets, balances, settlements, close-month mutation, demo reset and network controls.
+Coverage includes demo session restore, expense ledger, month history, search, notes, receipts, add/remove/reopen expense, category/status/payer filters, clear filters, sort, favorite category, edit amount/details, duplicate, templates, pin, compact list, new badge, preferred category, personal share, category totals, high-balance alert, export summary, undo settlement, reopen month, organizer home status, `Money` / `ExpenseTotals`, split presets, balances, close-month mutation, demo reset and network controls.
 
 ---
 
@@ -140,7 +140,19 @@ quality sections match what landed on `main`.
 - [x] Close-month mutation
 - [x] GitHub Actions CI
 
-### Phase 2 — real API
+### Phase 2 — offline polish (#51–#88)
+
+- [x] Export month summary as shareable text
+- [x] Sort expenses + favorite category
+- [x] Edit amount and title/note
+- [x] Payer filter + category totals + high-balance alert
+- [x] Duplicate expense + recurring templates
+- [x] Undo last settlement + reopen closed month
+- [x] Pin expense + compact list mode
+- [x] New-expense badge + preferred category + clear filters
+- [x] Organizador home summary + CI Gradle cache
+
+### Phase 3 — real API
 
 - Flip mock data sources for HTTP-backed repositories
 - Keep Compose screens and ViewModels; introduce DTOs + auth
