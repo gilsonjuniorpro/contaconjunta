@@ -224,6 +224,16 @@ fun ExpenseListScreen(
                         color = MaterialTheme.colorScheme.error,
                     )
                 }
+                if (uiState.content.newExpenseCount > 0) {
+                    Text(
+                        text = stringResource(
+                            R.string.member_new_expenses_badge,
+                            uiState.content.newExpenseCount,
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.tertiary,
+                    )
+                }
                 Text(
                     text = stringResource(R.string.member_balances_title),
                     style = MaterialTheme.typography.titleSmall,
@@ -564,6 +574,13 @@ private fun ExpenseRow(
                 text = stringResource(R.string.member_expense_pinned),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.secondary,
+            )
+        }
+        if (expense.isNewExpense) {
+            Text(
+                text = stringResource(R.string.member_expense_new_badge),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.tertiary,
             )
         }
         if (!compactList) {
