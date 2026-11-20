@@ -25,8 +25,20 @@ class DemoNetworkSimulator @Inject constructor() {
         return block()
     }
 
+    fun cycleLatency(): Long {
+        val presets = LATENCY_PRESETS
+        val index = presets.indexOf(latencyMillis)
+        latencyMillis = if (index < 0 || index >= presets.lastIndex) {
+            presets.first()
+        } else {
+            presets[index + 1]
+        }
+        return latencyMillis
+    }
+
     companion object {
         const val DEFAULT_LATENCY_MILLIS = 250L
         const val FORCED_FAILURE_MESSAGE = "Demo network failure"
+        val LATENCY_PRESETS: List<Long> = listOf(250L, 1_000L, 2_000L)
     }
 }
