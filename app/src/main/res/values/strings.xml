@@ -106,4 +106,6 @@
     <string name="member_expense_pinned">Fixada no topo</string>
     <string name="action_compact_list_off">Lista compacta: off</string>
     <string name="action_compact_list_on">Lista compacta: on</string>
+    <string name="member_new_expenses_badge">%1$d despesa(s) nova(s) hoje</string>
+    <string name="member_expense_new_badge">Nova</string>
 </resources>

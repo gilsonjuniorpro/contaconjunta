@@ -129,10 +129,16 @@ data class ExpenseListContent(
             .filter { kotlin.math.abs(it.netMinor) >= HIGH_BALANCE_THRESHOLD_MINOR }
             .maxByOrNull { kotlin.math.abs(it.netMinor) }
 
+    val newExpenseCount: Int
+        get() = monthExpenses.count { it.isNewExpense }
+
     companion object {
         const val HIGH_BALANCE_THRESHOLD_MINOR = 50_000L
     }
 }
+
+val ExpenseSummary.isNewExpense: Boolean
+    get() = recordedOnLabel.equals("hoje", ignoreCase = true)
 
 fun monthLabel(monthKey: String): String = when (monthKey) {
     "2025-10" -> "Outubro 2025"
