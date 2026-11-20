@@ -78,6 +78,20 @@ class MockExpenseApi @Inject constructor(
             updated
         }
 
+    override suspend fun duplicateExpense(expenseId: String): ExpenseDto =
+        networkSimulator.run {
+            val current = expenses[expenseId] ?: throw ExpenseError.NotFound()
+            val id = "exp_custom_${nextCustomId.getAndIncrement()}"
+            val copy = current.copy(
+                id = id,
+                title = "${current.title} (cópia)",
+                isPaid = false,
+                recordedOnLabel = "hoje",
+            )
+            expenses[id] = copy
+            copy
+        }
+
     override suspend fun removeExpense(expenseId: String): ExpenseDto =
         networkSimulator.run {
             expenses.remove(expenseId) ?: throw ExpenseError.NotFound()

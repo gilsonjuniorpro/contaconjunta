@@ -21,5 +21,7 @@ interface ExpenseRepository {
         note: String,
     ): Result<ExpenseSummary>
 
+    suspend fun duplicateExpense(expenseId: String): Result<ExpenseSummary>
+
     suspend fun removeExpense(expenseId: String): Result<ExpenseSummary>
 }

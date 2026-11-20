@@ -14,5 +14,6 @@ interface ExpenseDataSource {
         title: String,
         note: String,
     ): ExpenseDto
+    suspend fun duplicateExpense(expenseId: String): ExpenseDto
     suspend fun removeExpense(expenseId: String): ExpenseDto
 }
