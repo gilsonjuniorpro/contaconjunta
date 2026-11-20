@@ -108,6 +108,37 @@ fun OrganizerCloseScreen(
             is OrganizerCloseUiState.Success -> {
                 val content = uiState.content
                 Text(
+                    text = stringResource(R.string.organizer_home_summary_title),
+                    style = MaterialTheme.typography.titleLarge,
+                )
+                Text(
+                    text = stringResource(
+                        R.string.organizer_home_summary,
+                        content.monthLabel,
+                        content.paidCount,
+                        content.pendingCount,
+                        content.totals.total.formatBrl(),
+                    ),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(
+                    text = when (content.homeStatus) {
+                        OrganizerHomeStatus.NEEDS_ATTENTION ->
+                            stringResource(R.string.organizer_home_status_attention)
+                        OrganizerHomeStatus.READY ->
+                            stringResource(R.string.organizer_home_status_ready)
+                        OrganizerHomeStatus.CLOSED ->
+                            stringResource(R.string.organizer_home_status_closed)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = when (content.homeStatus) {
+                        OrganizerHomeStatus.NEEDS_ATTENTION -> MaterialTheme.colorScheme.error
+                        OrganizerHomeStatus.READY -> MaterialTheme.colorScheme.secondary
+                        OrganizerHomeStatus.CLOSED -> MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                )
+                Text(
                     text = stringResource(
                         R.string.organizer_split_rule,
                         content.splitRule.label,

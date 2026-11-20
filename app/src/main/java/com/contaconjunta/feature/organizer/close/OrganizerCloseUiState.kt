@@ -30,6 +30,12 @@ data class OrganizerCloseContent(
     val monthLabel: String = "Novembro 2025",
 ) {
     val canCloseMonth: Boolean get() = pendingCount == 0 && !isMonthClosed
+    val homeStatus: OrganizerHomeStatus
+        get() = when {
+            isMonthClosed -> OrganizerHomeStatus.CLOSED
+            canCloseMonth -> OrganizerHomeStatus.READY
+            else -> OrganizerHomeStatus.NEEDS_ATTENTION
+        }
     val monthSummaryText: String
         get() = MonthSummaryExporter.export(
             monthLabel = monthLabel,
@@ -51,6 +57,12 @@ data class OrganizerCloseContent(
                 amountMinor = amount,
             )
         }
+}
+
+enum class OrganizerHomeStatus {
+    NEEDS_ATTENTION,
+    READY,
+    CLOSED,
 }
 
 sealed interface OrganizerCloseUiState {
