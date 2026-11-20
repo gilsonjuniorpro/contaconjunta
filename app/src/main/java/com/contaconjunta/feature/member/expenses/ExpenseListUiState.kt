@@ -6,6 +6,7 @@ import com.contaconjunta.core.expense.domain.CategoryTotal
 import com.contaconjunta.core.expense.domain.CategoryTotals
 import com.contaconjunta.core.expense.domain.ExpenseSummary
 import com.contaconjunta.core.expense.domain.ExpenseTotals
+import com.contaconjunta.core.expense.domain.RecurringExpenseTemplate
 import com.contaconjunta.core.split.data.mock.HouseholdSeed
 import com.contaconjunta.core.split.domain.SplitRule
 import com.contaconjunta.core.split.domain.SplitRuleCatalog
@@ -43,6 +44,7 @@ data class ExpenseListContent(
     val editingDetailsExpenseId: String? = null,
     val draftEditTitle: String = "",
     val draftEditNote: String = "",
+    val selectedTemplate: RecurringExpenseTemplate? = null,
 ) {
     val availableMonths: List<String>
         get() = expenses.map { it.monthKey }.distinct().sortedDescending()

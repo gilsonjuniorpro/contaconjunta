@@ -6,6 +6,8 @@ import com.contaconjunta.core.expense.domain.AddExpenseInput
 import com.contaconjunta.core.expense.domain.ExpenseError
 import com.contaconjunta.core.expense.domain.ExpenseRepository
 import com.contaconjunta.core.expense.domain.ExpenseSummary
+import com.contaconjunta.core.expense.domain.RecurringExpenseTemplate
+import com.contaconjunta.core.expense.domain.RecurringExpenseTemplates
 import com.contaconjunta.core.split.data.mock.HouseholdSeed
 import com.contaconjunta.core.split.domain.SplitRule
 import com.contaconjunta.core.split.domain.SplitRuleCatalog
@@ -43,6 +45,7 @@ class ExpenseListViewModel @Inject constructor(
     private var editingDetailsExpenseId: String? = null
     private var draftEditTitle: String = ""
     private var draftEditNote: String = ""
+    private var selectedTemplate: RecurringExpenseTemplate? = null
 
     init {
         refresh()
@@ -321,6 +324,26 @@ class ExpenseListViewModel @Inject constructor(
         patchSuccess { it.copy(draftEditNote = value) }
     }
 
+    fun onCycleTemplate() {
+        selectedTemplate = RecurringExpenseTemplates.cycle(selectedTemplate?.id)
+        patchSuccess { it.copy(selectedTemplate = selectedTemplate) }
+    }
+
+    fun onApplyTemplate() {
+        val template = selectedTemplate ?: return
+        draftTitle = template.title
+        draftAmountReais = (template.amountMinor / 100).toString()
+        draftNote = "Template ${template.id}"
+        patchSuccess {
+            it.copy(
+                draftTitle = draftTitle,
+                draftAmountReais = draftAmountReais,
+                draftNote = draftNote,
+                formError = false,
+            )
+        }
+    }
+
     fun onDuplicateExpense(expenseId: String) {
         viewModelScope.launch {
             expenseRepository.duplicateExpense(expenseId)
@@ -373,6 +396,7 @@ class ExpenseListViewModel @Inject constructor(
             editingDetailsExpenseId = editingDetailsExpenseId,
             draftEditTitle = draftEditTitle,
             draftEditNote = draftEditNote,
+            selectedTemplate = selectedTemplate,
         )
 
     private fun patchSuccess(transform: (ExpenseListContent) -> ExpenseListContent) {
