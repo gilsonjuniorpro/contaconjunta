@@ -105,6 +105,9 @@ After every merged PR, update this README and the Cursor status canvas
 (`conta-conjunta-status.canvas.tsx`) so the demo loop, persistence, and
 quality sections match what landed on `main`.
 
+**Synced:** Phase 2 offline polish complete through **#90** (90/90 PRs).
+Next product slice is Phase 3 (HTTP-backed repositories).
+
 ---
 
 ## Roadmap
