@@ -65,6 +65,8 @@ fun ExpenseListRoute(
         onDraftEditNoteChanged = viewModel::onDraftEditNoteChanged,
         onSaveEditDetails = viewModel::onSaveEditDetails,
         onDuplicateExpense = viewModel::onDuplicateExpense,
+        onCycleTemplate = viewModel::onCycleTemplate,
+        onApplyTemplate = viewModel::onApplyTemplate,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -95,6 +97,8 @@ fun ExpenseListScreen(
     onDraftEditNoteChanged: (String) -> Unit,
     onSaveEditDetails: () -> Unit,
     onDuplicateExpense: (String) -> Unit,
+    onCycleTemplate: () -> Unit,
+    onApplyTemplate: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -154,6 +158,8 @@ fun ExpenseListScreen(
                     onDraftAmountChanged = onDraftAmountChanged,
                     onDraftNoteChanged = onDraftNoteChanged,
                     onAddExpense = onAddExpense,
+                    onCycleTemplate = onCycleTemplate,
+                    onApplyTemplate = onApplyTemplate,
                 )
                 val monthA11y = stringResource(R.string.a11y_cycle_month)
                 OutlinedButton(
@@ -371,6 +377,8 @@ private fun AddExpenseForm(
     onDraftAmountChanged: (String) -> Unit,
     onDraftNoteChanged: (String) -> Unit,
     onAddExpense: () -> Unit,
+    onCycleTemplate: () -> Unit,
+    onApplyTemplate: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -381,6 +389,28 @@ private fun AddExpenseForm(
             text = stringResource(R.string.member_add_expense_title),
             style = MaterialTheme.typography.titleSmall,
         )
+        OutlinedButton(
+            onClick = onCycleTemplate,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(
+                text = content.selectedTemplate?.let { template ->
+                    stringResource(
+                        R.string.action_cycle_template_selected,
+                        template.title,
+                        Money.brl(template.amountMinor).formatBrl(),
+                    )
+                } ?: stringResource(R.string.action_cycle_template),
+            )
+        }
+        if (content.selectedTemplate != null) {
+            OutlinedButton(
+                onClick = onApplyTemplate,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(text = stringResource(R.string.action_apply_template))
+            }
+        }
         OutlinedTextField(
             value = content.draftTitle,
             onValueChange = onDraftTitleChanged,
