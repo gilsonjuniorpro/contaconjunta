@@ -59,6 +59,10 @@ fun ExpenseListRoute(
         onStartEditAmount = viewModel::onStartEditAmount,
         onDraftEditAmountChanged = viewModel::onDraftEditAmountChanged,
         onSaveEditAmount = viewModel::onSaveEditAmount,
+        onStartEditDetails = viewModel::onStartEditDetails,
+        onDraftEditTitleChanged = viewModel::onDraftEditTitleChanged,
+        onDraftEditNoteChanged = viewModel::onDraftEditNoteChanged,
+        onSaveEditDetails = viewModel::onSaveEditDetails,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -83,6 +87,10 @@ fun ExpenseListScreen(
     onStartEditAmount: (String, Long) -> Unit,
     onDraftEditAmountChanged: (String) -> Unit,
     onSaveEditAmount: () -> Unit,
+    onStartEditDetails: (String, String, String) -> Unit,
+    onDraftEditTitleChanged: (String) -> Unit,
+    onDraftEditNoteChanged: (String) -> Unit,
+    onSaveEditDetails: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -288,11 +296,18 @@ fun ExpenseListScreen(
                                     viewerMemberId = uiState.content.viewerMemberId,
                                     isEditingAmount = uiState.content.editingAmountExpenseId == expense.id,
                                     draftEditAmountReais = uiState.content.draftEditAmountReais,
+                                    isEditingDetails = uiState.content.editingDetailsExpenseId == expense.id,
+                                    draftEditTitle = uiState.content.draftEditTitle,
+                                    draftEditNote = uiState.content.draftEditNote,
                                     onMarkPaid = onMarkPaid,
                                     onReopenExpense = onReopenExpense,
                                     onStartEditAmount = onStartEditAmount,
                                     onDraftEditAmountChanged = onDraftEditAmountChanged,
                                     onSaveEditAmount = onSaveEditAmount,
+                                    onStartEditDetails = onStartEditDetails,
+                                    onDraftEditTitleChanged = onDraftEditTitleChanged,
+                                    onDraftEditNoteChanged = onDraftEditNoteChanged,
+                                    onSaveEditDetails = onSaveEditDetails,
                                 )
                             }
                         }
@@ -396,11 +411,18 @@ private fun ExpenseRow(
     viewerMemberId: String,
     isEditingAmount: Boolean,
     draftEditAmountReais: String,
+    isEditingDetails: Boolean,
+    draftEditTitle: String,
+    draftEditNote: String,
     onMarkPaid: (String) -> Unit,
     onReopenExpense: (String) -> Unit,
     onStartEditAmount: (String, Long) -> Unit,
     onDraftEditAmountChanged: (String) -> Unit,
     onSaveEditAmount: () -> Unit,
+    onStartEditDetails: (String, String, String) -> Unit,
+    onDraftEditTitleChanged: (String) -> Unit,
+    onDraftEditNoteChanged: (String) -> Unit,
+    onSaveEditDetails: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val amountLabel = Money.brl(expense.amountMinor).formatBrl()
@@ -489,6 +511,35 @@ private fun ExpenseRow(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (!expense.isPaid) {
+            if (isEditingDetails) {
+                OutlinedTextField(
+                    value = draftEditTitle,
+                    onValueChange = onDraftEditTitleChanged,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(R.string.member_edit_title_label)) },
+                    singleLine = true,
+                )
+                OutlinedTextField(
+                    value = draftEditNote,
+                    onValueChange = onDraftEditNoteChanged,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(R.string.member_edit_note_label)) },
+                    singleLine = true,
+                )
+                Button(
+                    onClick = onSaveEditDetails,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(text = stringResource(R.string.action_save_details))
+                }
+            } else {
+                OutlinedButton(
+                    onClick = { onStartEditDetails(expense.id, expense.title, expense.note) },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(text = stringResource(R.string.action_edit_details))
+                }
+            }
             if (isEditingAmount) {
                 OutlinedTextField(
                     value = draftEditAmountReais,

@@ -15,5 +15,11 @@ interface ExpenseRepository {
 
     suspend fun updateExpenseAmount(expenseId: String, amountMinor: Long): Result<ExpenseSummary>
 
+    suspend fun updateExpenseDetails(
+        expenseId: String,
+        title: String,
+        note: String,
+    ): Result<ExpenseSummary>
+
     suspend fun removeExpense(expenseId: String): Result<ExpenseSummary>
 }
