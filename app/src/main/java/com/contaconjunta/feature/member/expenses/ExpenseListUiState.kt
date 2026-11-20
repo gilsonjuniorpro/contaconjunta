@@ -14,11 +14,19 @@ enum class ExpenseStatusFilter {
     PAID,
 }
 
+enum class ExpenseSortOrder {
+    DATE_LABEL,
+    AMOUNT_DESC,
+    AMOUNT_ASC,
+    TITLE,
+}
+
 data class ExpenseListContent(
     val expenses: List<ExpenseSummary>,
     val selectedMonthKey: String = "2025-11",
     val statusFilter: ExpenseStatusFilter = ExpenseStatusFilter.ALL,
     val categoryFilter: String? = null,
+    val sortOrder: ExpenseSortOrder = ExpenseSortOrder.DATE_LABEL,
     val splitRule: SplitRule = SplitRuleCatalog.equal,
     val draftTitle: String = "",
     val draftAmountReais: String = "",
@@ -58,10 +66,16 @@ data class ExpenseListContent(
                 byStatus.filter { it.categoryLabel == categoryFilter }
             }
             val query = titleQuery.trim()
-            return if (query.isEmpty()) {
+            val filtered = if (query.isEmpty()) {
                 byCategory
             } else {
                 byCategory.filter { it.title.contains(query, ignoreCase = true) }
+            }
+            return when (sortOrder) {
+                ExpenseSortOrder.DATE_LABEL -> filtered.sortedBy { it.recordedOnLabel }
+                ExpenseSortOrder.AMOUNT_DESC -> filtered.sortedByDescending { it.amountMinor }
+                ExpenseSortOrder.AMOUNT_ASC -> filtered.sortedBy { it.amountMinor }
+                ExpenseSortOrder.TITLE -> filtered.sortedBy { it.title.lowercase() }
             }
         }
 

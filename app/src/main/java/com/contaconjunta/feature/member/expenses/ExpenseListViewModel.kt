@@ -28,6 +28,7 @@ class ExpenseListViewModel @Inject constructor(
 
     private var statusFilter: ExpenseStatusFilter = ExpenseStatusFilter.ALL
     private var categoryFilter: String? = null
+    private var sortOrder: ExpenseSortOrder = ExpenseSortOrder.DATE_LABEL
     private var selectedMonthKey: String = "2025-11"
     private var cached: List<ExpenseSummary> = emptyList()
     private var activeSplitRule: SplitRule = SplitRuleCatalog.equal
@@ -178,6 +179,23 @@ class ExpenseListViewModel @Inject constructor(
         }
     }
 
+    fun onCycleSortOrder() {
+        sortOrder = when (sortOrder) {
+            ExpenseSortOrder.DATE_LABEL -> ExpenseSortOrder.AMOUNT_DESC
+            ExpenseSortOrder.AMOUNT_DESC -> ExpenseSortOrder.AMOUNT_ASC
+            ExpenseSortOrder.AMOUNT_ASC -> ExpenseSortOrder.TITLE
+            ExpenseSortOrder.TITLE -> ExpenseSortOrder.DATE_LABEL
+        }
+        val current = _uiState.value
+        if (current is ExpenseListUiState.Success) {
+            _uiState.value = ExpenseListUiState.Success(
+                current.content.copy(sortOrder = sortOrder),
+            )
+        } else if (cached.isNotEmpty()) {
+            _uiState.value = ExpenseListUiState.Success(currentContent(cached))
+        }
+    }
+
     fun onMarkPaid(expenseId: String) {
         viewModelScope.launch {
             val result = expenseRepository.markExpensePaid(expenseId)
@@ -210,6 +228,7 @@ class ExpenseListViewModel @Inject constructor(
             selectedMonthKey = selectedMonthKey,
             statusFilter = statusFilter,
             categoryFilter = categoryFilter,
+            sortOrder = sortOrder,
             splitRule = activeSplitRule,
             draftTitle = draftTitle,
             draftAmountReais = draftAmountReais,

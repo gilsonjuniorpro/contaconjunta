@@ -48,6 +48,7 @@ fun ExpenseListRoute(
         onReopenExpense = viewModel::onReopenExpense,
         onCycleStatusFilter = viewModel::onCycleStatusFilter,
         onCycleCategoryFilter = viewModel::onCycleCategoryFilter,
+        onCycleSortOrder = viewModel::onCycleSortOrder,
         onCycleMonth = viewModel::onCycleMonth,
         onDraftTitleChanged = viewModel::onDraftTitleChanged,
         onDraftAmountChanged = viewModel::onDraftAmountChanged,
@@ -67,6 +68,7 @@ fun ExpenseListScreen(
     onReopenExpense: (String) -> Unit,
     onCycleStatusFilter: () -> Unit,
     onCycleCategoryFilter: () -> Unit,
+    onCycleSortOrder: () -> Unit,
     onCycleMonth: () -> Unit,
     onDraftTitleChanged: (String) -> Unit,
     onDraftAmountChanged: (String) -> Unit,
@@ -207,6 +209,23 @@ fun ExpenseListScreen(
                         text = uiState.content.categoryFilter?.let { category ->
                             stringResource(R.string.action_filter_category_selected, category)
                         } ?: stringResource(R.string.action_filter_category_all),
+                    )
+                }
+                OutlinedButton(
+                    onClick = onCycleSortOrder,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = when (uiState.content.sortOrder) {
+                            ExpenseSortOrder.DATE_LABEL ->
+                                stringResource(R.string.action_sort_by_date)
+                            ExpenseSortOrder.AMOUNT_DESC ->
+                                stringResource(R.string.action_sort_by_amount_desc)
+                            ExpenseSortOrder.AMOUNT_ASC ->
+                                stringResource(R.string.action_sort_by_amount_asc)
+                            ExpenseSortOrder.TITLE ->
+                                stringResource(R.string.action_sort_by_title)
+                        },
                     )
                 }
                 when {
