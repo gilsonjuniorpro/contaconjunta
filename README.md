@@ -4,7 +4,7 @@
 
 Application ID: `com.contaconjunta`
 
-> **Phase 1 + 1.5 + 2 polish (today):** full offline demo loop plus export, sort/favorite, edit, filters, templates, undo/reopen, pin, compact list, badges, and CI cache.  
+> **Phase 1 + 1.5 + 2 + 2.5 (today):** offline demo loop, polish, Compose instrumented tests, and a fuller GitHub Actions CI.  
 > **Phase 3 (later):** swap mock repositories for a real API without rewriting the UI loop.
 
 ---
@@ -106,8 +106,8 @@ app/
 | Navigation | Navigation Compose (typed routes) |
 | Persistence | DataStore Preferences (demo session) |
 | Async | Kotlin Coroutines + Flow |
-| Tests | JUnit 4, Truth, kotlinx-coroutines-test |
-| CI | GitHub Actions (`:app:testDebugUnitTest`) |
+| Tests | JUnit 4, Truth, kotlinx-coroutines-test, Compose UI Test (androidTest) |
+| CI | GitHub Actions (lint, unit, assemble, instrumented API 34, wrapper) |
 
 `minSdk` 34 · `targetSdk` / `compileSdk` 37 · `applicationId` `com.contaconjunta`
 
@@ -130,10 +130,22 @@ app/
 ### Unit tests
 
 ```bash
-./gradlew testDebugUnitTest
+./gradlew :app:testDebugUnitTest
 ```
 
-Coverage includes demo session restore, expense ledger, month history, search, notes, receipts, add/remove/reopen expense, category/status/payer filters, clear filters, sort, favorite category, edit amount/details, duplicate, templates, pin, compact list, new badge, preferred category, personal share, category totals, high-balance alert, export summary, undo settlement, reopen month, organizer home status, `Money` / `ExpenseTotals`, split presets, balances, close-month mutation, demo reset and network controls.
+Coverage includes demo session restore, expense ledger, month history, search, notes, receipts, add/remove/reopen expense, category/status/payer filters, clear filters, active filter summary, sort, favorite category, edit amount/details, duplicate, templates, pin, compact list, new badge, preferred category, personal share, category totals, high-balance alert, export summary (including empty month), undo settlement, reopen month, organizer home status, month expense count, latency presets, `Money` / `ExpenseTotals`, split presets, balances, close-month mutation, demo reset and network controls.
+
+### Instrumented tests
+
+```bash
+./gradlew :app:connectedDebugAndroidTest
+```
+
+Compose UI tests cover profile selection, member expense success/empty/error/a11y/month count, and organizer home/close/reopen/empty settlements. CI runs them on an API 34 emulator.
+
+### CI
+
+GitHub Actions runs in parallel: lint + unit tests (with report artifacts), `assembleDebug`, instrumented tests on emulator (with report artifacts), and Gradle wrapper validation.
 
 ---
 
@@ -143,7 +155,7 @@ After every merged PR, update this README and the Cursor status canvas
 (`conta-conjunta-status.canvas.tsx`) so the demo loop, persistence, and
 quality sections match what landed on `main`.
 
-**Synced:** Phase 2 offline polish complete through **#90** (90/90 PRs).
+**Synced:** Phase 2.5 quality complete through **#115** (instrumented tests + CI).
 Next product slice is Phase 3 (HTTP-backed repositories).
 
 ---
@@ -192,6 +204,15 @@ Next product slice is Phase 3 (HTTP-backed repositories).
 - [x] Pin expense + compact list mode
 - [x] New-expense badge + preferred category + clear filters
 - [x] Organizador home summary + CI Gradle cache
+
+### Phase 2.5 — quality & CI (#91–#115)
+
+- [x] Compose androidTest harness + Truth
+- [x] Instrumented tests for profile, member, and organizer screens
+- [x] Active filter summary + a11y labels + month expense count
+- [x] Empty settlements message + extended latency presets
+- [x] CI: lint, assembleDebug, emulator instrumented tests, artifacts, wrapper validation
+- [x] README + canvas sync
 
 ### Phase 3 — real API
 
