@@ -237,11 +237,17 @@ fun OrganizerCloseScreen(
                         Text(text = stringResource(R.string.action_record_settlement))
                     }
                 }
-                if (content.settlements.isNotEmpty()) {
+                Text(
+                    text = stringResource(R.string.organizer_settlements_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                if (content.settlements.isEmpty()) {
                     Text(
-                        text = stringResource(R.string.organizer_settlements_title),
-                        style = MaterialTheme.typography.titleSmall,
+                        text = stringResource(R.string.organizer_settlements_empty),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                } else {
                     content.settlements.forEach { transfer ->
                         Text(
                             text = stringResource(
