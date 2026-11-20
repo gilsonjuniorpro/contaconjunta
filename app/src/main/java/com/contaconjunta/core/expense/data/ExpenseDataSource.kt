@@ -9,5 +9,10 @@ interface ExpenseDataSource {
     suspend fun reopenExpense(expenseId: String): ExpenseDto
     suspend fun addExpense(expense: ExpenseDto): ExpenseDto
     suspend fun updateExpenseAmount(expenseId: String, amountMinor: Long): ExpenseDto
+    suspend fun updateExpenseDetails(
+        expenseId: String,
+        title: String,
+        note: String,
+    ): ExpenseDto
     suspend fun removeExpense(expenseId: String): ExpenseDto
 }

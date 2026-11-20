@@ -39,6 +39,9 @@ class ExpenseListViewModel @Inject constructor(
     private var titleQuery: String = ""
     private var editingAmountExpenseId: String? = null
     private var draftEditAmountReais: String = ""
+    private var editingDetailsExpenseId: String? = null
+    private var draftEditTitle: String = ""
+    private var draftEditNote: String = ""
 
     init {
         refresh()
@@ -274,6 +277,49 @@ class ExpenseListViewModel @Inject constructor(
         }
     }
 
+    fun onStartEditDetails(expenseId: String, title: String, note: String) {
+        editingDetailsExpenseId = expenseId
+        draftEditTitle = title
+        draftEditNote = note
+        patchSuccess {
+            it.copy(
+                editingDetailsExpenseId = expenseId,
+                draftEditTitle = title,
+                draftEditNote = note,
+            )
+        }
+    }
+
+    fun onDraftEditTitleChanged(value: String) {
+        draftEditTitle = value
+        patchSuccess { it.copy(draftEditTitle = value) }
+    }
+
+    fun onDraftEditNoteChanged(value: String) {
+        draftEditNote = value
+        patchSuccess { it.copy(draftEditNote = value) }
+    }
+
+    fun onSaveEditDetails() {
+        val expenseId = editingDetailsExpenseId ?: return
+        if (draftEditTitle.isBlank()) return
+        viewModelScope.launch {
+            expenseRepository.updateExpenseDetails(expenseId, draftEditTitle, draftEditNote)
+                .onSuccess {
+                    editingDetailsExpenseId = null
+                    draftEditTitle = ""
+                    draftEditNote = ""
+                    refresh()
+                }
+                .onFailure { error ->
+                    _uiState.value = ExpenseListUiState.Error(
+                        reason = error.toReason(),
+                        canRetry = true,
+                    )
+                }
+        }
+    }
+
     private fun currentContent(expenses: List<ExpenseSummary>) =
         ExpenseListContent(
             expenses = expenses,
@@ -289,6 +335,9 @@ class ExpenseListViewModel @Inject constructor(
             titleQuery = titleQuery,
             editingAmountExpenseId = editingAmountExpenseId,
             draftEditAmountReais = draftEditAmountReais,
+            editingDetailsExpenseId = editingDetailsExpenseId,
+            draftEditTitle = draftEditTitle,
+            draftEditNote = draftEditNote,
         )
 
     private fun patchSuccess(transform: (ExpenseListContent) -> ExpenseListContent) {

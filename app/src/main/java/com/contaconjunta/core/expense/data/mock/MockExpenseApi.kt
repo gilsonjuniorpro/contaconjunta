@@ -65,6 +65,19 @@ class MockExpenseApi @Inject constructor(
             updated
         }
 
+    override suspend fun updateExpenseDetails(
+        expenseId: String,
+        title: String,
+        note: String,
+    ): ExpenseDto =
+        networkSimulator.run {
+            if (title.isBlank()) throw ExpenseError.Invalid()
+            val current = expenses[expenseId] ?: throw ExpenseError.NotFound()
+            val updated = current.copy(title = title.trim(), note = note.trim())
+            expenses[expenseId] = updated
+            updated
+        }
+
     override suspend fun removeExpense(expenseId: String): ExpenseDto =
         networkSimulator.run {
             expenses.remove(expenseId) ?: throw ExpenseError.NotFound()

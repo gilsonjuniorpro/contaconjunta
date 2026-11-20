@@ -58,6 +58,16 @@ class ExpenseRepositoryImpl @Inject constructor(
             dataSource.updateExpenseAmount(expenseId, amountMinor).toDomain()
         }.mapFailure()
 
+    override suspend fun updateExpenseDetails(
+        expenseId: String,
+        title: String,
+        note: String,
+    ): Result<ExpenseSummary> =
+        runCatching {
+            if (title.isBlank()) throw ExpenseError.Invalid()
+            dataSource.updateExpenseDetails(expenseId, title.trim(), note.trim()).toDomain()
+        }.mapFailure()
+
     override suspend fun removeExpense(expenseId: String): Result<ExpenseSummary> =
         runCatching {
             dataSource.removeExpense(expenseId).toDomain()

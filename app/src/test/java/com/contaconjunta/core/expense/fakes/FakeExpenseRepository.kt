@@ -10,6 +10,7 @@ class FakeExpenseRepository(
     private var reopenResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
     private var addResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
     private var updateAmountResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
+    private var updateDetailsResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
     private var removeResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
 ) : ExpenseRepository {
     var listCalls: Int = 0
@@ -22,6 +23,8 @@ class FakeExpenseRepository(
         private set
     var updateAmountCalls: Int = 0
         private set
+    var updateDetailsCalls: Int = 0
+        private set
     var removeCalls: Int = 0
         private set
     var lastMarkedId: String? = null
@@ -33,6 +36,12 @@ class FakeExpenseRepository(
     var lastUpdatedAmountId: String? = null
         private set
     var lastUpdatedAmountMinor: Long? = null
+        private set
+    var lastUpdatedDetailsId: String? = null
+        private set
+    var lastUpdatedTitle: String? = null
+        private set
+    var lastUpdatedNote: String? = null
         private set
     var lastRemovedId: String? = null
         private set
@@ -55,6 +64,10 @@ class FakeExpenseRepository(
 
     fun setUpdateAmountResult(value: Result<ExpenseSummary>) {
         updateAmountResult = value
+    }
+
+    fun setUpdateDetailsResult(value: Result<ExpenseSummary>) {
+        updateDetailsResult = value
     }
 
     fun setRemoveResult(value: Result<ExpenseSummary>) {
@@ -92,6 +105,18 @@ class FakeExpenseRepository(
         lastUpdatedAmountId = expenseId
         lastUpdatedAmountMinor = amountMinor
         return updateAmountResult
+    }
+
+    override suspend fun updateExpenseDetails(
+        expenseId: String,
+        title: String,
+        note: String,
+    ): Result<ExpenseSummary> {
+        updateDetailsCalls += 1
+        lastUpdatedDetailsId = expenseId
+        lastUpdatedTitle = title
+        lastUpdatedNote = note
+        return updateDetailsResult
     }
 
     override suspend fun removeExpense(expenseId: String): Result<ExpenseSummary> {
