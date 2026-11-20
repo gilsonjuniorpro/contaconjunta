@@ -4,7 +4,7 @@
 
 Application ID: `com.contaconjunta`
 
-> **Phase 1 (today):** shared expenses with equal split, month balances, mark as paid, Organizador close readiness, pending/paid filters, demo reset and network controls.  
+> **Phase 1 + 1.5 (today):** full offline demo loop — expenses, filters, history, notes, receipts, custom split, settlements, close month, and CI.  
 > **Phase 2 (later):** swap mock repositories for a real API without rewriting the UI loop.
 
 ---
@@ -13,19 +13,19 @@ Application ID: `com.contaconjunta`
 
 | Role | Available now | Coming next |
 |------|---------------|-------------|
-| **Organizador** | Cycleable split presets, month balances, close readiness | Real-time sync / push |
-| **Membro** | Expense list, add expense, totals, mark as paid, pending/paid filter | Attachments / receipts |
+| **Organizador** | Split presets, member list, remove expense, settlements, close month | Real-time sync / push |
+| **Membro** | Ledger with month history, search, notes, receipts, personal share, mark/reopen paid | Cloud attachments |
 
 Amounts use `Money(amountMinor)` in **BRL cents** end-to-end. The last selected demo profile is persisted with **DataStore** on device. The household seed (Ana / Bruno) is reproducible in `ExpenseSeed` and `HouseholdSeed`.
 
 ### Demo loop
 
-1. Choose **Membro** → see seeded expenses, totals and who owes what.
-2. Add a shared expense (integer reais → BRL cents) as Bruno.
-3. Mark pending expenses as paid → balances update.
-3. Filter pending / paid / all.
-4. Switch to **Organizador** → review split rule and close readiness.
-5. On profile selection, reset the demo or toggle latency / forced failure.
+1. Choose **Membro** → browse November/October history, totals and who owes what.
+2. Add a shared expense (integer reais → BRL cents) as Bruno; optional note.
+3. Search by title, filter by status/category; see "Sua parte" and receipt labels.
+4. Mark pending expenses as paid or reopen paid ones.
+5. Switch to **Organizador** → cycle split, list members, remove expenses, record settlement, close the month when ready.
+6. On profile selection, reset the demo or toggle latency / forced failure.
 
 ---
 
@@ -38,8 +38,10 @@ app/
     demo/           # Demo session, reset, network simulator
     expense/        # Shared household ledger (domain / data / mock seed)
     money/          # Money + BRL formatting
-    split/          # Household members + equal split calculator
+    split/          # Household members + split calculator / presets
     balance/        # Month balances from paid expenses
+    settlement/     # Suggested transfer recording
+    month/          # Current month cycle open/close
     di/             # Hilt modules
     navigation/     # Typed Compose Navigation routes
     ui/             # Shared demo hub scaffold
@@ -67,6 +69,7 @@ app/
 | Persistence | DataStore Preferences (demo session) |
 | Async | Kotlin Coroutines + Flow |
 | Tests | JUnit 4, Truth, kotlinx-coroutines-test |
+| CI | GitHub Actions (`:app:testDebugUnitTest`) |
 
 `minSdk` 34 · `targetSdk` / `compileSdk` 37 · `applicationId` `com.contaconjunta`
 
@@ -76,7 +79,7 @@ app/
 
 ### Requirements
 
-- JDK 11+
+- JDK 11+ (CI uses JDK 17)
 - Android Studio (recent stable) or command-line SDK
 - Emulator or device running API 34+
 
@@ -92,7 +95,7 @@ app/
 ./gradlew testDebugUnitTest
 ```
 
-Coverage includes demo session restore, expense ledger, add-expense, category filter, `Money` / `ExpenseTotals`, equal-split, month balances, mark-as-paid, Organizador close readiness, pending/paid filters, demo reset and network controls.
+Coverage includes demo session restore, expense ledger, month history, search, notes, receipts, add/remove/reopen expense, category/status filters, personal share, `Money` / `ExpenseTotals`, split presets, balances, settlements, close-month mutation, demo reset and network controls.
 
 ---
 
@@ -126,9 +129,16 @@ quality sections match what landed on `main`.
 - [x] Optional notes on expenses
 - [x] Custom split presets (equal / Ana 60%)
 - [x] Record suggested settlement transfer
-- [ ] Month history
-- [ ] Search, remove/reopen expense, member list, close-month mutation
-- [ ] GitHub Actions CI
+- [x] Month history selector
+- [x] Filtered empty states + a11y labels
+- [x] Receipt filename metadata
+- [x] Title search
+- [x] Remove expense (Organizador)
+- [x] Reopen paid expense
+- [x] Personal share highlight (Membro / Bruno)
+- [x] Household members list
+- [x] Close-month mutation
+- [x] GitHub Actions CI
 
 ### Phase 2 — real API
 
