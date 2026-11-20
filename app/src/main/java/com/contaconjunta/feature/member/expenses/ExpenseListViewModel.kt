@@ -37,6 +37,8 @@ class ExpenseListViewModel @Inject constructor(
     private var draftAmountReais: String = ""
     private var draftNote: String = ""
     private var titleQuery: String = ""
+    private var editingAmountExpenseId: String? = null
+    private var draftEditAmountReais: String = ""
 
     init {
         refresh()
@@ -236,6 +238,42 @@ class ExpenseListViewModel @Inject constructor(
         }
     }
 
+    fun onStartEditAmount(expenseId: String, currentAmountMinor: Long) {
+        editingAmountExpenseId = expenseId
+        draftEditAmountReais = (currentAmountMinor / 100).toString()
+        patchSuccess {
+            it.copy(
+                editingAmountExpenseId = expenseId,
+                draftEditAmountReais = draftEditAmountReais,
+            )
+        }
+    }
+
+    fun onDraftEditAmountChanged(value: String) {
+        draftEditAmountReais = value.filter { it.isDigit() }
+        patchSuccess { it.copy(draftEditAmountReais = draftEditAmountReais) }
+    }
+
+    fun onSaveEditAmount() {
+        val expenseId = editingAmountExpenseId ?: return
+        val amountMinor = draftEditAmountReais.toLongOrNull()?.times(100) ?: 0L
+        if (amountMinor <= 0L) return
+        viewModelScope.launch {
+            expenseRepository.updateExpenseAmount(expenseId, amountMinor)
+                .onSuccess {
+                    editingAmountExpenseId = null
+                    draftEditAmountReais = ""
+                    refresh()
+                }
+                .onFailure { error ->
+                    _uiState.value = ExpenseListUiState.Error(
+                        reason = error.toReason(),
+                        canRetry = true,
+                    )
+                }
+        }
+    }
+
     private fun currentContent(expenses: List<ExpenseSummary>) =
         ExpenseListContent(
             expenses = expenses,
@@ -249,6 +287,8 @@ class ExpenseListViewModel @Inject constructor(
             draftAmountReais = draftAmountReais,
             draftNote = draftNote,
             titleQuery = titleQuery,
+            editingAmountExpenseId = editingAmountExpenseId,
+            draftEditAmountReais = draftEditAmountReais,
         )
 
     private fun patchSuccess(transform: (ExpenseListContent) -> ExpenseListContent) {

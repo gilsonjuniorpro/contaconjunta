@@ -9,6 +9,7 @@ class FakeExpenseRepository(
     private var markResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
     private var reopenResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
     private var addResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
+    private var updateAmountResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
     private var removeResult: Result<ExpenseSummary> = Result.failure(IllegalStateException("unset")),
 ) : ExpenseRepository {
     var listCalls: Int = 0
@@ -19,6 +20,8 @@ class FakeExpenseRepository(
         private set
     var addCalls: Int = 0
         private set
+    var updateAmountCalls: Int = 0
+        private set
     var removeCalls: Int = 0
         private set
     var lastMarkedId: String? = null
@@ -26,6 +29,10 @@ class FakeExpenseRepository(
     var lastReopenedId: String? = null
         private set
     var lastAddInput: AddExpenseInput? = null
+        private set
+    var lastUpdatedAmountId: String? = null
+        private set
+    var lastUpdatedAmountMinor: Long? = null
         private set
     var lastRemovedId: String? = null
         private set
@@ -44,6 +51,10 @@ class FakeExpenseRepository(
 
     fun setAddResult(value: Result<ExpenseSummary>) {
         addResult = value
+    }
+
+    fun setUpdateAmountResult(value: Result<ExpenseSummary>) {
+        updateAmountResult = value
     }
 
     fun setRemoveResult(value: Result<ExpenseSummary>) {
@@ -71,6 +82,16 @@ class FakeExpenseRepository(
         addCalls += 1
         lastAddInput = input
         return addResult
+    }
+
+    override suspend fun updateExpenseAmount(
+        expenseId: String,
+        amountMinor: Long,
+    ): Result<ExpenseSummary> {
+        updateAmountCalls += 1
+        lastUpdatedAmountId = expenseId
+        lastUpdatedAmountMinor = amountMinor
+        return updateAmountResult
     }
 
     override suspend fun removeExpense(expenseId: String): Result<ExpenseSummary> {
