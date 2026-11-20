@@ -7,7 +7,12 @@
     <string name="action_switch_demo_profile">Trocar perfil de demonstração</string>
     <string name="demo_profile_loading">Carregando perfil de demonstração</string>
     <string name="organizer_hub_title">Experiência do organizador</string>
-    <string name="organizer_hub_supporting">Em breve: regras de divisão, fechamento do mês e quem deve o quê.</string>
+    <string name="organizer_hub_supporting">Resumo da casa, regras de divisão, fechamento do mês e quem deve o quê.</string>
+    <string name="organizer_home_summary_title">Resumo da casa</string>
+    <string name="organizer_home_summary">%1$s · %2$d pagas · %3$d pendentes · total %4$s</string>
+    <string name="organizer_home_status_attention">Atenção: ainda há despesas pendentes.</string>
+    <string name="organizer_home_status_ready">Casa pronta para fechar o mês.</string>
+    <string name="organizer_home_status_closed">Mês já fechado nesta demonstração.</string>
     <string name="organizer_close_title">Fechamento do mês</string>
     <string name="organizer_close_supporting">Revise a regra de divisão, os saldos e se ainda há despesas pendentes.</string>
     <string name="organizer_close_loading">Carregando fechamento do mês</string>
