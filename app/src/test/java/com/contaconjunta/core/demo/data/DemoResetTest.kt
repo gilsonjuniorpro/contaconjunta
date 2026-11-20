@@ -55,6 +55,9 @@ class DemoResetTest {
             expenseApi = expenseApi,
             splitRuleApi = MockSplitRuleApi(DemoNetworkSimulator().apply { latencyMillis = 0 }),
             settlementApi = MockSettlementApi(DemoNetworkSimulator().apply { latencyMillis = 0 }),
+            monthCycleApi = com.contaconjunta.core.month.data.mock.MockMonthCycleApi(
+                DemoNetworkSimulator().apply { latencyMillis = 0 },
+            ),
         )
     }
 }

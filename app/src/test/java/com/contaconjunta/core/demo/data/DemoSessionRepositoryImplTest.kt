@@ -66,6 +66,7 @@ class DemoSessionRepositoryImplTest {
             expenseApi = MockExpenseApi(simulator),
             splitRuleApi = MockSplitRuleApi(simulator),
             settlementApi = MockSettlementApi(simulator),
+            monthCycleApi = com.contaconjunta.core.month.data.mock.MockMonthCycleApi(simulator),
         )
     }
 }

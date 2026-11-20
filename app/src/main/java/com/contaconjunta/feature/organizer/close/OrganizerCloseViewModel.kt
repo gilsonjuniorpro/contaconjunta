@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.contaconjunta.core.balance.domain.BalanceCalculator
 import com.contaconjunta.core.expense.domain.ExpenseRepository
 import com.contaconjunta.core.expense.domain.ExpenseTotals
+import com.contaconjunta.core.month.domain.MonthCycleRepository
 import com.contaconjunta.core.settlement.domain.SettlementRepository
 import com.contaconjunta.core.split.data.mock.HouseholdSeed
 import com.contaconjunta.core.split.domain.SplitRuleRepository
@@ -20,6 +21,7 @@ class OrganizerCloseViewModel @Inject constructor(
     private val expenseRepository: ExpenseRepository,
     private val splitRuleRepository: SplitRuleRepository,
     private val settlementRepository: SettlementRepository,
+    private val monthCycleRepository: MonthCycleRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<OrganizerCloseUiState>(OrganizerCloseUiState.Loading)
@@ -35,15 +37,18 @@ class OrganizerCloseViewModel @Inject constructor(
             val ruleResult = splitRuleRepository.currentRule()
             val expensesResult = expenseRepository.listExpenses()
             val settlementsResult = settlementRepository.listSettlements()
+            val monthResult = monthCycleRepository.currentCycle()
             _uiState.value = if (
                 ruleResult.isFailure ||
                 expensesResult.isFailure ||
-                settlementsResult.isFailure
+                settlementsResult.isFailure ||
+                monthResult.isFailure
             ) {
                 OrganizerCloseUiState.Error(canRetry = true)
             } else {
                 val rule = ruleResult.getOrThrow()
                 val expenses = expensesResult.getOrThrow()
+                val month = monthResult.getOrThrow()
                 OrganizerCloseUiState.Success(
                     OrganizerCloseContent(
                         splitRule = rule,
@@ -58,6 +63,8 @@ class OrganizerCloseViewModel @Inject constructor(
                         members = HouseholdSeed.members,
                         pendingCount = expenses.count { !it.isPaid },
                         paidCount = expenses.count { it.isPaid },
+                        isMonthClosed = month.isClosed,
+                        monthLabel = month.label,
                     ),
                 )
             }
@@ -94,6 +101,18 @@ class OrganizerCloseViewModel @Inject constructor(
     fun onRemoveExpense(expenseId: String) {
         viewModelScope.launch {
             expenseRepository.removeExpense(expenseId)
+                .onSuccess { refresh() }
+                .onFailure {
+                    _uiState.value = OrganizerCloseUiState.Error(canRetry = true)
+                }
+        }
+    }
+
+    fun onCloseMonth() {
+        val current = _uiState.value as? OrganizerCloseUiState.Success ?: return
+        if (!current.content.canCloseMonth) return
+        viewModelScope.launch {
+            monthCycleRepository.closeCurrentMonth()
                 .onSuccess { refresh() }
                 .onFailure {
                     _uiState.value = OrganizerCloseUiState.Error(canRetry = true)

@@ -25,8 +25,10 @@ data class OrganizerCloseContent(
     val members: List<HouseholdMember> = HouseholdSeed.members,
     val pendingCount: Int,
     val paidCount: Int,
+    val isMonthClosed: Boolean = false,
+    val monthLabel: String = "Novembro 2025",
 ) {
-    val canCloseMonth: Boolean get() = pendingCount == 0
+    val canCloseMonth: Boolean get() = pendingCount == 0 && !isMonthClosed
     val suggestedSettlement: SuggestedSettlement?
         get() {
             val debtor = balances.firstOrNull { it.owes } ?: return null

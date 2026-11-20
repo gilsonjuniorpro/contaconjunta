@@ -40,6 +40,7 @@ fun OrganizerCloseRoute(
         onCycleSplitRule = viewModel::onCycleSplitRule,
         onRecordSuggestedSettlement = viewModel::onRecordSuggestedSettlement,
         onRemoveExpense = viewModel::onRemoveExpense,
+        onCloseMonth = viewModel::onCloseMonth,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -52,6 +53,7 @@ fun OrganizerCloseScreen(
     onCycleSplitRule: () -> Unit,
     onRecordSuggestedSettlement: () -> Unit,
     onRemoveExpense: (String) -> Unit,
+    onCloseMonth: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -219,22 +221,41 @@ fun OrganizerCloseScreen(
                         )
                     }
                 }
-                Text(
-                    text = if (content.canCloseMonth) {
-                        stringResource(R.string.organizer_close_ready)
-                    } else {
-                        stringResource(
-                            R.string.organizer_close_blocked,
-                            content.pendingCount,
+                when {
+                    content.isMonthClosed -> {
+                        Text(
+                            text = stringResource(
+                                R.string.organizer_month_closed,
+                                content.monthLabel,
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
                         )
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = if (content.canCloseMonth) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.error
-                    },
-                )
+                    }
+                    content.canCloseMonth -> {
+                        Text(
+                            text = stringResource(R.string.organizer_close_ready),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        Button(
+                            onClick = onCloseMonth,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(text = stringResource(R.string.action_close_month))
+                        }
+                    }
+                    else -> {
+                        Text(
+                            text = stringResource(
+                                R.string.organizer_close_blocked,
+                                content.pendingCount,
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
+                }
             }
         }
     }
