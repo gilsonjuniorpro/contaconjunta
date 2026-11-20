@@ -45,6 +45,7 @@ data class ExpenseListContent(
     val draftEditTitle: String = "",
     val draftEditNote: String = "",
     val selectedTemplate: RecurringExpenseTemplate? = null,
+    val pinnedExpenseId: String? = null,
 ) {
     val availableMonths: List<String>
         get() = expenses.map { it.monthKey }.distinct().sortedDescending()
@@ -96,12 +97,15 @@ data class ExpenseListContent(
             } else {
                 byPayer.filter { it.title.contains(query, ignoreCase = true) }
             }
-            return when (sortOrder) {
+            val sorted = when (sortOrder) {
                 ExpenseSortOrder.DATE_LABEL -> filtered.sortedBy { it.recordedOnLabel }
                 ExpenseSortOrder.AMOUNT_DESC -> filtered.sortedByDescending { it.amountMinor }
                 ExpenseSortOrder.AMOUNT_ASC -> filtered.sortedBy { it.amountMinor }
                 ExpenseSortOrder.TITLE -> filtered.sortedBy { it.title.lowercase() }
             }
+            val pinnedId = pinnedExpenseId ?: return sorted
+            val pinned = sorted.firstOrNull { it.id == pinnedId } ?: return sorted
+            return listOf(pinned) + sorted.filterNot { it.id == pinnedId }
         }
 
     val availablePayers: List<Pair<String, String>>

@@ -46,6 +46,7 @@ class ExpenseListViewModel @Inject constructor(
     private var draftEditTitle: String = ""
     private var draftEditNote: String = ""
     private var selectedTemplate: RecurringExpenseTemplate? = null
+    private var pinnedExpenseId: String? = null
 
     init {
         refresh()
@@ -324,6 +325,11 @@ class ExpenseListViewModel @Inject constructor(
         patchSuccess { it.copy(draftEditNote = value) }
     }
 
+    fun onTogglePinExpense(expenseId: String) {
+        pinnedExpenseId = if (pinnedExpenseId == expenseId) null else expenseId
+        patchSuccess { it.copy(pinnedExpenseId = pinnedExpenseId) }
+    }
+
     fun onCycleTemplate() {
         selectedTemplate = RecurringExpenseTemplates.cycle(selectedTemplate?.id)
         patchSuccess { it.copy(selectedTemplate = selectedTemplate) }
@@ -397,6 +403,7 @@ class ExpenseListViewModel @Inject constructor(
             draftEditTitle = draftEditTitle,
             draftEditNote = draftEditNote,
             selectedTemplate = selectedTemplate,
+            pinnedExpenseId = pinnedExpenseId,
         )
 
     private fun patchSuccess(transform: (ExpenseListContent) -> ExpenseListContent) {

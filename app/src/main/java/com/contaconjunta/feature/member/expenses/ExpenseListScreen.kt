@@ -67,6 +67,7 @@ fun ExpenseListRoute(
         onDuplicateExpense = viewModel::onDuplicateExpense,
         onCycleTemplate = viewModel::onCycleTemplate,
         onApplyTemplate = viewModel::onApplyTemplate,
+        onTogglePinExpense = viewModel::onTogglePinExpense,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -99,6 +100,7 @@ fun ExpenseListScreen(
     onDuplicateExpense: (String) -> Unit,
     onCycleTemplate: () -> Unit,
     onApplyTemplate: () -> Unit,
+    onTogglePinExpense: (String) -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -359,7 +361,9 @@ fun ExpenseListScreen(
                                     onDraftEditTitleChanged = onDraftEditTitleChanged,
                                     onDraftEditNoteChanged = onDraftEditNoteChanged,
                                     onSaveEditDetails = onSaveEditDetails,
+                                    pinnedExpenseId = uiState.content.pinnedExpenseId,
                                     onDuplicateExpense = onDuplicateExpense,
+                                    onTogglePinExpense = onTogglePinExpense,
                                 )
                             }
                         }
@@ -500,6 +504,8 @@ private fun ExpenseRow(
     onDraftEditNoteChanged: (String) -> Unit,
     onSaveEditDetails: () -> Unit,
     onDuplicateExpense: (String) -> Unit,
+    pinnedExpenseId: String?,
+    onTogglePinExpense: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val amountLabel = Money.brl(expense.amountMinor).formatBrl()
@@ -535,6 +541,13 @@ private fun ExpenseRow(
                 text = amountLabel,
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        if (pinnedExpenseId == expense.id) {
+            Text(
+                text = stringResource(R.string.member_expense_pinned),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.secondary,
             )
         }
         Text(
@@ -641,6 +654,18 @@ private fun ExpenseRow(
                 }
             }
             OutlinedButton(
+                onClick = { onTogglePinExpense(expense.id) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    text = if (pinnedExpenseId == expense.id) {
+                        stringResource(R.string.action_unpin_expense)
+                    } else {
+                        stringResource(R.string.action_pin_expense)
+                    },
+                )
+            }
+            OutlinedButton(
                 onClick = { onDuplicateExpense(expense.id) },
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -653,6 +678,18 @@ private fun ExpenseRow(
                 Text(text = stringResource(R.string.action_mark_expense_paid))
             }
         } else {
+            OutlinedButton(
+                onClick = { onTogglePinExpense(expense.id) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    text = if (pinnedExpenseId == expense.id) {
+                        stringResource(R.string.action_unpin_expense)
+                    } else {
+                        stringResource(R.string.action_pin_expense)
+                    },
+                )
+            }
             OutlinedButton(
                 onClick = { onDuplicateExpense(expense.id) },
                 modifier = Modifier.fillMaxWidth(),
