@@ -29,6 +29,7 @@ class ExpenseListViewModel @Inject constructor(
     private var statusFilter: ExpenseStatusFilter = ExpenseStatusFilter.ALL
     private var categoryFilter: String? = null
     private var favoriteCategory: String? = null
+    private var payerFilterId: String? = null
     private var sortOrder: ExpenseSortOrder = ExpenseSortOrder.DATE_LABEL
     private var selectedMonthKey: String = "2025-11"
     private var cached: List<ExpenseSummary> = emptyList()
@@ -181,6 +182,26 @@ class ExpenseListViewModel @Inject constructor(
         }
     }
 
+    fun onCyclePayerFilter() {
+        val payers = currentContent(cached).availablePayers.map { it.first }
+        payerFilterId = when {
+            payers.isEmpty() -> null
+            payerFilterId == null -> payers.first()
+            else -> {
+                val index = payers.indexOf(payerFilterId)
+                if (index < 0 || index >= payers.lastIndex) null else payers[index + 1]
+            }
+        }
+        val current = _uiState.value
+        if (current is ExpenseListUiState.Success) {
+            _uiState.value = ExpenseListUiState.Success(
+                current.content.copy(payerFilterId = payerFilterId),
+            )
+        } else if (cached.isNotEmpty()) {
+            _uiState.value = ExpenseListUiState.Success(currentContent(cached))
+        }
+    }
+
     fun onToggleFavoriteCategory() {
         val currentFilter = categoryFilter
         favoriteCategory = when {
@@ -327,6 +348,7 @@ class ExpenseListViewModel @Inject constructor(
             statusFilter = statusFilter,
             categoryFilter = categoryFilter,
             favoriteCategory = favoriteCategory,
+            payerFilterId = payerFilterId,
             sortOrder = sortOrder,
             splitRule = activeSplitRule,
             draftTitle = draftTitle,

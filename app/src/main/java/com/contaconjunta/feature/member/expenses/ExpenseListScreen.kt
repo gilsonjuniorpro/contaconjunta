@@ -49,6 +49,7 @@ fun ExpenseListRoute(
         onCycleStatusFilter = viewModel::onCycleStatusFilter,
         onCycleCategoryFilter = viewModel::onCycleCategoryFilter,
         onToggleFavoriteCategory = viewModel::onToggleFavoriteCategory,
+        onCyclePayerFilter = viewModel::onCyclePayerFilter,
         onCycleSortOrder = viewModel::onCycleSortOrder,
         onCycleMonth = viewModel::onCycleMonth,
         onDraftTitleChanged = viewModel::onDraftTitleChanged,
@@ -77,6 +78,7 @@ fun ExpenseListScreen(
     onCycleStatusFilter: () -> Unit,
     onCycleCategoryFilter: () -> Unit,
     onToggleFavoriteCategory: () -> Unit,
+    onCyclePayerFilter: () -> Unit,
     onCycleSortOrder: () -> Unit,
     onCycleMonth: () -> Unit,
     onDraftTitleChanged: (String) -> Unit,
@@ -249,6 +251,19 @@ fun ExpenseListScreen(
                         text = stringResource(R.string.member_favorite_category, favorite),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.secondary,
+                    )
+                }
+                OutlinedButton(
+                    onClick = onCyclePayerFilter,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    val payerLabel = uiState.content.availablePayers
+                        .firstOrNull { it.first == uiState.content.payerFilterId }
+                        ?.second
+                    Text(
+                        text = payerLabel?.let {
+                            stringResource(R.string.action_filter_payer_selected, it)
+                        } ?: stringResource(R.string.action_filter_payer_all),
                     )
                 }
                 OutlinedButton(

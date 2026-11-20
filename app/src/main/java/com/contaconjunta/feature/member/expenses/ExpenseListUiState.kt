@@ -27,6 +27,7 @@ data class ExpenseListContent(
     val statusFilter: ExpenseStatusFilter = ExpenseStatusFilter.ALL,
     val categoryFilter: String? = null,
     val favoriteCategory: String? = null,
+    val payerFilterId: String? = null,
     val sortOrder: ExpenseSortOrder = ExpenseSortOrder.DATE_LABEL,
     val splitRule: SplitRule = SplitRuleCatalog.equal,
     val draftTitle: String = "",
@@ -79,11 +80,16 @@ data class ExpenseListContent(
             } else {
                 byStatus.filter { it.categoryLabel == categoryFilter }
             }
-            val query = titleQuery.trim()
-            val filtered = if (query.isEmpty()) {
+            val byPayer = if (payerFilterId == null) {
                 byCategory
             } else {
-                byCategory.filter { it.title.contains(query, ignoreCase = true) }
+                byCategory.filter { it.paidByMemberId == payerFilterId }
+            }
+            val query = titleQuery.trim()
+            val filtered = if (query.isEmpty()) {
+                byPayer
+            } else {
+                byPayer.filter { it.title.contains(query, ignoreCase = true) }
             }
             return when (sortOrder) {
                 ExpenseSortOrder.DATE_LABEL -> filtered.sortedBy { it.recordedOnLabel }
@@ -93,9 +99,16 @@ data class ExpenseListContent(
             }
         }
 
+    val availablePayers: List<Pair<String, String>>
+        get() = monthExpenses
+            .map { it.paidByMemberId to it.paidByLabel }
+            .distinct()
+            .sortedBy { it.second }
+
     val hasActiveListFilters: Boolean
         get() = statusFilter != ExpenseStatusFilter.ALL ||
             categoryFilter != null ||
+            payerFilterId != null ||
             titleQuery.isNotBlank()
 
     val isFilteredEmpty: Boolean
