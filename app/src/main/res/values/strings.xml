@@ -75,4 +75,5 @@
     <string name="organizer_member_row">%1$s · %2$s</string>
     <string name="action_close_month">Fechar mês</string>
     <string name="organizer_month_closed">%1$s já está fechado.</string>
+    <string name="organizer_export_summary_title">Resumo para compartilhar</string>
 </resources>

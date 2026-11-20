@@ -221,6 +221,15 @@ fun OrganizerCloseScreen(
                         )
                     }
                 }
+                Text(
+                    text = stringResource(R.string.organizer_export_summary_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Text(
+                    text = content.monthSummaryText,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 when {
                     content.isMonthClosed -> {
                         Text(
