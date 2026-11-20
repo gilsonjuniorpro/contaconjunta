@@ -76,4 +76,8 @@
     <string name="action_close_month">Fechar mês</string>
     <string name="organizer_month_closed">%1$s já está fechado.</string>
     <string name="organizer_export_summary_title">Resumo para compartilhar</string>
+    <string name="action_sort_by_date">Ordenar: data</string>
+    <string name="action_sort_by_amount_desc">Ordenar: maior valor</string>
+    <string name="action_sort_by_amount_asc">Ordenar: menor valor</string>
+    <string name="action_sort_by_title">Ordenar: descrição</string>
 </resources>
