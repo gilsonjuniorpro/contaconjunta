@@ -68,6 +68,7 @@ fun ExpenseListRoute(
         onCycleTemplate = viewModel::onCycleTemplate,
         onApplyTemplate = viewModel::onApplyTemplate,
         onTogglePinExpense = viewModel::onTogglePinExpense,
+        onToggleCompactList = viewModel::onToggleCompactList,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -101,6 +102,7 @@ fun ExpenseListScreen(
     onCycleTemplate: () -> Unit,
     onApplyTemplate: () -> Unit,
     onTogglePinExpense: (String) -> Unit,
+    onToggleCompactList: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -292,6 +294,18 @@ fun ExpenseListScreen(
                     )
                 }
                 OutlinedButton(
+                    onClick = onToggleCompactList,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = if (uiState.content.compactList) {
+                            stringResource(R.string.action_compact_list_on)
+                        } else {
+                            stringResource(R.string.action_compact_list_off)
+                        },
+                    )
+                }
+                OutlinedButton(
                     onClick = onCyclePayerFilter,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -362,6 +376,7 @@ fun ExpenseListScreen(
                                     onDraftEditNoteChanged = onDraftEditNoteChanged,
                                     onSaveEditDetails = onSaveEditDetails,
                                     pinnedExpenseId = uiState.content.pinnedExpenseId,
+                                    compactList = uiState.content.compactList,
                                     onDuplicateExpense = onDuplicateExpense,
                                     onTogglePinExpense = onTogglePinExpense,
                                 )
@@ -505,6 +520,7 @@ private fun ExpenseRow(
     onSaveEditDetails: () -> Unit,
     onDuplicateExpense: (String) -> Unit,
     pinnedExpenseId: String?,
+    compactList: Boolean,
     onTogglePinExpense: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -550,56 +566,69 @@ private fun ExpenseRow(
                 color = MaterialTheme.colorScheme.secondary,
             )
         }
-        Text(
-            text = stringResource(R.string.member_expense_your_share, personalShare),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.secondary,
-        )
-        Text(
-            text = stringResource(
-                R.string.member_expense_meta,
-                expense.categoryLabel,
-                expense.paidByLabel,
-                expense.recordedOnLabel,
-            ),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        if (expense.note.isNotBlank()) {
+        if (!compactList) {
             Text(
-                text = stringResource(R.string.member_expense_note, expense.note),
+                text = stringResource(R.string.member_expense_your_share, personalShare),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.secondary,
+            )
+            Text(
+                text = stringResource(
+                    R.string.member_expense_meta,
+                    expense.categoryLabel,
+                    expense.paidByLabel,
+                    expense.recordedOnLabel,
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (expense.note.isNotBlank()) {
+                Text(
+                    text = stringResource(R.string.member_expense_note, expense.note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            expense.receiptFileName?.takeIf { it.isNotBlank() }?.let { fileName ->
+                Text(
+                    text = stringResource(R.string.member_expense_receipt, fileName),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.tertiary,
+                )
+            }
+            Text(
+                text = statusLabel,
+                style = MaterialTheme.typography.bodySmall,
+                color = if (expense.isPaid) {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                } else {
+                    MaterialTheme.colorScheme.error
+                },
+            )
+            val anaShare = Money.brl(parts.getValue(HouseholdSeed.MEMBER_ANA)).formatBrl()
+            val brunoShare = Money.brl(parts.getValue(HouseholdSeed.MEMBER_BRUNO)).formatBrl()
+            Text(
+                text = stringResource(
+                    R.string.member_expense_split,
+                    splitRule.label,
+                    anaShare,
+                    brunoShare,
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            Text(
+                text = stringResource(
+                    R.string.member_expense_meta,
+                    expense.categoryLabel,
+                    expense.paidByLabel,
+                    statusLabel,
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        expense.receiptFileName?.takeIf { it.isNotBlank() }?.let { fileName ->
-            Text(
-                text = stringResource(R.string.member_expense_receipt, fileName),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.tertiary,
-            )
-        }
-        Text(
-            text = statusLabel,
-            style = MaterialTheme.typography.bodySmall,
-            color = if (expense.isPaid) {
-                MaterialTheme.colorScheme.onSurfaceVariant
-            } else {
-                MaterialTheme.colorScheme.error
-            },
-        )
-        val anaShare = Money.brl(parts.getValue(HouseholdSeed.MEMBER_ANA)).formatBrl()
-        val brunoShare = Money.brl(parts.getValue(HouseholdSeed.MEMBER_BRUNO)).formatBrl()
-        Text(
-            text = stringResource(
-                R.string.member_expense_split,
-                splitRule.label,
-                anaShare,
-                brunoShare,
-            ),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
         if (!expense.isPaid) {
             if (isEditingDetails) {
                 OutlinedTextField(

@@ -104,4 +104,6 @@
     <string name="action_pin_expense">Fixar no topo</string>
     <string name="action_unpin_expense">Desafixar</string>
     <string name="member_expense_pinned">Fixada no topo</string>
+    <string name="action_compact_list_off">Lista compacta: off</string>
+    <string name="action_compact_list_on">Lista compacta: on</string>
 </resources>
