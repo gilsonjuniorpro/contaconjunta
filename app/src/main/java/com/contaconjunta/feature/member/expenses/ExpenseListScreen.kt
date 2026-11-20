@@ -201,6 +201,17 @@ fun ExpenseListScreen(
                         )
                     }
                 }
+                uiState.content.highBalanceAlert?.let { alert ->
+                    Text(
+                        text = stringResource(
+                            R.string.member_high_balance_alert,
+                            alert.displayName,
+                            alert.net.formatBrl(),
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
                 Text(
                     text = stringResource(R.string.member_balances_title),
                     style = MaterialTheme.typography.titleSmall,

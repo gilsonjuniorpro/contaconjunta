@@ -116,6 +116,15 @@ data class ExpenseListContent(
 
     val isFilteredEmpty: Boolean
         get() = visibleExpenses.isEmpty() && monthExpenses.isNotEmpty() && hasActiveListFilters
+
+    val highBalanceAlert: MemberBalance?
+        get() = balances
+            .filter { kotlin.math.abs(it.netMinor) >= HIGH_BALANCE_THRESHOLD_MINOR }
+            .maxByOrNull { kotlin.math.abs(it.netMinor) }
+
+    companion object {
+        const val HIGH_BALANCE_THRESHOLD_MINOR = 50_000L
+    }
 }
 
 fun monthLabel(monthKey: String): String = when (monthKey) {
