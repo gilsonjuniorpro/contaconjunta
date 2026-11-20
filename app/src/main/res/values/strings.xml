@@ -115,4 +115,5 @@
     <string name="member_expense_new_badge">Nova</string>
     <string name="action_preferred_category">Categoria padrão: %1$s</string>
     <string name="action_clear_list_filters">Limpar filtros</string>
+    <string name="member_active_filters_summary">%1$d filtro(s) ativo(s) · %2$d despesa(s) visível(is)</string>
 </resources>
