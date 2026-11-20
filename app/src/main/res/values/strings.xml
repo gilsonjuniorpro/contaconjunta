@@ -101,4 +101,7 @@
     <string name="action_apply_template">Preencher formulário com template</string>
     <string name="action_undo_last_settlement">Desfazer último acerto</string>
     <string name="action_reopen_month">Reabrir mês</string>
+    <string name="action_pin_expense">Fixar no topo</string>
+    <string name="action_unpin_expense">Desafixar</string>
+    <string name="member_expense_pinned">Fixada no topo</string>
 </resources>
